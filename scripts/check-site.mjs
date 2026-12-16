@@ -82,11 +82,19 @@ for (const file of htmlFiles) {
   if (!canonical.startsWith(`https://${domain}`)) fail(`${rel} canonical is ${canonical || "missing"}`);
   if (!ogTitle || !ogImage.startsWith(`https://${domain}`)) fail(`${rel} is missing Open Graph title or image`);
   if (twitter !== "summary_large_image") fail(`${rel} twitter card is ${twitter || "missing"}`);
-  const daytonaCheckout = "https://traveler81.gumroad.com/l/daytona-rolex-24-guide";
-  const withoutDaytonaCheckout = html.split(daytonaCheckout).join("").split("https://gumroad.com/js/gumroad.js").join("");
-  if (rel === "guides/rolex-24-at-daytona/index.html") {
-    if (!html.includes(`href="${daytonaCheckout}"`)) fail("Daytona buy link is missing");
-    if (/TODO-|gumroad\.com/i.test(withoutDaytonaCheckout)) fail("Daytona publishes another checkout URL");
+  const checkoutFor = {
+    "guides/americans-to-le-mans/index.html": "https://traveler81.gumroad.com/l/le-mans",
+    "guides/after-le-mans-provence-and-the-riviera/index.html": "https://traveler81.gumroad.com/l/riviera-addon",
+    "guides/le-mans-and-riviera/index.html": "https://traveler81.gumroad.com/l/le-mans-riviera-bundle",
+    "guides/provence-and-the-riviera/index.html": "https://traveler81.gumroad.com/l/provence-riviera",
+    "guides/rolex-24-at-daytona/index.html": "https://traveler81.gumroad.com/l/daytona-rolex-24-guide",
+  };
+  const expectedCheckout = checkoutFor[rel];
+  let checkoutRest = html.split("https://gumroad.com/js/gumroad.js").join("");
+  for (const url of Object.values(checkoutFor)) checkoutRest = checkoutRest.split(url).join("");
+  if (expectedCheckout) {
+    if (!html.includes(`href="${expectedCheckout}"`)) fail(`${rel} buy link is missing`);
+    if (/TODO-|gumroad\.com/i.test(checkoutRest)) fail(`${rel} publishes another checkout URL`);
   } else if (/TODO-|gumroad\.com/i.test(html)) {
     fail(`${rel} publishes a Gumroad or TODO checkout URL`);
   }
@@ -106,22 +114,14 @@ for (const file of htmlFiles) {
   }
   if (html.includes('class="faq"') && !types.has("FAQPage")) fail(`${rel} has an FAQ and no FAQPage schema`);
 
-  if (purchasable.has(rel)) {
+  if (purchasable.has(rel) || rel === "guides/rolex-24-at-daytona/index.html") {
     if (!types.has("Product") || !types.has("Offer")) fail(`${rel} is missing Product and Offer schema`);
-    if (!html.includes("https://schema.org/PreOrder")) fail(`${rel} should stay PreOrder until Gumroad is connected`);
-    const offer = JSON.stringify(blocks);
-    for (const price of Object.values(prices)) {
-      if (offer.includes(`"price":"${price.amount.toFixed(2)}"`) && html.includes(`$${price.amount}`)) {
-        // present somewhere is not enough; the page's own price is checked below
-      }
-    }
+    if (!html.includes("https://schema.org/InStock")) fail(`${rel} should be InStock`);
+    if (html.includes("https://schema.org/PreOrder")) fail(`${rel} should not stay PreOrder`);
+    if (html.includes("buy-pending")) fail(`${rel} buy button should be a live checkout link`);
   }
-  if (rel === "guides/rolex-24-at-daytona/index.html") {
-    if (!types.has("Product") || !types.has("Offer")) fail("Daytona is missing Product and Offer schema");
-    if (!html.includes("https://schema.org/InStock")) fail("Daytona should be InStock");
-    if (html.includes("https://schema.org/PreOrder")) fail("Daytona should not stay PreOrder");
-    if (html.includes("buy-pending")) fail("Daytona buy button should be a live checkout link");
-    if (!html.includes(`mailto:${contactEmail}`)) fail("Daytona should invite questions by email");
+  if (rel === "guides/rolex-24-at-daytona/index.html" && !html.includes(`mailto:${contactEmail}`)) {
+    fail("Daytona should invite questions by email");
   }
   if (/<form[\s>]/i.test(html)) fail(`${rel} still has a form`);
   if (/type="email"|signup-off|signup-on|buttondown|mailerlite|convertkit|leave an email|email me when|get notified/i.test(html)) {

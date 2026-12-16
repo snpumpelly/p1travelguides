@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">P1 Travel Guides</title>
+  <rect width="64" height="64" rx="10" fill="#1F3D2B"/>
+  <rect x="8" y="9" width="48" height="3.5" rx="1" fill="#A8843A"/>
+  <path fill="#F7F3E8" d="M12.5 51 V17.5 h14.2 c8.6 0 13.8 4.6 13.8 11.5 0 7-5.3 11.7-14 11.7 H20.2 V51 H12.5 zm7.7-16.6 h6.2 c3.8 0 6.1-1.8 6.1-4.7 s-2.3-4.6-6.1-4.6 h-6.2 v9.3 z"/>
+  <path fill="#F7F3E8" d="M45.6 25.2 50.4 17.8 H57.2 V51 h-7 V28.6 l-4.6 3.1 v-6.5 z"/>
+</svg>

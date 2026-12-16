@@ -1,0 +1,98 @@
+---
+import { getCollection, getEntry, render } from "astro:content";
+import { getImage } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Photo from "../../components/Photo.astro";
+import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
+import { offerFor } from "../../lib/catalog";
+import { absolute, articleNode, breadcrumbNode, graph } from "../../lib/seo";
+
+export async function getStaticPaths() {
+  const articles = await getCollection("articles");
+  return articles.map((article) => ({ params: { slug: article.id } }));
+}
+
+const slug = Astro.params.slug;
+if (!slug) throw new Error("Missing article slug");
+const article = await getEntry("articles", slug);
+if (!article) throw new Error(`Missing article ${slug}`);
+const { Content } = await render(article);
+const guides = await getCollection("guides");
+const related = article.data.relatedGuides
+  .map((id) => guides.find((guide) => guide.id === id))
+  .filter((guide) => guide !== undefined);
+
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Articles", href: "/articles/" },
+  { name: article.data.title, href: `/articles/${article.id}/` },
+];
+const pageUrl = absolute(`/articles/${article.id}/`);
+const heroImage = await getImage({
+  src: article.data.hero,
+  width: Math.min(article.data.hero.width, 1200),
+  format: "jpeg",
+  quality: 75,
+});
+const jsonLd = graph([
+  breadcrumbNode(crumbs),
+  articleNode({
+    headline: article.data.title,
+    description: article.data.description,
+    url: pageUrl,
+    image: new URL(heroImage.src, Astro.site).href,
+    datePublished: article.data.pubDate,
+    dateModified: article.data.updatedDate,
+  }),
+]);
+---
+
+<BaseLayout
+  title={article.data.seoTitle}
+  description={article.data.description}
+  ogImage={article.data.hero}
+  ogAlt={article.data.heroAlt}
+  jsonLd={jsonLd}
+  ogType="article"
+>
+  <div class="wrap">
+    <Breadcrumbs items={crumbs} />
+    <article class="section">
+      <header class="prose">
+        <p class="kicker">Journal</p>
+        <h1>{article.data.title}</h1>
+        <p class="meta">
+          <time datetime={article.data.pubDate.toISOString().slice(0, 10)}>
+            {article.data.pubDate.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+          </time>
+          {" · "}Stuart Pumpelly
+        </p>
+      </header>
+      <Photo
+        src={article.data.hero}
+        alt={article.data.heroAlt}
+        caption={article.data.heroCaption}
+        priority
+        sizes="(min-width: 800px) 720px, 92vw"
+      />
+      <div class="prose">
+        <Content />
+      </div>
+      {related.length > 0 && (
+        <div class="cta-row">
+          {related.map((guide) => {
+            const offer = offerFor(guide);
+            return (
+              <a class="cta" href={`/guides/${guide.id}/`}>
+                <span>{offer ? offer.formatted : guide.data.kicker}</span>
+                <strong>{guide.data.title}</strong>
+              </a>
+            );
+          })}
+        </div>
+      )}
+      <AffiliateDisclosure />
+    </article>
+  </div>
+</BaseLayout>

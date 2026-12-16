@@ -1,0 +1,130 @@
+import { author, contactEmail, publisher, siteName, siteUrl, tagline } from "../../site.config.mjs";
+
+export const organizationId = `${siteUrl}/#organization`;
+
+export function absolute(path: string) {
+  return new URL(path, siteUrl).href;
+}
+
+export function organizationNode() {
+  return {
+    "@type": "Organization",
+    "@id": organizationId,
+    name: siteName,
+    legalName: publisher,
+    url: absolute("/"),
+    logo: {
+      "@type": "ImageObject",
+      url: absolute("/logo.png"),
+      width: 512,
+      height: 512,
+    },
+    description: tagline,
+    email: contactEmail,
+    founder: {
+      "@type": "Person",
+      name: author,
+      url: absolute("/about/"),
+    },
+  };
+}
+
+export function websiteNode() {
+  return {
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    name: siteName,
+    url: absolute("/"),
+    description: tagline,
+    publisher: { "@id": organizationId },
+    inLanguage: "en-US",
+  };
+}
+
+export function breadcrumbNode(items: { name: string; href: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absolute(item.href),
+    })),
+  };
+}
+
+export function graph(nodes: Record<string, unknown>[], includeWebsite = false) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [organizationNode(), ...(includeWebsite ? [websiteNode()] : []), ...nodes],
+  };
+}
+
+export function productNode(input: {
+  name: string;
+  description: string;
+  sku: string;
+  image: string | string[];
+  url: string;
+  price: number;
+  currency: string;
+  ready: boolean;
+}) {
+  return {
+    "@type": "Product",
+    name: input.name,
+    description: input.description,
+    sku: input.sku,
+    image: Array.isArray(input.image) ? input.image : [input.image],
+    brand: { "@type": "Brand", name: siteName },
+    offers: {
+      "@type": "Offer",
+      url: input.url,
+      priceCurrency: input.currency,
+      price: input.price.toFixed(2),
+      availability: input.ready ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
+      itemCondition: "https://schema.org/NewCondition",
+      seller: { "@id": organizationId },
+    },
+  };
+}
+
+export function faqNode(items: { question: string; answer: string }[]) {
+  return {
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function articleNode(input: {
+  headline: string;
+  description: string;
+  url: string;
+  image?: string;
+  datePublished: Date;
+  dateModified?: Date;
+}) {
+  return {
+    "@type": "Article",
+    headline: input.headline,
+    description: input.description,
+    mainEntityOfPage: input.url,
+    datePublished: input.datePublished.toISOString(),
+    dateModified: (input.dateModified ?? input.datePublished).toISOString(),
+    author: {
+      "@type": "Person",
+      name: author,
+      url: absolute("/about/"),
+    },
+    publisher: { "@id": organizationId },
+    ...(input.image ? { image: [input.image] } : {}),
+    inLanguage: "en-US",
+  };
+}

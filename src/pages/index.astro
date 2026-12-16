@@ -1,0 +1,93 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Photo from "../components/Photo.astro";
+import GuideCard from "../components/GuideCard.astro";
+import { absolute, graph } from "../lib/seo";
+import { siteName, tagline } from "../../site.config.mjs";
+import hero from "../assets/photos/lm-2018-night-racing.jpg";
+
+const guides = (await getCollection("guides")).sort((a, b) => a.data.order - b.data.order);
+const available = guides.filter((guide) => guide.data.status === "available");
+const soon = guides.find((guide) => guide.data.status === "coming-soon");
+const articles = (await getCollection("articles")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const jsonLd = graph(
+  [
+    {
+      "@type": "ItemList",
+      name: "Travel guides",
+      itemListElement: guides.map((guide, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: guide.data.title,
+        url: absolute(`/guides/${guide.id}/`),
+      })),
+    },
+  ],
+  true,
+);
+---
+
+<BaseLayout
+  title={`${siteName} — First-hand guides from people who've been`}
+  description={tagline}
+  ogImage={hero}
+  ogAlt="Cars racing at dusk at the 24 Hours of Le Mans, from a 2018 visit."
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">Pole position, and the rest of the map</p>
+        <h1>First-hand travel guides from people who've actually been. Everything you need to know before you go.</h1>
+        <p>
+          I'm Stuart Pumpelly. These are the trips I've taken, written down with the traps included. The name is P1, as in pole position, and it works the same when the trip is a race week or a week with no race at all.
+        </p>
+        <p>
+          <a class="btn" href="/guides/">See the guides</a>
+        </p>
+      </div>
+      <Photo
+        src={hero}
+        alt="Cars racing at dusk at the 24 Hours of Le Mans, photographed on Stuart's 2018 visit."
+        caption="Dusk at Le Mans, 2018. The guides are from the trips, not from a desk."
+        priority
+        sizes="(min-width: 900px) 540px, 92vw"
+      />
+    </section>
+
+    <section class="section" aria-labelledby="guides-heading">
+      <h2 id="guides-heading">The guides</h2>
+      <p class="prose">Each one is a PDF. The next guide is a new file, not a new website.</p>
+      <div class="grid-cards">
+        {available.map((guide) => <GuideCard guide={guide} />)}
+      </div>
+    </section>
+
+    {soon && (
+      <section class="section" aria-labelledby="soon-heading">
+        <h2 id="soon-heading">Next up</h2>
+        <GuideCard guide={soon} showSignup />
+      </section>
+    )}
+
+    <section class="section" aria-labelledby="journal-heading">
+      <h2 id="journal-heading">From the journal</h2>
+      <p>Practical notes pulled from the same trips. They end at the guide, because the guide is the long version.</p>
+      <ul class="article-list">
+        {articles.map((article) => (
+          <li>
+            <time datetime={article.data.pubDate.toISOString().slice(0, 10)}>
+              {article.data.pubDate.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+            </time>
+            <h3><a href={`/articles/${article.id}/`}>{article.data.title}</a></h3>
+            <p>{article.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { breadcrumbNode, graph } from "../lib/seo";
+import { contactEmail, publisher, siteName } from "../../site.config.mjs";
+
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Terms and refunds", href: "/terms/" },
+];
+---
+
+<BaseLayout
+  title="Terms and Refunds"
+  description="Draft terms and refund policy for P1 Travel Guides. Placeholder text for the owner to replace before any digital guide is sold."
+  jsonLd={graph([breadcrumbNode(crumbs)])}
+>
+  <div class="wrap">
+    <Breadcrumbs items={crumbs} />
+    <article class="section prose">
+      <p class="kicker">Terms</p>
+      <h1>Terms and refunds</h1>
+      <div class="draft">
+        <strong>Draft for owner review.</strong>
+        This is placeholder text so the page is not empty. It is not legal advice and it is not the policy you are selling under. Replace it, including the refund rule, before the Gumroad buttons are switched on.
+      </div>
+      <p>
+        {siteName} sells digital travel guides written by Stuart Pumpelly and published by {publisher}. Buying a guide, once checkout exists, means you are buying a personal copy of a PDF.
+      </p>
+      <h2>The guides</h2>
+      <p>
+        The PDFs are one person's trip plus the official facts he could verify at the time of writing. Prices, hours, maps, and rules change. The guides say when something was still unpublished or unchecked. They are not professional, legal, medical, financial, or safety advice. What you do with a car, a boat, a train, or a ticket is your decision.
+      </p>
+      <p>
+        The guides are independent. They are not affiliated with, endorsed by, or sponsored by the races, series, hotels, or other businesses they name.
+      </p>
+      <h2>Your copy</h2>
+      <p>
+        A purchase is for you. Don't resell the file, post the PDF, or share a copy as if it were a free download. The copyright notice inside each guide is the one that applies to that file. The website's text is also copyright {publisher}.
+      </p>
+      <h2 id="refunds">Refunds</h2>
+      <div class="draft">
+        <strong>Owner: replace this section.</strong>
+        A digital file can be copied the moment it is downloaded, so you need an explicit rule. Decide the window, if any, who handles it, and how it lines up with Gumroad's refund tools. The paragraph under this box is a stand-in, not a promise to buyers.
+      </div>
+      <p>
+        Draft only: when sales are live, email <a href={`mailto:${contactEmail}`}>{contactEmail}</a> within 14 days of purchase if the file will not download or is the wrong guide, and the owner intends to refund those cases. Change-of-mind refunds on a file you have already downloaded are not promised by this draft. Do not quote this paragraph to a customer until you have rewritten it and meant it.
+      </p>
+      <h2>The site</h2>
+      <p>
+        Pages can be wrong, out of date, or interrupted. {publisher} does not promise that the site will be available, or that a third-party checkout or mailing list will behave. Buy buttons stay off until a real Gumroad link is configured. The mailing list stays off until a real provider address is configured. Neither failure mode charges you or stores your email.
+      </p>
+      <h2>Liability</h2>
+      <p>
+        To the extent the law allows, {publisher} and Stuart Pumpelly are not liable for loss, injury, cost, or delay arising from use of the site or a guide. Some places do not allow that limit. If you are in one of those places, the limit applies only as far as it legally can. This paragraph is part of the draft and should be reviewed by the owner's own counsel before publication as a real policy.
+      </p>
+      <p>
+        Questions about this draft go to <a href="/contact/">the contact page</a>. The privacy draft is <a href="/privacy/">here</a>.
+      </p>
+      <p>Draft dated 16 December 2026.</p>
+    </article>
+  </div>
+</BaseLayout>

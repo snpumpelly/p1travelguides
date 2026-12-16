@@ -1,0 +1,176 @@
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { domain, prices } from "../site.config.mjs";
+
+const dist = new URL("../dist/", import.meta.url);
+const failures = [];
+
+function fail(message) {
+  failures.push(message);
+}
+
+function walk(dir, files = []) {
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) walk(path, files);
+    else files.push(path);
+  }
+  return files;
+}
+
+const htmlFiles = walk(dist.pathname).filter((file) => file.endsWith(".html"));
+if (htmlFiles.length < 10) fail(`Expected a full static build, found ${htmlFiles.length} HTML files.`);
+
+const titles = new Map();
+const descriptions = new Map();
+
+function attr(html, pattern) {
+  const match = html.match(pattern);
+  return match ? match[1].trim() : "";
+}
+
+function jsonLdBlocks(html) {
+  const blocks = [];
+  const pattern = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
+  for (const match of html.matchAll(pattern)) {
+    try {
+      blocks.push(JSON.parse(match[1]));
+    } catch (error) {
+      fail(`JSON-LD did not parse in ${match.index}: ${error.message}`);
+    }
+  }
+  return blocks;
+}
+
+function typesOf(node, found = new Set()) {
+  if (!node || typeof node !== "object") return found;
+  if (Array.isArray(node)) {
+    for (const item of node) typesOf(item, found);
+    return found;
+  }
+  const type = node["@type"];
+  if (typeof type === "string") found.add(type);
+  if (Array.isArray(type)) for (const item of type) found.add(item);
+  for (const value of Object.values(node)) typesOf(value, found);
+  return found;
+}
+
+const purchasable = new Set([
+  "guides/americans-to-le-mans/index.html",
+  "guides/after-le-mans-provence-and-the-riviera/index.html",
+  "guides/le-mans-and-riviera/index.html",
+  "guides/provence-and-the-riviera/index.html",
+]);
+
+for (const file of htmlFiles) {
+  const rel = relative(dist.pathname, file);
+  const html = readFileSync(file, "utf8");
+  const title = attr(html, /<title>([^<]*)<\/title>/);
+  const description = attr(html, /<meta name="description" content="([^"]*)"/);
+  const canonical = attr(html, /<link rel="canonical" href="([^"]+)"/);
+  const ogTitle = attr(html, /<meta property="og:title" content="([^"]*)"/);
+  const ogImage = attr(html, /<meta property="og:image" content="([^"]+)"/);
+  const twitter = attr(html, /<meta name="twitter:card" content="([^"]*)"/);
+
+  if (!title) fail(`${rel} is missing a title`);
+  if (!description) fail(`${rel} is missing a meta description`);
+  if (titles.has(title)) fail(`Duplicate title "${title}" on ${rel} and ${titles.get(title)}`);
+  else titles.set(title, rel);
+  if (descriptions.has(description) && rel !== "404.html") {
+    fail(`Duplicate description on ${rel} and ${descriptions.get(description)}`);
+  } else descriptions.set(description, rel);
+  if (!canonical.startsWith(`https://${domain}`)) fail(`${rel} canonical is ${canonical || "missing"}`);
+  if (!ogTitle || !ogImage.startsWith(`https://${domain}`)) fail(`${rel} is missing Open Graph title or image`);
+  if (twitter !== "summary_large_image") fail(`${rel} twitter card is ${twitter || "missing"}`);
+  if (/TODO-|gumroad\.com/i.test(html)) fail(`${rel} publishes a Gumroad or TODO checkout URL`);
+  if (/data-netlify|netlify-honeypot/i.test(html)) fail(`${rel} still uses Netlify Forms`);
+  if (/aggregateRating|reviewCount|"@type":"Review"/i.test(html)) fail(`${rel} includes a rating or review`);
+
+  const blocks = jsonLdBlocks(html);
+  const types = new Set();
+  for (const block of blocks) typesOf(block, types);
+  if (rel !== "404.html" && !types.has("Organization")) fail(`${rel} is missing Organization JSON-LD`);
+  if (rel === "index.html" && !types.has("WebSite")) fail("Home is missing WebSite JSON-LD");
+  if (rel.startsWith("articles/") && rel !== "articles/index.html" && !types.has("Article")) {
+    fail(`${rel} is missing Article JSON-LD`);
+  }
+  if (rel !== "index.html" && rel !== "404.html" && !types.has("BreadcrumbList")) {
+    fail(`${rel} is missing BreadcrumbList JSON-LD`);
+  }
+  if (html.includes('class="faq"') && !types.has("FAQPage")) fail(`${rel} has an FAQ and no FAQPage schema`);
+
+  if (purchasable.has(rel)) {
+    if (!types.has("Product") || !types.has("Offer")) fail(`${rel} is missing Product and Offer schema`);
+    if (!html.includes("https://schema.org/PreOrder")) fail(`${rel} should stay PreOrder until Gumroad is connected`);
+    const offer = JSON.stringify(blocks);
+    for (const price of Object.values(prices)) {
+      if (offer.includes(`"price":"${price.amount.toFixed(2)}"`) && html.includes(`$${price.amount}`)) {
+        // present somewhere is not enough; the page's own price is checked below
+      }
+    }
+  }
+  if (rel === "guides/rolex-24-at-daytona/index.html") {
+    if (types.has("Product") || types.has("Offer")) fail("Daytona must not be a product until the guide exists");
+    if (!html.includes("signup-off")) fail("Daytona signup should be in the disabled state");
+  }
+
+  if (html.includes("signup-off")) {
+    if (/<form[^>]*action=/i.test(html)) fail(`${rel} disabled signup still has a form action`);
+    if (!html.includes("disabled")) fail(`${rel} disabled signup is missing disabled fields`);
+  }
+  if (html.includes("buy-pending") && !html.includes("<button") ) {
+    fail(`${rel} checkout placeholder is missing its disabled button`);
+  }
+  if (html.includes("buy-pending") && /<a[^>]+gumroad/i.test(html)) {
+    fail(`${rel} disabled checkout still links out`);
+  }
+
+  const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+  for (const href of hrefs) {
+    if (href.startsWith("mailto:") || href.startsWith("http") || href.startsWith("#")) continue;
+    const path = href.split("#")[0].split("?")[0];
+    if (!path.startsWith("/")) continue;
+    const local = path.endsWith("/")
+      ? join(dist.pathname, path, "index.html")
+      : join(dist.pathname, path);
+    try {
+      statSync(local);
+    } catch {
+      fail(`${rel} links to missing ${href}`);
+    }
+  }
+}
+
+const expectedPrices = [
+  ["guides/americans-to-le-mans/index.html", prices.leMans.amount],
+  ["guides/after-le-mans-provence-and-the-riviera/index.html", prices.rivieraAddon.amount],
+  ["guides/le-mans-and-riviera/index.html", prices.bundle.amount],
+  ["guides/provence-and-the-riviera/index.html", prices.provence.amount],
+];
+for (const [rel, amount] of expectedPrices) {
+  const html = readFileSync(join(dist.pathname, rel), "utf8");
+  if (!html.includes(`$${amount}`)) fail(`${rel} does not show $${amount}`);
+  if (!html.includes(`"price":"${amount.toFixed(2)}"`)) fail(`${rel} JSON-LD price is not ${amount.toFixed(2)}`);
+}
+
+const cname = readFileSync(new URL("CNAME", dist), "utf8").trim();
+if (cname !== domain) fail(`dist/CNAME is "${cname}", expected ${domain}`);
+
+const robots = readFileSync(new URL("robots.txt", dist), "utf8");
+if (!robots.includes(`https://${domain}/sitemap-index.xml`)) fail("robots.txt does not point at the sitemap");
+statSync(new URL("sitemap-index.xml", dist));
+const rss = readFileSync(new URL("rss.xml", dist), "utf8");
+if (!rss.includes("<item>")) fail("RSS feed has no items");
+
+const banned = /four brothers|tamra|lana|todd|nicole|in circles/i;
+for (const file of htmlFiles) {
+  const html = readFileSync(file, "utf8");
+  if (banned.test(html)) fail(`${relative(dist.pathname, file)} contains a banned phrase`);
+}
+
+if (failures.length) {
+  console.error(failures.map((item) => `- ${item}`).join("\n"));
+  process.exit(1);
+}
+
+console.log(`Checked ${htmlFiles.length} pages, JSON-LD, links, prices, CNAME, sitemap, and RSS.`);

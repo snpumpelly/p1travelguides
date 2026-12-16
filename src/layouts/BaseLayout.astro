@@ -1,0 +1,104 @@
+---
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import JsonLd from "../components/JsonLd.astro";
+import { siteName } from "../../site.config.mjs";
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: ImageMetadata;
+  ogAlt?: string;
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+  needsGumroad?: boolean;
+  ogType?: string;
+}
+
+const {
+  title,
+  description,
+  ogImage,
+  ogAlt = `${siteName} — first-hand travel guides`,
+  jsonLd,
+  noindex = false,
+  needsGumroad = false,
+  ogType = "website",
+} = Astro.props;
+
+const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const summary = description.replace(/\s+/g, " ").trim();
+
+let imageUrl = new URL("/og-default.jpg", Astro.site).href;
+let imageWidth = 1200;
+let imageHeight = 630;
+if (ogImage) {
+  const generated = await getImage({
+    src: ogImage,
+    width: Math.min(ogImage.width, 1200),
+    format: "jpeg",
+    quality: 72,
+  });
+  imageUrl = new URL(generated.src, Astro.site).href;
+  imageWidth = generated.attributes?.width ?? imageWidth;
+  imageHeight = generated.attributes?.height ?? imageHeight;
+}
+
+const fontBase = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={summary} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="author" content="Stuart Pumpelly" />
+    <meta name="theme-color" content="#1F3D2B" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={summary} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta property="og:image:width" content={String(imageWidth)} />
+    <meta property="og:image:height" content={String(imageHeight)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={summary} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+    <link rel="icon" href={`${fontBase}favicon.svg`} type="image/svg+xml" />
+    <link rel="icon" href={`${fontBase}favicon-32.png`} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={`${fontBase}apple-touch-icon.png`} />
+    <link rel="alternate" type="application/rss+xml" title={siteName} href={`${fontBase}rss.xml`} />
+    <link rel="preload" href={`${fontBase}fonts/source-sans-3-latin-wght-normal.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${fontBase}fonts/playfair-display-latin-wght-normal.woff2`} as="font" type="font/woff2" crossorigin />
+    {jsonLd && <JsonLd data={jsonLd} />}
+    <!--
+      Analytics slot, left empty on purpose. No keys live in this repo.
+      Plausible, after you have an account:
+      <script defer data-domain="p1travelguides.com" src="https://plausible.io/js/script.js"></script>
+      GA4, after you have a measurement ID:
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXX"></script>
+    -->
+    {needsGumroad && <script is:inline defer src="https://gumroad.com/js/gumroad.js"></script>}
+  </head>
+  <body>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Photo from "../components/Photo.astro";
+import { breadcrumbNode, graph } from "../lib/seo";
+import { publisher } from "../../site.config.mjs";
+import bridge from "../assets/photos/lm-cover-goodyear-bridge.jpg";
+import balcony from "../assets/photos/villefranche-welcome-hotel-balcony.jpg";
+
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about/" },
+];
+---
+
+<BaseLayout
+  title="About Stuart Pumpelly"
+  description="Stuart Pumpelly writes first-hand travel guides for P1 Management LLC. The 2026 Le Mans trip was his third time at the race, and his 50th birthday."
+  ogImage={bridge}
+  ogAlt="Stuart's group under the Goodyear bridge after the 2026 24 Hours of Le Mans."
+  jsonLd={graph([breadcrumbNode(crumbs)])}
+>
+  <div class="wrap">
+    <Breadcrumbs items={crumbs} />
+    <article class="section prose">
+      <p class="kicker">About</p>
+      <h1>I'm Stuart. I write down the trip I actually took.</h1>
+      <p class="lede">
+        P1 is pole position. It is also just a good place to start a trip that has nothing to do with a race.
+      </p>
+      <Photo
+        src={bridge}
+        alt="Three people from Stuart's group standing under the Goodyear bridge on the Le Mans track after the 2026 race."
+        caption="Under the Goodyear bridge after the 2026 race. We didn't know they let you walk the track. I'm glad we were still there."
+      />
+      <p>
+        In June 2026 I took my wife, our grown kids, and a few of their people to the 94th 24 Hours of Le Mans. It was my third time at the race, and it was my 50th birthday trip. Five of us were at the track. Afterward the kids peeled off, another couple met us in Nice, and we spent ten days in Aix-en-Provence, Èze, and Villefranche-sur-Mer.
+      </p>
+      <p>
+        The guides are that trip, plus the official 2027 facts where I could find them. When a map or a timetable was still unpublished, the PDF says so. When something is my opinion, it stays my opinion. I paid for the flights, the rooms, the tickets, and the dinners. Nobody comped the week.
+      </p>
+      <p>
+        {publisher} publishes the guides. The series is mine to keep adding to. A Daytona guide is next, because I have been to the Rolex 24 at least fifteen times and I have always stayed inside the track. It is not written yet. Petit Le Mans is on the list after that. A new guide is a new file. The site does not have to be rebuilt around it.
+      </p>
+      <Photo
+        src={balcony}
+        alt="Harbor view from a balcony at the Welcome Hotel in Villefranche-sur-Mer, with boats in the bay."
+        caption="The Welcome Hotel balcony in Villefranche. My wife's note was that a glass of wine there, looking at the boats and the hill, was simply perfect. It was my favorite seat of the trip."
+      />
+      <p>
+        You will see my wife in these pages as "my wife." That is on purpose. Her notes are in the guides, in her words, in the little boxes. Her name is not part of the public site.
+      </p>
+      <p>
+        The guides are not affiliated with the Automobile Club de l'Ouest, the 24 Hours of Le Mans, the FIA, IMSA, or any hotel, restaurant, or rental company named in them. Trademarks belong to their owners. They are here so you can find the place.
+      </p>
+      <p>
+        If you want the practical version, start with the <a href="/guides/">guides</a>. If you want a piece of the planning before you buy, the <a href="/articles/">journal</a> is the same material, shorter, and it points back at the PDF.
+      </p>
+    </article>
+  </div>
+</BaseLayout>

@@ -1,0 +1,209 @@
+---
+import { getCollection, getEntry, render } from "astro:content";
+import { getImage } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import BuyButton from "../../components/BuyButton.astro";
+import Photo from "../../components/Photo.astro";
+import SignupForm from "../../components/SignupForm.astro";
+import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
+import { bundleSavings, needsGumroad, offerFor, relatedGuides } from "../../lib/catalog";
+import { absolute, breadcrumbNode, faqNode, graph, productNode } from "../../lib/seo";
+
+export async function getStaticPaths() {
+  const guides = await getCollection("guides");
+  return guides.map((guide) => ({ params: { slug: guide.id } }));
+}
+
+const slug = Astro.params.slug;
+if (!slug) throw new Error("Missing guide slug");
+const guide = await getEntry("guides", slug);
+if (!guide) throw new Error(`Missing guide ${slug}`);
+
+const { Content } = await render(guide);
+const all = await getCollection("guides");
+const related = relatedGuides(guide, all);
+const articles = (await getCollection("articles"))
+  .filter((article) => article.data.relatedGuides.includes(guide.id))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const offer = offerFor(guide);
+const savings = guide.data.priceKey === "bundle" ? bundleSavings() : null;
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Guides", href: "/guides/" },
+  { name: guide.data.title, href: `/guides/${guide.id}/` },
+];
+
+const images: string[] = [];
+if (guide.data.cover) {
+  const generated = await getImage({
+    src: guide.data.cover,
+    width: Math.min(guide.data.cover.width, 1200),
+    format: "jpeg",
+    quality: 75,
+  });
+  images.push(new URL(generated.src, Astro.site).href);
+}
+if (guide.data.secondaryCover) {
+  const generated = await getImage({
+    src: guide.data.secondaryCover,
+    width: Math.min(guide.data.secondaryCover.width, 1200),
+    format: "jpeg",
+    quality: 75,
+  });
+  images.push(new URL(generated.src, Astro.site).href);
+}
+
+const pageUrl = absolute(`/guides/${guide.id}/`);
+const nodes: Record<string, unknown>[] = [breadcrumbNode(crumbs)];
+if (offer && guide.data.sku) {
+  nodes.push(
+    productNode({
+      name: guide.data.title,
+      description: guide.data.description,
+      sku: guide.data.sku,
+      image: images.length ? images : [absolute("/og-default.jpg")],
+      url: pageUrl,
+      price: offer.amount,
+      currency: offer.currency,
+      ready: offer.ready,
+    }),
+  );
+}
+if (guide.data.faq.length) nodes.push(faqNode(guide.data.faq));
+---
+
+<BaseLayout
+  title={guide.data.seoTitle}
+  description={guide.data.description}
+  ogImage={guide.data.cover}
+  ogAlt={guide.data.coverAlt}
+  jsonLd={graph(nodes)}
+  needsGumroad={needsGumroad([guide])}
+>
+  <div class="wrap">
+    <Breadcrumbs items={crumbs} />
+    <article class="product">
+      <header class="product-intro">
+        <p class="kicker">{guide.data.kicker}</p>
+        <h1>{guide.data.title}</h1>
+        <p class="lede">{guide.data.summary}</p>
+      </header>
+
+      <aside class="buybox">
+        {guide.data.cover && guide.data.coverAlt && (
+          <Photo
+            src={guide.data.cover}
+            alt={guide.data.coverAlt}
+            priority
+            sizes="(min-width: 960px) 340px, 92vw"
+          />
+        )}
+        {guide.data.secondaryCover && guide.data.secondaryCoverAlt && (
+          <Photo
+            src={guide.data.secondaryCover}
+            alt={guide.data.secondaryCoverAlt}
+            sizes="(min-width: 960px) 340px, 92vw"
+          />
+        )}
+        {offer && (
+          <>
+            <p class="price">{offer.formatted}</p>
+            <p class="pages-line">
+              {guide.data.pages ? `${guide.data.pages} pages` : "Digital guide"}
+              {guide.data.format ? ` · ${guide.data.format}` : ""}
+            </p>
+            {savings && (
+              <p class="meta">
+                The two guides are {savings.separateFormatted} bought separately. The bundle saves {savings.savingsFormatted}.
+              </p>
+            )}
+            <BuyButton guide={guide} />
+          </>
+        )}
+        {guide.data.status === "coming-soon" && (
+          <SignupForm id="signup-guide" heading="Email me when this guide is ready" />
+        )}
+      </aside>
+
+      <div class="product-story">
+        {guide.data.audience.length > 0 && (
+          <section>
+            <h2>Who it's for</h2>
+            <ul class="checklist">
+              {guide.data.audience.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        )}
+
+        {guide.data.includes.length > 0 && (
+          <section>
+            <h2>What's inside</h2>
+            <ul class="checklist">
+              {guide.data.includes.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        )}
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        {guide.data.samples.length > 0 && (
+          <section>
+            <h2>Sample pages</h2>
+            <p class="meta">Short excerpts, not the chapters. The PDF is the rest.</p>
+            {guide.data.samples.map((sample) => (
+              <div class="sample">
+                <h3>{sample.heading}</h3>
+                <p>{sample.text}</p>
+              </div>
+            ))}
+          </section>
+        )}
+
+        {guide.data.faq.length > 0 && (
+          <section class="faq">
+            <h2>Questions</h2>
+            {guide.data.faq.map((item) => (
+              <details>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </section>
+        )}
+
+        {articles.length > 0 && (
+          <section>
+            <h2>From the journal</h2>
+            <ul class="article-list">
+              {articles.map((article) => (
+                <li>
+                  <h3><a href={`/articles/${article.id}/`}>{article.data.title}</a></h3>
+                  <p>{article.data.description}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {related.length > 0 && (
+          <section>
+            <h2>Related guides</h2>
+            <div class="cta-row">
+              {related.map((item) => (
+                <a class="cta" href={`/guides/${item.id}/`}>
+                  <span>{item.data.kicker}</span>
+                  <strong>{item.data.title}</strong>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <AffiliateDisclosure />
+      </div>
+    </article>
+  </div>
+</BaseLayout>

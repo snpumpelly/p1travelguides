@@ -1,0 +1,57 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import GuideCard from "../../components/GuideCard.astro";
+import { absolute, breadcrumbNode, graph } from "../../lib/seo";
+import hero from "../../assets/photos/lm-cover-goodyear-bridge.jpg";
+
+const guides = (await getCollection("guides")).sort((a, b) => a.data.order - b.data.order);
+const available = guides.filter((guide) => guide.data.status === "available");
+const soon = guides.filter((guide) => guide.data.status === "coming-soon");
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Guides", href: "/guides/" },
+];
+const jsonLd = graph([
+  breadcrumbNode(crumbs),
+  {
+    "@type": "ItemList",
+    name: "P1 travel guides",
+    itemListElement: guides.map((guide, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: guide.data.title,
+      url: absolute(`/guides/${guide.id}/`),
+    })),
+  },
+]);
+---
+
+<BaseLayout
+  title="Travel Guides"
+  description="Digital travel guides by Stuart Pumpelly, published by P1 Management LLC. Le Mans, Provence and the Riviera, and a Daytona guide still in progress."
+  ogImage={hero}
+  ogAlt="Stuart's group under the Goodyear bridge after the 2026 24 Hours of Le Mans."
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <Breadcrumbs items={crumbs} />
+    <header class="section">
+      <p class="kicker">The shelf</p>
+      <h1>Guides</h1>
+      <p class="lede">First-hand PDFs. Buy the one that matches the trip you are actually taking.</p>
+      <p>
+        The race guide and the Riviera add-on overlap the south of France with the standalone Provence guide. Read the product page before you buy both versions of the same ten days.
+      </p>
+    </header>
+    <div class="grid-cards">
+      {available.map((guide) => <GuideCard guide={guide} />)}
+    </div>
+    {soon.map((guide) => (
+      <div class="section">
+        <GuideCard guide={guide} showSignup />
+      </div>
+    ))}
+  </div>
+</BaseLayout>

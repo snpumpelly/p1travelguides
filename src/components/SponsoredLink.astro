@@ -1,0 +1,14 @@
+---
+/**
+ * Use this only for a real paid or affiliate partner link.
+ * There are none on the site yet. Do not point it at a placeholder.
+ */
+interface Props {
+  href: string;
+  class?: string;
+}
+const { href, class: className } = Astro.props;
+---
+<a class={className} href={href} rel="sponsored nofollow noopener noreferrer" target="_blank">
+  <slot />
+</a>

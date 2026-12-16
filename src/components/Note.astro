@@ -1,0 +1,11 @@
+---
+interface Props {
+  title?: string;
+  kind?: "warn" | "tip";
+}
+const { title = "Check before you book", kind = "warn" } = Astro.props;
+---
+<aside class:list={["note", kind === "tip" && "tip"]}>
+  <p class="note-title">{title}</p>
+  <slot />
+</aside>

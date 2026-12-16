@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { offerFor } from "../lib/catalog";
+
+interface Props {
+  guide: CollectionEntry<"guides">;
+}
+const offer = offerFor(Astro.props.guide);
+---
+
+{offer && offer.ready && (
+  <a class="btn gumroad-button" href={offer.gumroadUrl} data-gumroad-overlay-checkout="true">
+    Buy the guide — {offer.formatted}
+  </a>
+)}
+{offer && !offer.ready && (
+  <div class="buy-pending">
+    <button class="btn" type="button" disabled>Buy the guide — {offer.formatted}</button>
+    <p>
+      Checkout isn't connected yet. The Gumroad link for this guide is still a TODO in the site config, so this button does not open a payment page and nothing is charged.
+    </p>
+  </div>
+)}

@@ -2,7 +2,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-const priceKey = z.enum(["leMans", "rivieraAddon", "bundle", "provence"]);
+const priceKey = z.enum(["leMans", "rivieraAddon", "bundle", "provence", "daytona"]);
 
 const guides = defineCollection({
   loader: glob({ base: "./src/content/guides", pattern: "**/*.md" }),

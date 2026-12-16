@@ -37,17 +37,16 @@ export const prices = {
 };
 
 /**
- * TODO: replace each value with the real Gumroad product URL.
- * A blank URL, or any URL containing "TODO", keeps the buy button disabled.
+ * A blank URL, or any URL containing "TODO", keeps that buy button disabled.
  * Accepted shapes:
  *   https://gumroad.com/l/your-product
  *   https://yourname.gumroad.com/l/your-product
  */
 export const gumroad = {
-  leMans: "https://gumroad.com/l/TODO-americans-to-le-mans",
-  rivieraAddon: "https://gumroad.com/l/TODO-after-le-mans-riviera",
-  bundle: "https://gumroad.com/l/TODO-le-mans-riviera-bundle",
-  provence: "https://gumroad.com/l/TODO-provence-and-the-riviera",
+  leMans: "https://traveler81.gumroad.com/l/le-mans",
+  rivieraAddon: "https://traveler81.gumroad.com/l/riviera-addon",
+  bundle: "https://traveler81.gumroad.com/l/le-mans-riviera-bundle",
+  provence: "https://traveler81.gumroad.com/l/provence-riviera",
   daytona: "https://traveler81.gumroad.com/l/daytona-rolex-24-guide",
 };
 

@@ -23,8 +23,8 @@ Change public values in `site.config.mjs` only.
 | --- | --- |
 | `domain` | `p1travelguides.com` until you buy a different name. The build writes this into `public/CNAME` and into `dist/CNAME`. |
 | `contactEmail` | `hello@p1travelguides.com`. This is the only contact address. The site does not collect email. |
-| `prices` | Le Mans $24, Riviera add-on $12, bundle $29, Provence & the Riviera $19. |
-| `gumroad.*` | Replace each `TODO` URL with a real `https://gumroad.com/l/…` or `https://yourname.gumroad.com/l/…` link. Until then the buy button is disabled and nothing is charged. |
+| `prices` | Le Mans $24, Riviera add-on $12, bundle $29, Provence & the Riviera $19, Daytona $19. |
+| `gumroad.*` | Live product URLs on traveler81.gumroad.com. A blank URL, or one containing `TODO`, keeps that buy button disabled. |
 | `base` | Leave it as `/` for this custom domain. |
 
 A Gumroad URL that contains `TODO` is treated as not ready.
@@ -99,7 +99,7 @@ The site does not collect email. There is no signup form and no mailing list. Qu
 
 Add `src/content/guides/<slug>.md`. The front matter matches the other guides: title, summary, audience, what's inside, a few sample paragraphs, and an FAQ. Set `priceKey` to a key that already exists in `site.config.mjs`, and add the Gumroad URL beside that key.
 
-A guide that is not for sale yet uses `status: coming-soon` and no `priceKey`. That is what the Daytona page does. It does not publish prices or rules that are still marked to verify.
+A guide that is not for sale yet uses `status: coming-soon` and no `priceKey`. It does not publish a price or a checkout link.
 
 The next guide, whenever you write it, is another file in that folder. Petit Le Mans is the one named in the notes after Daytona. A Maui guide would be the same kind of file. Neither is a page on the site until you add it.
 
@@ -125,4 +125,4 @@ The analytics slot in `src/layouts/BaseLayout.astro` is an HTML comment. Plausib
 
 ## Legal pages
 
-Privacy states that the site does not collect personal data, and that Gumroad handles checkout when a guide is sold. The terms say a purchase is a personal PDF, and that checkout is not connected yet. Buy buttons stay off until the Gumroad URLs are real.
+Privacy states that the site does not collect personal data, and that Gumroad handles checkout. The terms say a purchase is a personal PDF and that the buy button opens Gumroad.

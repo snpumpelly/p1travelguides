@@ -273,7 +273,7 @@ h3 { font-size: 1.35rem; color: var(--navy); margin: 1.4rem 0 0.4rem; }
 }
 .card-media { display: block; background: var(--green); }
 .card-media .figure { margin: 0; }
-.card-media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.card-media img { width: 100%; height: auto; aspect-ratio: 17 / 22; object-fit: contain; background: var(--green); }
 .card-body { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
 .card-body h3 { margin: 0; font-size: 1.55rem; }
 .card-body h3 a { color: inherit; text-decoration: none; }

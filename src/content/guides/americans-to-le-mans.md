@@ -10,8 +10,8 @@ priceKey: leMans
 sku: p1-americans-to-le-mans
 pages: 49
 format: PDF download
-cover: ../../assets/photos/lm-cover-goodyear-bridge.jpg
-coverAlt: Three of Stuart's group under the Goodyear bridge on the track after the 2026 24 Hours of Le Mans.
+cover: ../../assets/covers/le-mans-cover.webp
+coverAlt: Book cover for Americans to Le Mans. Three people in pink caps stand under the Goodyear bridge, the title set in large type across the photo, and a dark green panel below reads a first-timer's guide by Stuart Pumpelly.
 audience:
   - You're already planning to go, and you want the logistics before you book.
   - You're coming from the U.S., maybe with a spouse, grown kids, or a few friends.

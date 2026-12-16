@@ -10,8 +10,8 @@ priceKey: rivieraAddon
 sku: p1-after-le-mans-riviera
 pages: 53
 format: PDF download
-cover: ../../assets/photos/villefranche-welcome-hotel-balcony.jpg
-coverAlt: Harbor view from a balcony at the Welcome Hotel in Villefranche-sur-Mer, with boats in the bay and the hill behind the port.
+cover: ../../assets/covers/riviera-addon-cover.webp
+coverAlt: Book cover for After Le Mans, Provence and the Riviera. A stone passage frames a person walking toward the sea, the title set across the top, and a dark green panel below lists ten days in Aix, Cassis, Nice, Èze, Villefranche, and Monaco.
 audience:
   - You already have the Le Mans guide, or you're buying the two together.
   - You want the south of France after the race, not a second copy of the race chapters.

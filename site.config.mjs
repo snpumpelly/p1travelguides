@@ -33,6 +33,7 @@ export const prices = {
   rivieraAddon: { amount: 12, currency: "USD" },
   bundle: { amount: 29, currency: "USD" },
   provence: { amount: 19, currency: "USD" },
+  daytona: { amount: 19, currency: "USD" },
 };
 
 /**
@@ -47,6 +48,7 @@ export const gumroad = {
   rivieraAddon: "https://gumroad.com/l/TODO-after-le-mans-riviera",
   bundle: "https://gumroad.com/l/TODO-le-mans-riviera-bundle",
   provence: "https://gumroad.com/l/TODO-provence-and-the-riviera",
+  daytona: "https://traveler81.gumroad.com/l/daytona-rolex-24-guide",
 };
 
 const GUMROAD_URL = /^https:\/\/([a-z0-9-]+\.)?gumroad\.com\/l\/[a-z0-9][a-z0-9_-]*$/i;

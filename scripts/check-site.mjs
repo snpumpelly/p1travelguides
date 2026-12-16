@@ -82,7 +82,14 @@ for (const file of htmlFiles) {
   if (!canonical.startsWith(`https://${domain}`)) fail(`${rel} canonical is ${canonical || "missing"}`);
   if (!ogTitle || !ogImage.startsWith(`https://${domain}`)) fail(`${rel} is missing Open Graph title or image`);
   if (twitter !== "summary_large_image") fail(`${rel} twitter card is ${twitter || "missing"}`);
-  if (/TODO-|gumroad\.com/i.test(html)) fail(`${rel} publishes a Gumroad or TODO checkout URL`);
+  const daytonaCheckout = "https://traveler81.gumroad.com/l/daytona-rolex-24-guide";
+  const withoutDaytonaCheckout = html.split(daytonaCheckout).join("").split("https://gumroad.com/js/gumroad.js").join("");
+  if (rel === "guides/rolex-24-at-daytona/index.html") {
+    if (!html.includes(`href="${daytonaCheckout}"`)) fail("Daytona buy link is missing");
+    if (/TODO-|gumroad\.com/i.test(withoutDaytonaCheckout)) fail("Daytona publishes another checkout URL");
+  } else if (/TODO-|gumroad\.com/i.test(html)) {
+    fail(`${rel} publishes a Gumroad or TODO checkout URL`);
+  }
   if (/data-netlify|netlify-honeypot/i.test(html)) fail(`${rel} still uses Netlify Forms`);
   if (/aggregateRating|reviewCount|"@type":"Review"/i.test(html)) fail(`${rel} includes a rating or review`);
 
@@ -110,7 +117,10 @@ for (const file of htmlFiles) {
     }
   }
   if (rel === "guides/rolex-24-at-daytona/index.html") {
-    if (types.has("Product") || types.has("Offer")) fail("Daytona must not be a product until the guide exists");
+    if (!types.has("Product") || !types.has("Offer")) fail("Daytona is missing Product and Offer schema");
+    if (!html.includes("https://schema.org/InStock")) fail("Daytona should be InStock");
+    if (html.includes("https://schema.org/PreOrder")) fail("Daytona should not stay PreOrder");
+    if (html.includes("buy-pending")) fail("Daytona buy button should be a live checkout link");
     if (!html.includes(`mailto:${contactEmail}`)) fail("Daytona should invite questions by email");
   }
   if (/<form[\s>]/i.test(html)) fail(`${rel} still has a form`);
@@ -151,6 +161,7 @@ const expectedPrices = [
   ["guides/after-le-mans-provence-and-the-riviera/index.html", prices.rivieraAddon.amount],
   ["guides/le-mans-and-riviera/index.html", prices.bundle.amount],
   ["guides/provence-and-the-riviera/index.html", prices.provence.amount],
+  ["guides/rolex-24-at-daytona/index.html", prices.daytona.amount],
 ];
 for (const [rel, amount] of expectedPrices) {
   const html = readFileSync(join(dist.pathname, rel), "utf8");

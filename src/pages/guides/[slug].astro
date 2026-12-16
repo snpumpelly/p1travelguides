@@ -119,6 +119,9 @@ if (guide.data.faq.length) nodes.push(faqNode(guide.data.faq));
               </p>
             )}
             <BuyButton guide={guide} />
+            <p class="meta">
+              <a href="/terms/#refunds">48-hour satisfaction guarantee</a>: if the guide isn't right for you, <a href={`mailto:${contactEmail}`}>email us</a> and we'll make it right or refund you.
+            </p>
           </>
         )}
         {guide.data.status === "coming-soon" && (

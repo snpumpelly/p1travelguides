@@ -12,7 +12,7 @@ const crumbs = [
 
 <BaseLayout
   title="Contact"
-  description="Contact P1 Travel Guides, published by P1 Management LLC. The public email address is a placeholder until the domain and mailbox exist."
+  description="Contact P1 Travel Guides, published by P1 Management LLC. Email hello@p1travelguides.com. There is no contact form and no mailing list."
   jsonLd={graph([breadcrumbNode(crumbs)])}
 >
   <div class="wrap">
@@ -20,19 +20,15 @@ const crumbs = [
     <article class="section prose">
       <p class="kicker">Contact</p>
       <h1>Write to us</h1>
-      <div class="draft">
-        <strong>TODO for the owner.</strong>
-        The address below is a placeholder in the site config. Confirm the mailbox once p1travelguides.com exists. Until that inbox is real, treat the link as unpublished.
-      </div>
       <p>
         {publisher} publishes P1 Travel Guides. For a question about a guide, a correction, or a bulk order, email
         <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
       </p>
       <p>
-        This site is static. There is no contact form backend, because a form with nowhere to go would pretend to send a message. The Daytona email box on the guides page works the same way. It stays off until a Buttondown, MailerLite, or ConvertKit address is set.
+        That is the only contact address. This site does not collect email. There is no contact form and no mailing list.
       </p>
       <p>
-        Purchases, once checkout is connected, are handled by Gumroad. Refund questions belong with the <a href="/terms/#refunds">refund section</a> of the terms, which is still a draft for the owner to replace before any sale.
+        Purchases, once checkout is connected, are handled by Gumroad. A question about a purchase can go to the same address, or to the <a href="/terms/#refunds">refund section</a> of the terms.
       </p>
     </article>
   </div>

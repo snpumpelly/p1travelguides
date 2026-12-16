@@ -1,7 +1,6 @@
 # Optional. GitHub Pages is the host this repo is set up for.
 # Use this file only if you later connect the repository to Netlify.
-# The email form does not use Netlify Forms. It posts to the provider
-# configured in site.config.mjs, which works on any static host.
+# There is no email form. Contact is a mailto link.
 
 [build]
   command = "npm run build"

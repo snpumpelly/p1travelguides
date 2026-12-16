@@ -1,13 +1,11 @@
 /**
  * P1 Travel Guides — the only place to change the public URL, prices,
- * Gumroad links, and the email sign-up.
+ * and Gumroad links.
  *
- * The domain is not purchased yet. When it is, change `domain` and rebuild.
- * GitHub Pages also needs that same hostname in the repository Pages settings.
+ * GitHub Pages needs the same hostname in the repository Pages settings.
  * See the README.
  */
 
-/** TODO: buy and connect this domain, then confirm it here. */
 export const domain = "p1travelguides.com";
 
 /** No trailing slash. */
@@ -26,10 +24,7 @@ export const author = "Stuart Pumpelly";
 export const tagline =
   "First-hand travel guides from people who've actually been. Everything you need to know before you go.";
 
-/**
- * TODO: confirm this mailbox once the domain exists and mail is set up.
- * The contact page uses it as a mailto link.
- */
+/** The only contact address. Pages that invite a question use this mailto link. */
 export const contactEmail = "hello@p1travelguides.com";
 
 /** USD prices for the digital PDFs. Change them here only. */
@@ -54,53 +49,12 @@ export const gumroad = {
   provence: "https://gumroad.com/l/TODO-provence-and-the-riviera",
 };
 
-/**
- * Email sign-up. This site is static (GitHub Pages), so the form POSTs
- * straight to a provider. Leave `provider` as null until you have one.
- * Until then the form is disabled and does not submit.
- *
- * Buttondown
- *   provider: "buttondown"
- *   action: "https://buttondown.com/api/emails/embed-subscribe/YOUR_USERNAME"
- *   emailField: "email"
- *   hiddenFields: { embed: "1" }
- *
- * MailerLite
- *   provider: "mailerlite"
- *   action: the form action URL from their HTML embed (not the JavaScript snippet)
- *   emailField: the email input name from that embed, often "fields[email]"
- *   hiddenFields: every hidden input from that embed
- *
- * ConvertKit / Kit
- *   provider: "convertkit"
- *   action: "https://app.kit.com/forms/YOUR_FORM_ID/subscriptions"
- *   emailField: "email_address"
- *   hiddenFields: {}
- */
-export const signup = {
-  /** @type {null | "buttondown" | "mailerlite" | "convertkit"} */
-  provider: null,
-  /** TODO: full HTTPS form POST URL from Buttondown, MailerLite, or ConvertKit. */
-  action: "",
-  emailField: "email",
-  /** @type {Record<string, string>} */
-  hiddenFields: {},
-  buttonLabel: "Email me when it's ready",
-};
-
 const GUMROAD_URL = /^https:\/\/([a-z0-9-]+\.)?gumroad\.com\/l\/[a-z0-9][a-z0-9_-]*$/i;
 
 export function isGumroadReady(url) {
   if (!url || typeof url !== "string") return false;
   if (/todo/i.test(url)) return false;
   return GUMROAD_URL.test(url);
-}
-
-export function isSignupReady(config = signup) {
-  if (!config?.provider || !config.action) return false;
-  if (!/^https:\/\//i.test(config.action)) return false;
-  if (/todo/i.test(config.action)) return false;
-  return ["buttondown", "mailerlite", "convertkit"].includes(config.provider);
 }
 
 export function formatPrice(amount) {

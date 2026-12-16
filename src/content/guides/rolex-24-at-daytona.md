@@ -1,8 +1,8 @@
 ---
 title: Rolex 24 at Daytona
 seoTitle: Rolex 24 at Daytona — Coming Soon
-description: A first-hand Rolex 24 guide is in progress. Stuart Pumpelly has been to the race at least fifteen times. Leave an email and the page will say when the PDF exists.
-summary: I've been to the Rolex 24 at least fifteen times, and I've always stayed inside the track. The PDF is not written yet. This page is the placeholder, not the guide.
+description: A first-hand Rolex 24 guide is in progress. Stuart Pumpelly has been to the race at least fifteen times. The PDF is not for sale yet.
+summary: I've been to the Rolex 24 at least fifteen times, and I've always stayed inside the track. The PDF is not written yet.
 kicker: Coming soon
 status: coming-soon
 order: 5
@@ -16,7 +16,7 @@ includes:
   - What I'm still checking against current rules before I print a number.
 faq:
   - question: Can I buy it yet?
-    answer: No. There is no price and no Gumroad link because the guide is not finished. The email form is for a note when it is ready. If that form is still switched off, the site config does not have an email provider yet, and the box does not submit.
+    answer: No. There is no price and no Gumroad link because the guide is not finished. Questions can go to hello@p1travelguides.com.
   - question: Is this the Le Mans advice with the name changed?
     answer: No. Daytona is a different weekend. I have been at least fifteen times, and I have always stayed inside the track. Food, camping, and how you get back to a bed are not the Le Mans version. I'm not going to paste half-checked rules on this page and call it a guide.
   - question: What still needs a check?
@@ -29,4 +29,4 @@ I've been to the Rolex 24 at Daytona at least fifteen times. Every one of those 
 
 The PDF does not exist yet. When it does, it will be the practical version. How to get a pass after the public sale sells out, how I use Thursday, why I don't want to be driving in and out on Saturday, where I watch the start, and how the night goes. A handful of prices and rules are still unchecked, so I'm not putting them on this page. A wrong number is worse than a short page.
 
-If you want a note when the file is actually for sale, use the form. It only sends mail once an email provider is connected. Until then it is off, on purpose.
+Questions about this page can go to [hello@p1travelguides.com](mailto:hello@p1travelguides.com).

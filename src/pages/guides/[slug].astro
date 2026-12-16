@@ -5,8 +5,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import BuyButton from "../../components/BuyButton.astro";
 import Photo from "../../components/Photo.astro";
-import SignupForm from "../../components/SignupForm.astro";
 import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
+import { contactEmail } from "../../../site.config.mjs";
 import { bundleSavings, needsGumroad, offerFor, relatedGuides } from "../../lib/catalog";
 import { absolute, breadcrumbNode, faqNode, graph, productNode } from "../../lib/seo";
 
@@ -122,7 +122,10 @@ if (guide.data.faq.length) nodes.push(faqNode(guide.data.faq));
           </>
         )}
         {guide.data.status === "coming-soon" && (
-          <SignupForm id="signup-guide" heading="Email me when this guide is ready" />
+          <p>
+            This guide is not for sale yet. Questions:
+            <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+          </p>
         )}
       </aside>
 

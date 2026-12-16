@@ -1,6 +1,6 @@
 # P1 Travel Guides
 
-Static site for the travel guides Stuart Pumpelly writes and P1 Management LLC publishes. The planned address is [p1travelguides.com](https://p1travelguides.com). The domain is not connected yet.
+Static site for the travel guides Stuart Pumpelly writes and P1 Management LLC publishes. The address is [p1travelguides.com](https://p1travelguides.com).
 
 The site is a set of files. GitHub Pages is the host to use. `netlify.toml` is an optional alternative if you later point the same repository at Netlify. Nothing here needs a server, a secret, or an analytics key.
 
@@ -22,13 +22,12 @@ Change public values in `site.config.mjs` only.
 | Value | What to do |
 | --- | --- |
 | `domain` | `p1travelguides.com` until you buy a different name. The build writes this into `public/CNAME` and into `dist/CNAME`. |
-| `contactEmail` | `hello@p1travelguides.com` is a placeholder. Confirm the mailbox once the domain has mail. |
+| `contactEmail` | `hello@p1travelguides.com`. This is the only contact address. The site does not collect email. |
 | `prices` | Le Mans $24, Riviera add-on $12, bundle $29, Provence & the Riviera $19. |
 | `gumroad.*` | Replace each `TODO` URL with a real `https://gumroad.com/l/…` or `https://yourname.gumroad.com/l/…` link. Until then the buy button is disabled and nothing is charged. |
-| `signup` | Leave `provider` as `null` until you have Buttondown, MailerLite, or ConvertKit. The form stays disabled and does not submit. The comments in the file are the three setups. |
 | `base` | Leave it as `/` for this custom domain. |
 
-A URL that contains `TODO`, or a signup action that is not `https`, is treated as not ready.
+A Gumroad URL that contains `TODO` is treated as not ready.
 
 ## GitHub Pages
 
@@ -90,13 +89,11 @@ GitHub requests a certificate from Let's Encrypt. That can take up to 24 hours, 
 
 The site then answers at `https://p1travelguides.com`. `http://` and `www` redirect there.
 
-## Checkout and the mailing list
+## Checkout and contact
 
 Buy buttons call Gumroad only when `isGumroadReady` accepts the URL. There is no card form on this site. Gumroad's overlay script is added only after a real URL is in the config.
 
-The Daytona email box posts straight to the provider in `signup.action`. Buttondown, MailerLite, and ConvertKit each give you an HTML form action. Paste that action, the email field name, and any hidden fields. Do not paste a JavaScript embed. Until `provider` is set, the inputs are disabled, the form has no `action`, and nothing is stored.
-
-There is no contact form. The contact page is a `mailto:` link.
+The site does not collect email. There is no signup form and no mailing list. Questions use a `mailto:` link to `contactEmail`.
 
 ## Add a guide
 
@@ -112,7 +109,7 @@ Add `src/content/articles/<slug>.mdx`. Set `relatedGuides` to guide ids that exi
 
 ## Optional: Netlify or Vercel
 
-`netlify.toml` builds with `npm run build` and publishes `dist/`. It sets security headers and long cache headers for `/_astro/*` and `/fonts/*`. It does not add a single-page redirect, and it does not use Netlify Forms. The email box would still post to the provider in `site.config.mjs`.
+`netlify.toml` builds with `npm run build` and publishes `dist/`. It sets security headers and long cache headers for `/_astro/*` and `/fonts/*`. It does not add a single-page redirect, and it does not use Netlify Forms.
 
 On Vercel, import the repository, leave the framework as Astro, and publish the static `dist` output. Do not add a server adapter. Set the production domain to the same hostname as `domain`.
 
@@ -128,4 +125,4 @@ The analytics slot in `src/layouts/BaseLayout.astro` is an HTML comment. Plausib
 
 ## Legal pages
 
-Privacy, terms, and the refund section are drafts, marked on the pages. Replace them before you turn the buy buttons on.
+Privacy states that the site does not collect personal data, and that Gumroad handles checkout when a guide is sold. The terms say a purchase is a personal PDF, and that checkout is not connected yet. Buy buttons stay off until the Gumroad URLs are real.

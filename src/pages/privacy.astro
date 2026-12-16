@@ -12,7 +12,7 @@ const crumbs = [
 
 <BaseLayout
   title="Privacy"
-  description="Draft privacy notice for P1 Travel Guides. The static site does not run analytics or collect email until the owner connects a provider."
+  description="Privacy notice for P1 Travel Guides. The site has no mailing list and does not collect personal data. Gumroad handles checkout data when a guide is sold."
   jsonLd={graph([breadcrumbNode(crumbs)])}
 >
   <div class="wrap">
@@ -20,41 +20,29 @@ const crumbs = [
     <article class="section prose">
       <p class="kicker">Privacy</p>
       <h1>Privacy notice</h1>
-      <div class="draft">
-        <strong>Draft for owner review.</strong>
-        This is placeholder text so the page is not empty. It is not legal advice and it is not the final policy. Replace it before you take payments or switch on the mailing list.
-      </div>
       <p>
-        {siteName} is published by {publisher}. This page describes the site as it is built today, in plain language.
+        {siteName} is published by {publisher}. This page describes what the site does with personal information.
       </p>
-      <h2>What this site collects right now</h2>
+      <h2>What this site collects</h2>
       <p>
-        The pages are static files. There is no account system. There is no analytics tag in the code, and no advertising cookie. A commented slot exists for Plausible or Google Analytics. It does nothing until someone pastes a real tag and deploys again.
+        This website does not collect personal data. There is no account, no analytics tag, no mailing list, and no email signup. The pages are static files.
+      </p>
+      <h2>Checkout</h2>
+      <p>
+        When a guide is for sale, the buy button goes to Gumroad. Gumroad handles the checkout, including the payment and the information collected there. This site does not see the card number. Gumroad's privacy policy covers that checkout.
       </p>
       <p>
-        The email box for the Daytona guide is switched off. It has no form action, the fields are disabled, and nothing you type is stored or sent. When a provider is connected, the form will post directly to Buttondown, MailerLite, or ConvertKit. That company will hold the address under its own policy. {publisher} will not run that server.
-      </p>
-      <h2>Payments</h2>
-      <p>
-        The buy buttons are disabled until a real Gumroad link is in the site config. When they are turned on, Gumroad processes the card. This site does not see the card number. Gumroad's own privacy policy is the one that covers the checkout.
+        Until a real Gumroad link is configured, the buy buttons on this site do not open a checkout and do not send anything.
       </p>
       <h2>Email you send us</h2>
       <p>
-        If you write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>, that message sits in whatever mailbox the owner attaches to the domain. The address itself is still a placeholder until the domain and the mailbox exist. Don't send anything sensitive to it before that is confirmed.
+        If you write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>, that message goes to that mailbox. The site does not store a copy.
       </p>
-      <h2>Hosting</h2>
+      <h2>Contact</h2>
       <p>
-        The planned host is GitHub Pages. GitHub receives the usual server logs for a static site, such as IP address and the page requested. That is their infrastructure, described in GitHub's privacy statement. An optional Netlify setup is documented and is not the default.
+        Questions about this notice go to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
       </p>
-      <h2>What we don't do</h2>
-      <p>
-        We don't sell personal information. There is no customer list on this website to sell. We don't use the guides' stories as a source of other people's contact details.
-      </p>
-      <h2>Changes and contact</h2>
-      <p>
-        If this notice changes, the new text will be on this page with a new date. Questions go to the contact address above, once it is a real mailbox. Until the owner replaces this draft, do not treat it as a finished privacy policy.
-      </p>
-      <p>Draft dated 16 December 2026.</p>
+      <p>16 December 2026.</p>
     </article>
   </div>
 </BaseLayout>

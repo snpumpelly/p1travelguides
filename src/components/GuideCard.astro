@@ -1,14 +1,12 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import Photo from "./Photo.astro";
-import SignupForm from "./SignupForm.astro";
 import { offerFor } from "../lib/catalog";
 
 interface Props {
   guide: CollectionEntry<"guides">;
-  showSignup?: boolean;
 }
-const { guide, showSignup = false } = Astro.props;
+const { guide } = Astro.props;
 const offer = offerFor(guide);
 const href = `/guides/${guide.id}/`;
 const soon = guide.data.status === "coming-soon";
@@ -36,6 +34,5 @@ const soon = guide.data.status === "coming-soon";
     )}
     {soon && <p class="flag">Coming soon</p>}
     <a class="text-link" href={href}>{soon ? "Read where it stands" : "See what's inside"}</a>
-    {showSignup && soon && <SignupForm id={`signup-${guide.id}`} heading="Email me when Daytona is ready" />}
   </div>
 </article>

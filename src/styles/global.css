@@ -347,7 +347,7 @@ h3 { font-size: 1.35rem; color: var(--navy); margin: 1.4rem 0 0.4rem; }
 }
 .buybox .figure { margin: 0 0 0.9rem; }
 .buybox img { width: 100%; }
-.buy-pending p, .signup p { margin: 0.55rem 0 0; font-size: 0.98rem; }
+.buy-pending p { margin: 0.55rem 0 0; font-size: 0.98rem; }
 .pages-line { margin: 0.35rem 0 0.8rem; color: var(--muted); }
 
 @media (min-width: 960px) {
@@ -456,49 +456,11 @@ figcaption {
 .faq summary:hover { color: var(--green); }
 .faq details p { margin: 0.4rem 0 0.6rem; }
 
-.signup label {
-  display: block;
-  font-weight: 700;
-  margin-bottom: 0.3rem;
-}
-.signup input[type="email"] {
-  width: 100%;
-  min-height: 48px;
-  padding: 0.55rem 0.7rem;
-  border: 1px solid #b7b1a2;
-  background: white;
-  font: inherit;
-  color: var(--ink);
-}
-.signup button { margin-top: 0.7rem; width: 100%; }
-.signup-off {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px dashed var(--gold-soft);
-  padding: 0.9rem;
-}
-.card-soon .signup-off { background: rgba(0, 0, 0, 0.15); }
-.page-narrow .signup-off,
-.signup-panel {
-  background: var(--cream-2);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--gold);
-  padding: 1rem;
-}
-.signup-status { margin-top: 0 !important; }
-
 .disclosure {
   font-size: 0.95rem;
   color: var(--muted);
   margin-top: 2rem;
 }
-
-.draft {
-  background: var(--warn);
-  border: 1px solid var(--gold);
-  padding: 0.9rem 1rem;
-  margin: 1rem 0 1.4rem;
-}
-.draft strong { color: #6d5218; }
 
 .cta-row {
   display: grid;

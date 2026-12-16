@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
-import { domain, prices } from "../site.config.mjs";
+import { contactEmail, domain, prices } from "../site.config.mjs";
 
 const dist = new URL("../dist/", import.meta.url);
 const failures = [];
@@ -111,12 +111,17 @@ for (const file of htmlFiles) {
   }
   if (rel === "guides/rolex-24-at-daytona/index.html") {
     if (types.has("Product") || types.has("Offer")) fail("Daytona must not be a product until the guide exists");
-    if (!html.includes("signup-off")) fail("Daytona signup should be in the disabled state");
+    if (!html.includes(`mailto:${contactEmail}`)) fail("Daytona should invite questions by email");
   }
-
-  if (html.includes("signup-off")) {
-    if (/<form[^>]*action=/i.test(html)) fail(`${rel} disabled signup still has a form action`);
-    if (!html.includes("disabled")) fail(`${rel} disabled signup is missing disabled fields`);
+  if (/<form[\s>]/i.test(html)) fail(`${rel} still has a form`);
+  if (/type="email"|signup-off|signup-on|buttondown|mailerlite|convertkit|leave an email|email me when|get notified/i.test(html)) {
+    fail(`${rel} still collects email or invites a signup`);
+  }
+  if (
+    ["contact/index.html", "privacy/index.html", "terms/index.html"].includes(rel) &&
+    (/\b(draft|placeholder)\b/i.test(html) || !html.includes(`mailto:${contactEmail}`))
+  ) {
+    fail(`${rel} should name ${contactEmail} and drop draft or placeholder wording`);
   }
   if (html.includes("buy-pending") && !html.includes("<button") ) {
     fail(`${rel} checkout placeholder is missing its disabled button`);

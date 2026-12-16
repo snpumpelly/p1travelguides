@@ -10,6 +10,8 @@ priceKey: daytona
 sku: p1-daytona-rolex-24
 pages: 44
 format: PDF download
+cover: ../../assets/covers/daytona-rolex-24-cover.webp
+coverAlt: Book cover for Rolex 24 at Daytona. Two people stand in front of a crowd on the infield, the title set in large type across the photo, and a dark green panel below reads a first-timer's guide by Stuart Pumpelly.
 audience:
   - You're going to the Rolex 24 and you want the weekend sorted before you book.
   - You want notes from someone who has been at least fifteen times and always stayed inside the track.

@@ -85,13 +85,7 @@ const fontBase = import.meta.env.BASE_URL;
     <link rel="preload" href={`${fontBase}fonts/source-sans-3-latin-wght-normal.woff2`} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={`${fontBase}fonts/playfair-display-latin-wght-normal.woff2`} as="font" type="font/woff2" crossorigin />
     {jsonLd && <JsonLd data={jsonLd} />}
-    <!--
-      Analytics slot, left empty on purpose. No keys live in this repo.
-      Plausible, after you have an account:
-      <script defer data-domain="p1travelguides.com" src="https://plausible.io/js/script.js"></script>
-      GA4, after you have a measurement ID:
-      <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXX"></script>
-    -->
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "846f48a438d64f5fa0ab39ad483f5c16"}'></script><!-- End Cloudflare Web Analytics -->
     {needsGumroad && <script is:inline defer src="https://gumroad.com/js/gumroad.js"></script>}
   </head>
   <body>

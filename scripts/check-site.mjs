@@ -62,9 +62,38 @@ const purchasable = new Set([
   "guides/provence-and-the-riviera/index.html",
 ]);
 
+// Static alias pages copied from public/. They are not full site pages.
+const redirects = new Map([
+  ["daytona-rolex-24/index.html", `https://${domain}/guides/rolex-24-at-daytona/`],
+]);
+
+function checkRedirect(rel, html, target) {
+  const refresh = attr(html, /http-equiv="refresh" content="([^"]*)"/i);
+  const canonical = attr(html, /<link rel="canonical" href="([^"]+)"/);
+  if (refresh !== `0; url=${target}`) fail(`${rel} refresh target is ${refresh || "missing"}`);
+  if (canonical !== target) fail(`${rel} canonical is ${canonical || "missing"}`);
+  if (!html.includes(`location.replace("${target}")`)) fail(`${rel} is missing location.replace`);
+  if (!html.includes(`href="${target}"`)) fail(`${rel} is missing a fallback link`);
+  const pathname = new URL(target).pathname.replace(/^\/+|\/+$/g, "");
+  try {
+    statSync(join(dist.pathname, pathname, "index.html"));
+  } catch {
+    fail(`${rel} redirects to missing ${target}`);
+  }
+  if (/<form[\s>]/i.test(html)) fail(`${rel} still has a form`);
+  if (/type="email"|signup-off|signup-on|buttondown|mailerlite|convertkit|leave an email|email me when|get notified/i.test(html)) {
+    fail(`${rel} still collects email or invites a signup`);
+  }
+  if (/TODO-|gumroad\.com/i.test(html)) fail(`${rel} publishes a Gumroad or TODO checkout URL`);
+}
+
 for (const file of htmlFiles) {
   const rel = relative(dist.pathname, file);
   const html = readFileSync(file, "utf8");
+  if (redirects.has(rel)) {
+    checkRedirect(rel, html, redirects.get(rel));
+    continue;
+  }
   const title = attr(html, /<title>([^<]*)<\/title>/);
   const description = attr(html, /<meta name="description" content="([^"]*)"/);
   const canonical = attr(html, /<link rel="canonical" href="([^"]+)"/);
@@ -133,6 +162,11 @@ for (const file of htmlFiles) {
   ) {
     fail(`${rel} should name ${contactEmail} and drop draft or placeholder wording`);
   }
+  if (rel === "terms/index.html") {
+    if (/once checkout exists/i.test(html)) fail(`${rel} still says checkout does not exist yet`);
+    if (!html.includes("Checkout is live on Gumroad.")) fail(`${rel} should say checkout is live on Gumroad`);
+    if (!/48-hour satisfaction guarantee/i.test(html)) fail(`${rel} should keep the 48-hour refund policy`);
+  }
   if (html.includes("buy-pending") && !html.includes("<button") ) {
     fail(`${rel} checkout placeholder is missing its disabled button`);
   }
@@ -175,6 +209,10 @@ if (cname !== domain) fail(`dist/CNAME is "${cname}", expected ${domain}`);
 const robots = readFileSync(new URL("robots.txt", dist), "utf8");
 if (!robots.includes(`https://${domain}/sitemap-index.xml`)) fail("robots.txt does not point at the sitemap");
 statSync(new URL("sitemap-index.xml", dist));
+for (const file of walk(dist.pathname).filter((item) => item.endsWith(".xml"))) {
+  const xml = readFileSync(file, "utf8");
+  if (xml.includes("/daytona-rolex-24")) fail(`${relative(dist.pathname, file)} lists the Daytona alias`);
+}
 const rss = readFileSync(new URL("rss.xml", dist), "utf8");
 if (!rss.includes("<item>")) fail("RSS feed has no items");
 

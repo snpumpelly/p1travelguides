@@ -1,0 +1,22 @@
+---
+import SponsoredLink from "./SponsoredLink.astro";
+import type { BookingGroup } from "../lib/booking";
+
+interface Props {
+  group: BookingGroup;
+}
+const { group } = Astro.props;
+---
+
+<section class="book-group">
+  <h2>{group.heading}</h2>
+  <p class="affiliate-label">Earns commissions. These are Expedia affiliate links. Booking through them may earn P1 Travel Guides a commission, at no extra cost to you.</p>
+  <ul class="book-list">
+    {group.links.map((link) => (
+      <li class="book-item">
+        <SponsoredLink href={link.href}>{link.label}</SponsoredLink>
+        {link.note && <p class="book-note">{link.note}</p>}
+      </li>
+    ))}
+  </ul>
+</section>

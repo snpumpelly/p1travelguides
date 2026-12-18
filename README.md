@@ -95,6 +95,10 @@ Buy buttons call Gumroad only when `isGumroadReady` accepts the URL. There is no
 
 The site does not collect email. There is no signup form and no mailing list. Questions use a `mailto:` link to `contactEmail`.
 
+## Plan and book
+
+`/book/` is the hub for hotel, rental car, and activity links. The four trip pages are `/book/petit-le-mans/`, `/book/rolex-24-daytona/`, `/book/le-mans/`, and `/book/provence-riviera/`. Expedia links on those pages use `SponsoredLink` and `rel="sponsored nofollow noopener noreferrer"`. Official race tickets are never affiliate links.
+
 ## Add a guide
 
 Add `src/content/guides/<slug>.md`. The front matter matches the other guides: title, summary, audience, what's inside, a few sample paragraphs, and an FAQ. Set `priceKey` to a key that already exists in `site.config.mjs`, and add the Gumroad URL beside that key.

@@ -1,0 +1,28 @@
+---
+interface TripLink {
+  href: string;
+  kicker: string;
+  title: string;
+}
+interface Props {
+  trips: TripLink[];
+}
+const { trips } = Astro.props;
+---
+
+{trips.length > 0 && (
+  <section class="plan-book">
+    <h2>Plan & Book Your Trip</h2>
+    <p>
+      Hotels, rental cars, and activities for this trip. Some of those booking links are Expedia affiliate links. Official race tickets are never affiliate links.
+    </p>
+    <div class="cta-row">
+      {trips.map((trip) => (
+        <a class="cta" href={trip.href}>
+          <span>{trip.kicker}</span>
+          <strong>{trip.title}</strong>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

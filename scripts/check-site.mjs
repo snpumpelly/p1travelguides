@@ -179,9 +179,118 @@ const rss = readFileSync(new URL("rss.xml", dist), "utf8");
 if (!rss.includes("<item>")) fail("RSS feed has no items");
 
 const banned = /four brothers|tamra|lana|todd|nicole|in circles/i;
+const staleAffiliate = /no affiliate links|does not earn a commission on tickets, hotels, or restaurants/i;
+const expediaUrls = [
+  "https://expedia.com/affiliate/4ARR5rr",
+  "https://expedia.com/affiliate/Vs07QR9",
+  "https://expedia.com/affiliate/CMMvJK2",
+  "https://expedia.com/affiliate/eml2Van",
+  "https://expedia.com/affiliate/yQ3XrZs",
+  "https://expedia.com/affiliate/pR07Idn",
+  "https://expedia.com/affiliate/AYXrf3o",
+  "https://expedia.com/affiliate/4hG7Q2t",
+  "https://expedia.com/affiliate/faCWbBv",
+  "https://expedia.com/affiliate/vfj73Qm",
+  "https://expedia.com/affiliate/Tha30wQ",
+  "https://expedia.com/affiliate/4VShK95",
+  "https://expedia.com/affiliate/3rtirRL",
+  "https://expedia.com/affiliate/Mgm9Qmc",
+  "https://expedia.com/affiliate/zau7KFq",
+  "https://expedia.com/affiliate/gji6lnE",
+  "https://expedia.com/affiliate/OjxaB1B",
+  "https://expedia.com/affiliate/aqikesT",
+  "https://expedia.com/affiliate/Dlaisad",
+  "https://expedia.com/affiliate/GHkQkPf",
+];
+const foundExpedia = new Set();
+const requiredBookPages = [
+  "book/index.html",
+  "book/petit-le-mans/index.html",
+  "book/rolex-24-daytona/index.html",
+  "book/le-mans/index.html",
+  "book/provence-riviera/index.html",
+];
+for (const rel of requiredBookPages) {
+  try {
+    statSync(join(dist.pathname, rel));
+  } catch {
+    fail(`Missing booking page ${rel}`);
+  }
+}
+
 for (const file of htmlFiles) {
+  const rel = relative(dist.pathname, file);
   const html = readFileSync(file, "utf8");
-  if (banned.test(html)) fail(`${relative(dist.pathname, file)} contains a banned phrase`);
+  if (banned.test(html)) fail(`${rel} contains a banned phrase`);
+  if (staleAffiliate.test(html)) fail(`${rel} still says the site has no affiliate links`);
+  if (!html.includes('href="/book/"')) fail(`${rel} is missing a Plan & Book link`);
+
+  const anchors = [...html.matchAll(/<a\b([^>]*)>/g)].map((match) => match[1]);
+  for (const attrs of anchors) {
+    const href = attr(attrs, /href="([^"]+)"/);
+    if (!href.startsWith("https://expedia.com/affiliate/")) continue;
+    foundExpedia.add(href);
+    const relAttr = attr(attrs, /rel="([^"]+)"/);
+    for (const token of ["sponsored", "nofollow", "noopener", "noreferrer"]) {
+      if (!relAttr.split(/\s+/).includes(token)) {
+        fail(`${rel} Expedia link ${href} is missing rel ${token}`);
+      }
+    }
+  }
+}
+
+for (const url of expediaUrls) {
+  if (!foundExpedia.has(url)) fail(`Missing Expedia affiliate URL ${url}`);
+}
+for (const url of foundExpedia) {
+  if (!expediaUrls.includes(url)) fail(`Unexpected Expedia affiliate URL ${url}`);
+}
+
+const americanBan = [
+  "book/petit-le-mans/index.html",
+  "book/rolex-24-daytona/index.html",
+  "book/provence-riviera/index.html",
+];
+for (const rel of americanBan) {
+  const html = readFileSync(join(dist.pathname, rel), "utf8");
+  if (/\bAmericans?\b/.test(html)) fail(`${rel} uses American framing outside Le Mans`);
+}
+
+const guideBookLinks = {
+  "guides/americans-to-le-mans/index.html": "/book/le-mans/",
+  "guides/after-le-mans-provence-and-the-riviera/index.html": "/book/provence-riviera/",
+  "guides/le-mans-and-riviera/index.html": "/book/le-mans/",
+  "guides/provence-and-the-riviera/index.html": "/book/provence-riviera/",
+  "guides/rolex-24-at-daytona/index.html": "/book/rolex-24-daytona/",
+};
+for (const [rel, href] of Object.entries(guideBookLinks)) {
+  const html = readFileSync(join(dist.pathname, rel), "utf8");
+  if (!html.includes("Plan &amp; Book Your Trip") && !html.includes("Plan & Book Your Trip")) {
+    fail(`${rel} is missing the Plan & Book Your Trip block`);
+  }
+  if (!html.includes(`href="${href}"`)) fail(`${rel} does not link to ${href}`);
+}
+const bundle = readFileSync(join(dist.pathname, "guides/le-mans-and-riviera/index.html"), "utf8");
+if (!bundle.includes('href="/book/provence-riviera/"')) {
+  fail("Bundle guide does not link to the Provence booking page");
+}
+
+const petit = readFileSync(join(dist.pathname, "book/petit-le-mans/index.html"), "utf8");
+if (!petit.includes("https://cgcbraselton.net/rentals")) fail("Petit Le Mans is missing the golf cart rental link");
+if (!petit.includes("678-447-1475")) fail("Petit Le Mans is missing the golf cart phone number");
+if (!/non-affiliate/i.test(petit)) fail("Petit Le Mans golf cart note is not marked non-affiliate");
+if (/<a[^>]+cgcbraselton\.net[^>]*sponsored/i.test(petit)) {
+  fail("Petit Le Mans golf cart link should not be marked sponsored");
+}
+
+const hub = readFileSync(join(dist.pathname, "book/index.html"), "utf8");
+if (!hub.includes("Some hotel, car rental, and activity links on these pages are Expedia affiliate links")) {
+  fail("Booking hub is missing the FTC affiliate disclosure");
+}
+
+const privacy = readFileSync(join(dist.pathname, "privacy/index.html"), "utf8");
+if (!/affiliate/i.test(privacy) || !/click/i.test(privacy)) {
+  fail("Privacy page should describe affiliate click tracking");
 }
 
 if (failures.length) {

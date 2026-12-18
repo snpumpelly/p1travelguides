@@ -462,6 +462,49 @@ figcaption {
   margin-top: 2rem;
 }
 
+.book-disclosure {
+  background: var(--warn);
+  border-left: 4px solid var(--gold);
+  padding: 0.9rem 1rem;
+  margin: 1.2rem 0 1.4rem;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.affiliate-label {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.book-list {
+  list-style: none;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.book-item {
+  background: white;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--gold);
+  padding: 0.9rem 1rem;
+}
+.book-item a {
+  font-weight: 700;
+}
+.book-note {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+.book-page h2 { margin-top: 1.8rem; }
+.plan-book { margin-top: 1.5rem; }
+.card-body h2 {
+  margin: 0;
+  font-size: 1.55rem;
+}
+.card-body h2 a { color: inherit; text-decoration: none; }
+.card-body h2 a:hover { text-decoration: underline; }
+
 .cta-row {
   display: grid;
   gap: 0.8rem;

@@ -1,0 +1,85 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import BookingGroup from "../../components/BookingGroup.astro";
+import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
+import { affiliateDisclosure, tripBySlug, trips } from "../../lib/booking";
+import { breadcrumbNode, graph } from "../../lib/seo";
+
+export function getStaticPaths() {
+  return trips.map((trip) => ({ params: { slug: trip.slug } }));
+}
+
+const slug = Astro.params.slug;
+if (!slug) throw new Error("Missing booking slug");
+const trip = tripBySlug(slug);
+if (!trip) throw new Error(`Missing booking trip ${slug}`);
+
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Plan & Book", href: "/book/" },
+  { name: trip.title, href: `/book/${trip.slug}/` },
+];
+---
+
+<BaseLayout
+  title={trip.seoTitle}
+  description={trip.description}
+  jsonLd={graph([breadcrumbNode(crumbs)])}
+>
+  <div class="wrap">
+    <Breadcrumbs items={crumbs} />
+    <article class="section book-page">
+      <header class="prose">
+        <p class="kicker">{trip.kicker}</p>
+        <h1>{trip.title}</h1>
+        <p class="lede">{trip.lede}</p>
+        <p class="book-disclosure">{affiliateDisclosure}</p>
+        {trip.intro.map((paragraph) => <p>{paragraph}</p>)}
+      </header>
+
+      {trip.groups.map((group) => <BookingGroup group={group} />)}
+
+      {trip.slug === "petit-le-mans" && (
+        <aside class="note">
+          <p class="note-title">Non-affiliate</p>
+          <p>
+            Road Atlanta's exclusive golf cart partner is Custom Golf Carts. This is not an affiliate link, and P1 Travel Guides does not earn a commission on it.
+            Rentals: <a href="https://cgcbraselton.net/rentals" rel="noopener noreferrer" target="_blank">cgcbraselton.net/rentals</a>.
+            Phone: <a href="tel:+16784471475">678-447-1475</a>.
+          </p>
+        </aside>
+      )}
+
+      {(trip.guideHref || trip.extraGuideHref) && (
+        <section>
+          <h2>The guide</h2>
+          <p>
+            {trip.guideHref && trip.guideLabel && (
+              <>
+                The long version is the <a href={trip.guideHref}>{trip.guideLabel}</a>.
+              </>
+            )}
+            {trip.extraGuideHref && trip.extraGuideLabel && (
+              <>
+                {" "}If that is the trip you are taking, also see the <a href={trip.extraGuideHref}>{trip.extraGuideLabel}</a>.
+              </>
+            )}
+          </p>
+        </section>
+      )}
+
+      {trip.slug === "petit-le-mans" && (
+        <section>
+          <h2>The other trips</h2>
+          <p>
+            Petit Le Mans does not have a PDF on this site yet. The booking links above are the planning page for this weekend.
+          </p>
+        </section>
+      )}
+
+      <p><a href="/book/">All Plan & Book pages</a></p>
+      <AffiliateDisclosure variant="booking" />
+    </article>
+  </div>
+</BaseLayout>

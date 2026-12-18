@@ -29,6 +29,7 @@ faq:
   - question: Is this the Le Mans advice with the name changed?
     answer: No. Daytona is a different weekend. I have been at least fifteen times, and I have always stayed inside the track. Food, camping, and how you get back to a bed are not the Le Mans version.
 related:
+  - petit-le-mans
   - americans-to-le-mans
 ---
 

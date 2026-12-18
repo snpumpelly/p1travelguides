@@ -60,6 +60,7 @@ const purchasable = new Set([
   "guides/after-le-mans-provence-and-the-riviera/index.html",
   "guides/le-mans-and-riviera/index.html",
   "guides/provence-and-the-riviera/index.html",
+  "guides/petit-le-mans/index.html",
 ]);
 
 for (const file of htmlFiles) {
@@ -88,6 +89,7 @@ for (const file of htmlFiles) {
     "guides/le-mans-and-riviera/index.html": "https://traveler81.gumroad.com/l/le-mans-riviera-bundle",
     "guides/provence-and-the-riviera/index.html": "https://traveler81.gumroad.com/l/provence-riviera",
     "guides/rolex-24-at-daytona/index.html": "https://traveler81.gumroad.com/l/daytona-rolex-24-guide",
+    "guides/petit-le-mans/index.html": "https://traveler81.gumroad.com/l/petit-le-mans-road-atlanta",
   };
   const expectedCheckout = checkoutFor[rel];
   let checkoutRest = html.split("https://gumroad.com/js/gumroad.js").join("");
@@ -122,6 +124,12 @@ for (const file of htmlFiles) {
   }
   if (rel === "guides/rolex-24-at-daytona/index.html" && !html.includes(`mailto:${contactEmail}`)) {
     fail("Daytona should invite questions by email");
+  }
+  if (rel === "guides/petit-le-mans/index.html" && !html.includes(`mailto:${contactEmail}`)) {
+    fail("Petit Le Mans should invite questions by email");
+  }
+  if (rel === "guides/petit-le-mans/index.html" && !html.includes("LAUNCH5")) {
+    fail("Petit Le Mans should mention the LAUNCH5 code");
   }
   if (/<form[\s>]/i.test(html)) fail(`${rel} still has a form`);
   if (/type="email"|signup-off|signup-on|buttondown|mailerlite|convertkit|leave an email|email me when|get notified/i.test(html)) {
@@ -162,6 +170,7 @@ const expectedPrices = [
   ["guides/le-mans-and-riviera/index.html", prices.bundle.amount],
   ["guides/provence-and-the-riviera/index.html", prices.provence.amount],
   ["guides/rolex-24-at-daytona/index.html", prices.daytona.amount],
+  ["guides/petit-le-mans/index.html", prices.petitLeMans.amount],
 ];
 for (const [rel, amount] of expectedPrices) {
   const html = readFileSync(join(dist.pathname, rel), "utf8");
@@ -250,6 +259,7 @@ const americanBan = [
   "book/petit-le-mans/index.html",
   "book/rolex-24-daytona/index.html",
   "book/provence-riviera/index.html",
+  "guides/petit-le-mans/index.html",
 ];
 for (const rel of americanBan) {
   const html = readFileSync(join(dist.pathname, rel), "utf8");
@@ -262,6 +272,7 @@ const guideBookLinks = {
   "guides/le-mans-and-riviera/index.html": "/book/le-mans/",
   "guides/provence-and-the-riviera/index.html": "/book/provence-riviera/",
   "guides/rolex-24-at-daytona/index.html": "/book/rolex-24-daytona/",
+  "guides/petit-le-mans/index.html": "/book/petit-le-mans/",
 };
 for (const [rel, href] of Object.entries(guideBookLinks)) {
   const html = readFileSync(join(dist.pathname, rel), "utf8");
@@ -275,7 +286,18 @@ if (!bundle.includes('href="/book/provence-riviera/"')) {
   fail("Bundle guide does not link to the Provence booking page");
 }
 
+try {
+  statSync(join(dist.pathname, "guides/petit-le-mans/index.html"));
+} catch {
+  fail("Missing guide page guides/petit-le-mans/index.html");
+}
+const home = readFileSync(join(dist.pathname, "index.html"), "utf8");
+if (!home.includes('href="/guides/petit-le-mans/"')) fail("Home page does not feature the Petit Le Mans guide");
+const guidesIndex = readFileSync(join(dist.pathname, "guides/index.html"), "utf8");
+if (!guidesIndex.includes('href="/guides/petit-le-mans/"')) fail("Guides catalog does not feature the Petit Le Mans guide");
+
 const petit = readFileSync(join(dist.pathname, "book/petit-le-mans/index.html"), "utf8");
+if (!petit.includes('href="/guides/petit-le-mans/"')) fail("Petit Le Mans booking page does not link to the guide");
 if (!petit.includes("https://cgcbraselton.net/rentals")) fail("Petit Le Mans is missing the golf cart rental link");
 if (!petit.includes("678-447-1475")) fail("Petit Le Mans is missing the golf cart phone number");
 if (!/non-affiliate/i.test(petit)) fail("Petit Le Mans golf cart note is not marked non-affiliate");

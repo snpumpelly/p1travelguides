@@ -23,7 +23,7 @@ Change public values in `site.config.mjs` only.
 | --- | --- |
 | `domain` | `p1travelguides.com` until you buy a different name. The build writes this into `public/CNAME` and into `dist/CNAME`. |
 | `contactEmail` | `hello@p1travelguides.com`. This is the only contact address. The site does not collect email. |
-| `prices` | Le Mans $24, Riviera add-on $12, bundle $29, Provence & the Riviera $19, Daytona $19. |
+| `prices` | Le Mans $24, Riviera add-on $12, bundle $29, Provence & the Riviera $19, Daytona $19, Petit Le Mans $19. |
 | `gumroad.*` | Live product URLs on traveler81.gumroad.com. A blank URL, or one containing `TODO`, keeps that buy button disabled. |
 | `base` | Leave it as `/` for this custom domain. |
 
@@ -105,7 +105,7 @@ Add `src/content/guides/<slug>.md`. The front matter matches the other guides: t
 
 A guide that is not for sale yet uses `status: coming-soon` and no `priceKey`. It does not publish a price or a checkout link.
 
-The next guide, whenever you write it, is another file in that folder. Petit Le Mans is the one named in the notes after Daytona. A Maui guide would be the same kind of file. Neither is a page on the site until you add it.
+The next guide, whenever you write it, is another file in that folder. A Maui guide would be the same kind of file. It is not a page on the site until you add it.
 
 ## Add an article
 

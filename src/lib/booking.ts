@@ -106,6 +106,8 @@ export const trips: TripBooking[] = [
         ],
       },
     ],
+    guideHref: "/guides/petit-le-mans/",
+    guideLabel: "Petit Le Mans at Road Atlanta guide",
   },
   {
     slug: "rolex-24-daytona",
@@ -322,6 +324,13 @@ export const guideBookingLinks: Record<
       href: "/book/rolex-24-daytona/",
       kicker: "Rolex 24 at Daytona",
       title: "Hotels, cars, and activities",
+    },
+  ],
+  "petit-le-mans": [
+    {
+      href: "/book/petit-le-mans/",
+      kicker: "Petit Le Mans at Road Atlanta",
+      title: "Hotels, vans, and activities",
     },
   ],
 };

@@ -6,8 +6,10 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import BuyButton from "../../components/BuyButton.astro";
 import Photo from "../../components/Photo.astro";
 import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
+import PlanAndBook from "../../components/PlanAndBook.astro";
 import { contactEmail } from "../../../site.config.mjs";
 import { bundleSavings, needsGumroad, offerFor, relatedGuides } from "../../lib/catalog";
+import { guideBookingLinks } from "../../lib/booking";
 import { absolute, breadcrumbNode, faqNode, graph, productNode } from "../../lib/seo";
 
 export async function getStaticPaths() {
@@ -27,6 +29,7 @@ const articles = (await getCollection("articles"))
   .filter((article) => article.data.relatedGuides.includes(guide.id))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const offer = offerFor(guide);
+const bookingTrips = guideBookingLinks[guide.id] ?? [];
 const savings = guide.data.priceKey === "bundle" ? bundleSavings() : null;
 const crumbs = [
   { name: "Home", href: "/" },
@@ -119,6 +122,9 @@ if (guide.data.faq.length) nodes.push(faqNode(guide.data.faq));
               </p>
             )}
             <BuyButton guide={guide} />
+            {guide.data.priceKey === "petitLeMans" && (
+              <p class="meta">Gumroad code LAUNCH5 takes $5 off.</p>
+            )}
             <p class="meta">
               <a href="/terms/#refunds">48-hour satisfaction guarantee</a>: if the guide isn't right for you, <a href={`mailto:${contactEmail}`}>email us</a> and we'll make it right or refund you.
             </p>
@@ -207,6 +213,8 @@ if (guide.data.faq.length) nodes.push(faqNode(guide.data.faq));
             </div>
           </section>
         )}
+
+        <PlanAndBook trips={bookingTrips} />
 
         <AffiliateDisclosure />
       </div>

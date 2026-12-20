@@ -10,6 +10,7 @@ priceKey: daytona
 sku: p1-daytona-rolex-24
 pages: 44
 format: PDF download
+previewVideoId: CaPHYEK-0YM
 cover: ../../assets/covers/daytona-rolex-24-cover.webp
 coverAlt: Book cover for Rolex 24 at Daytona. Two people stand in front of a crowd on the infield, the title set in large type across the photo, and a dark green panel below reads a first-timer's guide by Stuart.
 audience:

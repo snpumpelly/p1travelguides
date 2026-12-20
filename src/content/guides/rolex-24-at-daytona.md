@@ -11,7 +11,7 @@ sku: p1-daytona-rolex-24
 pages: 44
 format: PDF download
 cover: ../../assets/covers/daytona-rolex-24-cover.webp
-coverAlt: Book cover for Rolex 24 at Daytona. Two people stand in front of a crowd on the infield, the title set in large type across the photo, and a dark green panel below reads a first-timer's guide by Stuart Pumpelly.
+coverAlt: Book cover for Rolex 24 at Daytona. Two people stand in front of a crowd on the infield, the title set in large type across the photo, and a dark green panel below reads a first-timer's guide by Stuart.
 audience:
   - You're going to the Rolex 24 and you want the weekend sorted before you book.
   - You want notes from someone who has been at least fifteen times and always stayed inside the track.
@@ -33,7 +33,7 @@ related:
   - americans-to-le-mans
 ---
 
-Rolex 24 at Daytona: A First-Timer's Guide to the Rolex 24 (2027 Edition) is a 44-page PDF by Stuart Pumpelly, published by P1 Management LLC.
+Rolex 24 at Daytona: A First-Timer's Guide to the Rolex 24 (2027 Edition) is a 44-page PDF by Stuart, published by P1 Management LLC.
 
 I've been to the Rolex 24 at least fifteen times. Every one of those trips, I stayed inside the track, infield camping or an RV, not in a hotel across town. That is the spine of the guide. A day trip in from outside is still a real weekend. It is not the same one.
 

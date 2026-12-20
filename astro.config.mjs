@@ -11,7 +11,12 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes("/404"),
+      filter: (page) =>
+        !page.includes("/404") &&
+        !page.includes("/daytona-rolex-24") &&
+        !page.includes("/guides/le-mans/") &&
+        !page.includes("/guides/provence-riviera/") &&
+        !page.includes("/guides/rolex-24-daytona/"),
     }),
   ],
   build: {

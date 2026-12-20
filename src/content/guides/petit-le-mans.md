@@ -11,7 +11,7 @@ sku: p1-petit-le-mans-road-atlanta
 pages: 25
 format: Illustrated PDF download
 cover: ../../assets/covers/petit-le-mans-cover.webp
-coverAlt: Book cover for Petit Le Mans at Road Atlanta. Race cars climb the hill past the grandstands, the title set in large type across the photo, and the line everything you need to know before you go sits above Stuart Pumpelly's name.
+coverAlt: Book cover for Petit Le Mans at Road Atlanta. Race cars climb the hill past the grandstands, the title set in large type across the photo, and the line everything you need to know before you go sits above Stuart's name.
 audience:
   - You're going to Petit Le Mans and you want the weekend sorted before you book.
   - You want notes from four first-hand trips to Michelin Raceway Road Atlanta.
@@ -34,7 +34,7 @@ related:
   - rolex-24-at-daytona
 ---
 
-Petit Le Mans at Road Atlanta: Everything You Need to Know Before You Go is a 25-page illustrated PDF by Stuart Pumpelly, published by P1 Management LLC.
+Petit Le Mans at Road Atlanta: Everything You Need to Know Before You Go is a 25-page illustrated PDF by Stuart, published by P1 Management LLC.
 
 I've been to Petit Le Mans at Michelin Raceway Road Atlanta four times. The useful work is getting in from ATL with a van, picking an RV in the infield or a bed in Braselton, and knowing which hill you are willing to climb. That is the spine of the guide.
 

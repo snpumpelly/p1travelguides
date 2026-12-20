@@ -1,7 +1,7 @@
 ---
 title: Americans to Le Mans
 seoTitle: Americans to Le Mans — Digital Guide
-description: A 49-page PDF from Stuart Pumpelly's 2026 trip to the 24 Hours of Le Mans. Tickets, the drive from Paris, where to sit, parking, and the night at Indianapolis.
+description: A 49-page PDF from Stuart's 2026 trip to the 24 Hours of Le Mans. Tickets, the drive from Paris, where to sit, parking, and the night at Indianapolis.
 summary: The 24 Hours, written from the week my family actually spent there in June 2026, with the 2027 dates labeled where the ACO had not published them yet.
 kicker: 24 Hours of Le Mans
 status: available
@@ -11,7 +11,7 @@ sku: p1-americans-to-le-mans
 pages: 49
 format: PDF download
 cover: ../../assets/covers/le-mans-cover.webp
-coverAlt: Book cover for Americans to Le Mans. Three people in pink caps stand under the Goodyear bridge, the title set in large type across the photo, and a dark green panel below reads a first-timer's guide by Stuart Pumpelly.
+coverAlt: Book cover for Americans to Le Mans. Three people in pink caps stand under the Goodyear bridge, the title set in large type across the photo, and a dark green panel below reads a first-timer's guide by Stuart.
 audience:
   - You're already planning to go, and you want the logistics before you book.
   - You're coming from the U.S., maybe with a spouse, grown kids, or a few friends.
@@ -32,7 +32,7 @@ samples:
     text: From Tertre Rouge you watch the cars crest the hill and come under the Goodyear Bridge, the bridge that used to say Dunlop, and follow them onto the Mulsanne Straight. Sit in the upper rows. The roof shades you up there. The first five or six rows were in full sun all afternoon and looked hot. The front-straight grandstands are a different tool. During the race the cars mostly blast past. The concrete terraces in front of those stands were free with general admission in 2026, packed at the start, and a much better place after dark. Confirm that on the 2027 map before you count on it.
 faq:
   - question: Is this an official Le Mans guide?
-    answer: No. It is an independent 49-page PDF by Stuart Pumpelly, published by P1 Management LLC. It is not affiliated with, endorsed by, or sponsored by the Automobile Club de l'Ouest, the 24 Hours of Le Mans, or the FIA World Endurance Championship.
+    answer: No. It is an independent 49-page PDF by Stuart, published by P1 Management LLC. It is not affiliated with, endorsed by, or sponsored by the Automobile Club de l'Ouest, the 24 Hours of Le Mans, or the FIA World Endurance Championship.
   - question: What do I get when I buy it?
     answer: A 49-page PDF you can read on a phone, tablet, or laptop. Checkout goes through Gumroad once that product link is connected. Until then the buy button on this page stays off and nothing is charged.
   - question: Are the 2027 details final?

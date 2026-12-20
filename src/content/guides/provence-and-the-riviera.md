@@ -11,7 +11,7 @@ sku: p1-provence-and-the-riviera
 pages: 53
 format: PDF download
 cover: ../../assets/covers/provence-riviera-cover.webp
-coverAlt: Book cover for Provence and the Riviera. A stone passage frames a person walking toward the sea, the title set across the top, and a dark green panel below calls it a first-timer's guide to the south of France by Stuart Pumpelly.
+coverAlt: Book cover for Provence and the Riviera. A stone passage frames a person walking toward the sea, the title set across the top, and a dark green panel below calls it a first-timer's guide to the south of France by Stuart.
 secondaryCover: ../../assets/photos/eze-hotel-pool-view.jpg
 secondaryCoverAlt: View from a pool lounger at Château de la Chèvre d'Or in Èze, looking down toward yachts and the water off Cap Ferrat.
 audience:

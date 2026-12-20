@@ -11,7 +11,7 @@ sku: p1-le-mans-riviera-bundle
 pages: 102
 format: Two PDF downloads
 cover: ../../assets/covers/le-mans-cover.webp
-coverAlt: Book cover for Americans to Le Mans. Three people in pink caps stand under the Goodyear bridge, the title set in large type across the photo, and a dark green panel below reads a first-timer's guide by Stuart Pumpelly.
+coverAlt: Book cover for Americans to Le Mans. Three people in pink caps stand under the Goodyear bridge, the title set in large type across the photo, and a dark green panel below reads a first-timer's guide by Stuart.
 secondaryCover: ../../assets/covers/riviera-addon-cover.webp
 secondaryCoverAlt: Book cover for After Le Mans, Provence and the Riviera. A stone passage frames a person walking toward the sea, the title set across the top, and a dark green panel below lists ten days in Aix, Cassis, Nice, Èze, Villefranche, and Monaco.
 audience:

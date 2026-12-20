@@ -1,6 +1,6 @@
 # P1 Travel Guides
 
-Static site for the travel guides Stuart Pumpelly writes and P1 Management LLC publishes. The address is [p1travelguides.com](https://p1travelguides.com).
+Static site for the travel guides Stuart writes and P1 Management LLC publishes. The address is [p1travelguides.com](https://p1travelguides.com).
 
 The site is a set of files. GitHub Pages is the host to use. `netlify.toml` is an optional alternative if you later point the same repository at Netlify. Nothing here needs a server, a secret, or an analytics key.
 

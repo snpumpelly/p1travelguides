@@ -66,7 +66,16 @@ const purchasable = new Set([
 // Static alias pages copied from public/. They are not full site pages.
 const redirects = new Map([
   ["daytona-rolex-24/index.html", `https://${domain}/guides/rolex-24-at-daytona/`],
+  ["guides/le-mans/index.html", `https://${domain}/guides/americans-to-le-mans/`],
+  ["guides/provence-riviera/index.html", `https://${domain}/guides/provence-and-the-riviera/`],
+  ["guides/rolex-24-daytona/index.html", `https://${domain}/guides/rolex-24-at-daytona/`],
 ]);
+const aliasSitemapPaths = [
+  "/daytona-rolex-24",
+  "/guides/le-mans/",
+  "/guides/provence-riviera/",
+  "/guides/rolex-24-daytona/",
+];
 
 function checkRedirect(rel, html, target) {
   const refresh = attr(html, /http-equiv="refresh" content="([^"]*)"/i);
@@ -220,7 +229,9 @@ if (!robots.includes(`https://${domain}/sitemap-index.xml`)) fail("robots.txt do
 statSync(new URL("sitemap-index.xml", dist));
 for (const file of walk(dist.pathname).filter((item) => item.endsWith(".xml"))) {
   const xml = readFileSync(file, "utf8");
-  if (xml.includes("/daytona-rolex-24")) fail(`${relative(dist.pathname, file)} lists the Daytona alias`);
+  for (const alias of aliasSitemapPaths) {
+    if (xml.includes(alias)) fail(`${relative(dist.pathname, file)} lists the alias ${alias}`);
+  }
 }
 const rss = readFileSync(new URL("rss.xml", dist), "utf8");
 if (!rss.includes("<item>")) fail("RSS feed has no items");
@@ -270,7 +281,7 @@ for (const file of htmlFiles) {
   const html = readFileSync(file, "utf8");
   if (banned.test(html)) fail(`${rel} contains a banned phrase`);
   if (staleAffiliate.test(html)) fail(`${rel} still says the site has no affiliate links`);
-  // Meta-refresh aliases such as /daytona-rolex-24/ are not full site pages.
+  // Meta-refresh aliases such as /daytona-rolex-24/ and /guides/le-mans/ are not full site pages.
   if (!redirects.has(rel) && !html.includes('href="/book/"')) {
     fail(`${rel} is missing a Plan & Book link`);
   }

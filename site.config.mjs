@@ -19,7 +19,7 @@ export const base = "/";
 
 export const siteName = "P1 Travel Guides";
 export const publisher = "P1 Management LLC";
-export const author = "Stuart Pumpelly";
+export const author = "Stuart";
 
 export const tagline =
   "First-hand travel guides from people who've actually been. Everything you need to know before you go.";

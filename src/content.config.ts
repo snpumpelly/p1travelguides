@@ -21,6 +21,10 @@ const guides = defineCollection({
       format: z.string().optional(),
       cover: image().optional(),
       coverAlt: z.string().optional(),
+      previewVideoId: z
+        .string()
+        .regex(/^[A-Za-z0-9_-]{11}$/)
+        .optional(),
       secondaryCover: image().optional(),
       secondaryCoverAlt: z.string().optional(),
       audience: z.array(z.string()).default([]),

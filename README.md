@@ -23,7 +23,7 @@ Change public values in `site.config.mjs` only.
 | --- | --- |
 | `domain` | `p1travelguides.com` until you buy a different name. The build writes this into `public/CNAME` and into `dist/CNAME`. |
 | `contactEmail` | `hello@p1travelguides.com`. This is the only contact address. The site does not collect email. |
-| `prices` | Le Mans $24, Riviera add-on $12, bundle $29, Provence & the Riviera $19, Daytona $19. |
+| `prices` | Le Mans $24, Riviera add-on $12, bundle $29, Provence & the Riviera $19, Daytona $19, Petit Le Mans $19. |
 | `gumroad.*` | Live product URLs on traveler81.gumroad.com. A blank URL, or one containing `TODO`, keeps that buy button disabled. |
 | `base` | Leave it as `/` for this custom domain. |
 
@@ -95,13 +95,17 @@ Buy buttons call Gumroad only when `isGumroadReady` accepts the URL. There is no
 
 The site does not collect email. There is no signup form and no mailing list. Questions use a `mailto:` link to `contactEmail`.
 
+## Plan and book
+
+`/book/` is the hub for hotel, rental car, and activity links. The four trip pages are `/book/petit-le-mans/`, `/book/rolex-24-daytona/`, `/book/le-mans/`, and `/book/provence-riviera/`. Expedia links on those pages use `SponsoredLink` and `rel="sponsored nofollow noopener noreferrer"`. Official race tickets are never affiliate links.
+
 ## Add a guide
 
 Add `src/content/guides/<slug>.md`. The front matter matches the other guides: title, summary, audience, what's inside, a few sample paragraphs, and an FAQ. Set `priceKey` to a key that already exists in `site.config.mjs`, and add the Gumroad URL beside that key.
 
 A guide that is not for sale yet uses `status: coming-soon` and no `priceKey`. It does not publish a price or a checkout link.
 
-The next guide, whenever you write it, is another file in that folder. Petit Le Mans is the one named in the notes after Daytona. A Maui guide would be the same kind of file. Neither is a page on the site until you add it.
+The next guide, whenever you write it, is another file in that folder. A Maui guide would be the same kind of file. It is not a page on the site until you add it.
 
 ## Add an article
 

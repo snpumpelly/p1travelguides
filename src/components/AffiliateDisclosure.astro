@@ -1,3 +1,15 @@
-<p class="disclosure">
-  This page has no affiliate links. P1 Travel Guides does not earn a commission on tickets, hotels, or restaurants named here. If a partner link is added later, it will be labeled and use <code>rel="sponsored nofollow"</code>.
-</p>
+---
+interface Props {
+  variant?: "page" | "booking";
+}
+const { variant = "page" } = Astro.props;
+---
+{variant === "booking" ? (
+  <p class="disclosure">
+    Some hotel, car rental, and activity links on this page are Expedia affiliate links. P1 Travel Guides may earn a small commission if you book through them, at no extra cost to you. We never take commissions on official race tickets. Affiliate links are labeled and use <code>rel="sponsored nofollow"</code>.
+  </p>
+) : (
+  <p class="disclosure">
+    Official race tickets named on this page are not affiliate links. Hotel, car rental, and activity booking links on the <a href="/book/">Plan & Book</a> pages may earn P1 Travel Guides an Expedia affiliate commission, at no extra cost to you. Those partner links are labeled and use <code>rel="sponsored nofollow"</code>.
+  </p>
+)}

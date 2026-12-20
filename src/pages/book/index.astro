@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { affiliateDisclosure, trips } from "../../lib/booking";
+import { absolute, breadcrumbNode, graph } from "../../lib/seo";
+
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Plan & Book", href: "/book/" },
+];
+const jsonLd = graph([
+  breadcrumbNode(crumbs),
+  {
+    "@type": "ItemList",
+    name: "Trip booking pages",
+    itemListElement: trips.map((trip, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: trip.title,
+      url: absolute(`/book/${trip.slug}/`),
+    })),
+  },
+]);
+---
+
+<BaseLayout
+  title="Plan & Book Your Trip: Stays, Rental Cars & Activities"
+  description="Hotel, rental car, and activity booking pages for Petit Le Mans, the Rolex 24 at Daytona, Le Mans, and Provence and the French Riviera."
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <Breadcrumbs items={crumbs} />
+    <header class="section">
+      <p class="kicker">Plan & Book</p>
+      <h1>Plan & Book Your Trip: Stays, Rental Cars & Activities</h1>
+      <p class="lede">Four trips. Hotels, cars, and things to do, with the commission labeled before you click.</p>
+      <p class="book-disclosure">{affiliateDisclosure}</p>
+    </header>
+    <div class="grid-cards">
+      {trips.map((trip) => (
+        <article class="card">
+          <div class="card-body">
+            <p class="kicker">{trip.kicker}</p>
+            <h2><a href={`/book/${trip.slug}/`}>{trip.title}</a></h2>
+            <p class="summary">{trip.lede}</p>
+            <a class="text-link" href={`/book/${trip.slug}/`}>See the booking links</a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="disclosure">
+      Official race tickets are sold by the race, not through these pages. The long version of each trip is still the <a href="/guides/">guide</a>.
+    </p>
+  </div>
+</BaseLayout>

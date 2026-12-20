@@ -338,6 +338,24 @@ if (!bundle.includes('href="/book/provence-riviera/"')) {
   fail("Bundle guide does not link to the Provence booking page");
 }
 
+const previewVideos = {
+  "guides/americans-to-le-mans/index.html": "jUfEYfj_GTg",
+  "guides/le-mans-and-riviera/index.html": "h8QQSSwCmng",
+  "guides/provence-and-the-riviera/index.html": "HdfuH-s11Xc",
+  "guides/rolex-24-at-daytona/index.html": "HTzcBr3-LCY",
+  "guides/petit-le-mans/index.html": "4ICK-Ij1S7M",
+};
+for (const [rel, videoId] of Object.entries(previewVideos)) {
+  const html = readFileSync(join(dist.pathname, rel), "utf8");
+  const embed = `https://www.youtube-nocookie.com/embed/${videoId}`;
+  const iframe = html.match(/<iframe\b[^>]*>/i)?.[0] ?? "";
+  if (!html.includes(embed)) fail(`${rel} is missing the preview embed ${embed}`);
+  if (!iframe.includes(embed)) fail(`${rel} preview iframe src is not ${embed}`);
+  if (!/loading="lazy"/.test(iframe)) fail(`${rel} preview embed is missing loading="lazy"`);
+  if (!html.includes("Preview the guide")) fail(`${rel} is missing the preview heading`);
+  if (/Pumpelly/i.test(html)) fail(`${rel} includes a last name in public copy`);
+}
+
 try {
   statSync(join(dist.pathname, "guides/petit-le-mans/index.html"));
 } catch {

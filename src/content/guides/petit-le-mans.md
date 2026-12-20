@@ -10,6 +10,7 @@ priceKey: petitLeMans
 sku: p1-petit-le-mans-road-atlanta
 pages: 25
 format: Illustrated PDF download
+previewVideoId: 4ICK-Ij1S7M
 cover: ../../assets/covers/petit-le-mans-cover.webp
 coverAlt: Book cover for Petit Le Mans at Road Atlanta. Race cars climb the hill past the grandstands, the title set in large type across the photo, and the line everything you need to know before you go sits above Stuart's name.
 audience:

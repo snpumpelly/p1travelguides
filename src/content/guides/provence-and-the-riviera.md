@@ -10,6 +10,7 @@ priceKey: provence
 sku: p1-provence-and-the-riviera
 pages: 53
 format: PDF download
+previewVideoId: HdfuH-s11Xc
 cover: ../../assets/covers/provence-riviera-cover.webp
 coverAlt: Book cover for Provence and the Riviera. A stone passage frames a person walking toward the sea, the title set across the top, and a dark green panel below calls it a first-timer's guide to the south of France by Stuart.
 secondaryCover: ../../assets/photos/eze-hotel-pool-view.jpg

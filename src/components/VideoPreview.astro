@@ -1,0 +1,25 @@
+---
+interface Props {
+  videoId: string;
+  title: string;
+}
+
+const { videoId, title } = Astro.props;
+const src = `https://www.youtube-nocookie.com/embed/${videoId}`;
+---
+
+<section class="video-preview">
+  <h2>Preview the guide</h2>
+  <div class="video-frame">
+    <iframe
+      src={src}
+      title={title}
+      width="560"
+      height="315"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+  </div>
+</section>

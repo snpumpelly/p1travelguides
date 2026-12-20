@@ -270,7 +270,10 @@ for (const file of htmlFiles) {
   const html = readFileSync(file, "utf8");
   if (banned.test(html)) fail(`${rel} contains a banned phrase`);
   if (staleAffiliate.test(html)) fail(`${rel} still says the site has no affiliate links`);
-  if (!html.includes('href="/book/"')) fail(`${rel} is missing a Plan & Book link`);
+  // Meta-refresh aliases such as /daytona-rolex-24/ are not full site pages.
+  if (!redirects.has(rel) && !html.includes('href="/book/"')) {
+    fail(`${rel} is missing a Plan & Book link`);
+  }
 
   const anchors = [...html.matchAll(/<a\b([^>]*)>/g)].map((match) => match[1]);
   for (const attrs of anchors) {

@@ -343,6 +343,7 @@ const previewVideos = {
   "guides/le-mans-and-riviera/index.html": "h8QQSSwCmng",
   "guides/provence-and-the-riviera/index.html": "HdfuH-s11Xc",
   "guides/petit-le-mans/index.html": "4ICK-Ij1S7M",
+  "guides/rolex-24-at-daytona/index.html": "CaPHYEK-0YM",
 };
 for (const [rel, videoId] of Object.entries(previewVideos)) {
   const html = readFileSync(join(dist.pathname, rel), "utf8");
@@ -355,9 +356,6 @@ for (const [rel, videoId] of Object.entries(previewVideos)) {
   if (/Pumpelly/i.test(html)) fail(`${rel} includes a last name in public copy`);
 }
 const daytonaGuide = readFileSync(join(dist.pathname, "guides/rolex-24-at-daytona/index.html"), "utf8");
-if (/youtube-nocookie\.com\/embed\//.test(daytonaGuide) || daytonaGuide.includes("Preview the guide")) {
-  fail("Daytona guide should stay without a preview embed until the replacement video is ready");
-}
 if (/HTzcBr3-LCY/.test(daytonaGuide)) {
   fail("Daytona guide still references the withdrawn preview video HTzcBr3-LCY");
 }

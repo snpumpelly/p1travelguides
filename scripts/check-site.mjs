@@ -365,7 +365,7 @@ if (!bundle.includes('href="/book/provence-riviera/"')) {
 }
 
 const previewVideos = {
-  "guides/americans-to-le-mans/index.html": "jUfEYfj_GTg",
+  "guides/americans-to-le-mans/index.html": "YmZIcgYvl2o",
   "guides/le-mans-and-riviera/index.html": "h8QQSSwCmng",
   "guides/provence-and-the-riviera/index.html": "HdfuH-s11Xc",
   "guides/petit-le-mans/index.html": "4ICK-Ij1S7M",

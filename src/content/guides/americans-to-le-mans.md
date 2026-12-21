@@ -35,7 +35,7 @@ faq:
   - question: Is this an official Le Mans guide?
     answer: No. It is an independent 49-page PDF by Stuart, published by P1 Management LLC. It is not affiliated with, endorsed by, or sponsored by the Automobile Club de l'Ouest, the 24 Hours of Le Mans, or the FIA World Endurance Championship.
   - question: What do I get when I buy it?
-    answer: A 49-page PDF you can read on a phone, tablet, or laptop. Checkout goes through Gumroad once that product link is connected. Until then the buy button on this page stays off and nothing is charged.
+    answer: A 49-page PDF you can read on a phone, tablet, or laptop. The buy button on this page opens Gumroad checkout. After you pay, Gumroad delivers an instant PDF download. Purchases are backed by the 48-hour satisfaction guarantee.
   - question: Are the 2027 details final?
     answer: The race dates are published. The 95th 24 Hours is 9–13 June 2027, with the start at 4:00 p.m. local on Saturday 12 June. As of November 2026 the ACO had not published the 2027 circuit, parking, and shuttle maps, the full session timetable, the tram schedule, or the prohibited-items list. Where the guide uses a 2026 version, it says so.
   - question: Do I need the Riviera add-on?

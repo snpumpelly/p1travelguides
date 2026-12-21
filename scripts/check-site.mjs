@@ -156,9 +156,35 @@ for (const file of htmlFiles) {
 
   if (purchasable.has(rel) || rel === "guides/rolex-24-at-daytona/index.html") {
     if (!types.has("Product") || !types.has("Offer")) fail(`${rel} is missing Product and Offer schema`);
+    if (!types.has("MerchantReturnPolicy")) fail(`${rel} is missing MerchantReturnPolicy schema`);
+    if (!types.has("OfferShippingDetails")) fail(`${rel} is missing OfferShippingDetails schema`);
+    if (!html.includes('"hasMerchantReturnPolicy"')) fail(`${rel} Offer is missing hasMerchantReturnPolicy`);
+    if (!html.includes('"applicableCountry":"US"')) fail(`${rel} return policy should apply to US`);
+    if (!html.includes('"returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow"')) {
+      fail(`${rel} return policy should use a finite return window`);
+    }
+    if (!html.includes('"merchantReturnDays":2')) fail(`${rel} return policy should be the 48-hour window`);
+    if (!html.includes('"returnFees":"https://schema.org/FreeReturn"')) fail(`${rel} return policy should be a free return`);
+    if (!html.includes(`"merchantReturnLink":"https://${domain}/terms/"`)) {
+      fail(`${rel} return policy should link to the terms page`);
+    }
+    if (!html.includes('"shippingDetails"')) fail(`${rel} Offer is missing shippingDetails`);
+    if (!html.includes('"shippingRate":{"@type":"MonetaryAmount","value":0')) {
+      fail(`${rel} shipping rate should be 0`);
+    }
+    if (!html.includes('"addressCountry":"US"')) fail(`${rel} shipping destination should be US`);
+    if (!html.includes('"handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":0,"unitCode":"DAY"}')) {
+      fail(`${rel} handling time should be 0 days`);
+    }
+    if (!html.includes('"transitTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":0,"unitCode":"DAY"}')) {
+      fail(`${rel} transit time should be 0 days`);
+    }
     if (!html.includes("https://schema.org/InStock")) fail(`${rel} should be InStock`);
     if (html.includes("https://schema.org/PreOrder")) fail(`${rel} should not stay PreOrder`);
     if (html.includes("buy-pending")) fail(`${rel} buy button should be a live checkout link`);
+    if (/once that product link is connected|when Gumroad is connected|stays off and nothing is charged|stays disabled until then/i.test(html)) {
+      fail(`${rel} still has pre-launch Gumroad FAQ copy`);
+    }
   }
   if (rel === "guides/rolex-24-at-daytona/index.html" && !html.includes(`mailto:${contactEmail}`)) {
     fail("Daytona should invite questions by email");

@@ -60,6 +60,16 @@ export function graph(nodes: Record<string, unknown>[], includeWebsite = false) 
   };
 }
 
+/** Instant digital delivery: no warehouse handling and no transit. */
+function instantDeliveryWindow() {
+  return {
+    "@type": "QuantitativeValue",
+    minValue: 0,
+    maxValue: 0,
+    unitCode: "DAY",
+  };
+}
+
 export function productNode(input: {
   name: string;
   description: string;
@@ -85,6 +95,31 @@ export function productNode(input: {
       availability: input.ready ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@id": organizationId },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "US",
+        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 2,
+        returnFees: "https://schema.org/FreeReturn",
+        merchantReturnLink: absolute("/terms/"),
+      },
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: {
+          "@type": "MonetaryAmount",
+          value: 0,
+          currency: input.currency,
+        },
+        shippingDestination: {
+          "@type": "DefinedRegion",
+          addressCountry: "US",
+        },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: instantDeliveryWindow(),
+          transitTime: instantDeliveryWindow(),
+        },
+      },
     },
   };
 }

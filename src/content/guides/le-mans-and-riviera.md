@@ -33,11 +33,11 @@ faq:
   - question: What is the savings?
     answer: The race guide and the add-on are priced separately in the site config. The bundle is priced there too. The product page shows the difference from those three numbers, so it stays right if a price changes.
   - question: Do I get two files or one combined PDF?
-    answer: Plan on two PDFs, the race guide and the add-on, delivered together when Gumroad is connected. There isn't a third, different book inside the bundle.
+    answer: Two PDFs, the race guide and the add-on, delivered together as instant downloads after Gumroad checkout. There isn't a third, different book inside the bundle.
   - question: I already bought one of them.
     answer: Don't buy the bundle to get the other half. Buy the one you're missing. The add-on and the standalone Provence guide overlap. Read the product pages before you pay twice for the south.
   - question: Is checkout live?
-    answer: Not until the Gumroad URL in the site config is a real product link. The button on this page stays disabled until then, and the price is only shown so you can see it.
+    answer: Yes. The buy button on this page opens Gumroad checkout. After you pay, both PDFs arrive as instant downloads. Purchases are backed by the 48-hour satisfaction guarantee.
 related:
   - americans-to-le-mans
   - after-le-mans-provence-and-the-riviera

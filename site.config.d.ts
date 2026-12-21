@@ -7,7 +7,14 @@ export const author: string;
 export const tagline: string;
 export const contactEmail: string;
 
-export type PriceKey = "leMans" | "rivieraAddon" | "bundle" | "provence" | "daytona" | "petitLeMans";
+export type PriceKey =
+  | "leMans"
+  | "rivieraAddon"
+  | "bundle"
+  | "provence"
+  | "daytona"
+  | "petitLeMans"
+  | "italy";
 
 export const prices: Record<PriceKey, { amount: number; currency: "USD" }>;
 export const gumroad: Record<PriceKey, string>;

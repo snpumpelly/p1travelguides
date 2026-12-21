@@ -61,6 +61,7 @@ const purchasable = new Set([
   "guides/le-mans-and-riviera/index.html",
   "guides/provence-and-the-riviera/index.html",
   "guides/petit-le-mans/index.html",
+  "guides/italy-florence-tuscany-coast/index.html",
 ]);
 
 // Static alias pages copied from public/. They are not full site pages.
@@ -128,6 +129,8 @@ for (const file of htmlFiles) {
     "guides/provence-and-the-riviera/index.html": "https://traveler81.gumroad.com/l/provence-riviera",
     "guides/rolex-24-at-daytona/index.html": "https://traveler81.gumroad.com/l/daytona-rolex-24-guide",
     "guides/petit-le-mans/index.html": "https://traveler81.gumroad.com/l/petit-le-mans-road-atlanta",
+    "guides/italy-florence-tuscany-coast/index.html":
+      "https://traveler81.gumroad.com/l/italy-florence-tuscany-coast",
   };
   const expectedCheckout = checkoutFor[rel];
   let checkoutRest = html.split("https://gumroad.com/js/gumroad.js").join("");
@@ -240,6 +243,7 @@ const expectedPrices = [
   ["guides/provence-and-the-riviera/index.html", prices.provence.amount],
   ["guides/rolex-24-at-daytona/index.html", prices.daytona.amount],
   ["guides/petit-le-mans/index.html", prices.petitLeMans.amount],
+  ["guides/italy-florence-tuscany-coast/index.html", prices.italy.amount],
 ];
 for (const [rel, amount] of expectedPrices) {
   const html = readFileSync(join(dist.pathname, rel), "utf8");
@@ -262,7 +266,14 @@ for (const file of walk(dist.pathname).filter((item) => item.endsWith(".xml"))) 
 const rss = readFileSync(new URL("rss.xml", dist), "utf8");
 if (!rss.includes("<item>")) fail("RSS feed has no items");
 
-const banned = /four brothers|tamra|lana|todd|nicole|in circles/i;
+const italyPath = "/guides/italy-florence-tuscany-coast/";
+const italyLoc = `https://${domain}${italyPath}`;
+const sitemapXml = walk(dist.pathname).filter((item) => item.endsWith(".xml"));
+if (!sitemapXml.some((file) => readFileSync(file, "utf8").includes(italyLoc))) {
+  fail(`Sitemap is missing ${italyLoc}`);
+}
+
+const banned = /four brothers|tamra|lana|todd|nicole|in circles|pumpelly/i;
 const staleAffiliate = /no affiliate links|does not earn a commission on tickets, hotels, or restaurants/i;
 const expediaUrls = [
   "https://expedia.com/affiliate/4ARR5rr",
@@ -338,6 +349,7 @@ const americanBan = [
   "book/rolex-24-daytona/index.html",
   "book/provence-riviera/index.html",
   "guides/petit-le-mans/index.html",
+  "guides/italy-florence-tuscany-coast/index.html",
 ];
 for (const rel of americanBan) {
   const html = readFileSync(join(dist.pathname, rel), "utf8");
@@ -395,6 +407,43 @@ const home = readFileSync(join(dist.pathname, "index.html"), "utf8");
 if (!home.includes('href="/guides/petit-le-mans/"')) fail("Home page does not feature the Petit Le Mans guide");
 const guidesIndex = readFileSync(join(dist.pathname, "guides/index.html"), "utf8");
 if (!guidesIndex.includes('href="/guides/petit-le-mans/"')) fail("Guides catalog does not feature the Petit Le Mans guide");
+if (!home.includes('href="/guides/italy-florence-tuscany-coast/"')) {
+  fail("Home page does not feature the Italy guide");
+}
+if (!guidesIndex.includes('href="/guides/italy-florence-tuscany-coast/"')) {
+  fail("Guides catalog does not feature the Italy guide");
+}
+const italyGuide = readFileSync(join(dist.pathname, "guides/italy-florence-tuscany-coast/index.html"), "utf8");
+if (!/everything you need to know before you go/i.test(italyGuide)) {
+  fail("Italy guide should lead with everything you need to know before you go");
+}
+if (!italyGuide.includes("Stuart P.")) fail("Italy guide should use the Stuart P. byline");
+for (const phrase of [
+  "Hotel Bernini Palace",
+  "Grand Hotel Cavour",
+  "Mercato Centrale",
+  "Giotto",
+  "Divina Terrazza",
+  "Osteria Vini e Vecchi Sapori",
+  "buchette del vino",
+  "Museo Ferrari",
+  "Museo Enzo Ferrari",
+  "painted parking lines",
+  "2027 ZTL",
+  "Cucina Giuseppina",
+  "Certaldo Alto",
+  "San Gimignano",
+  "Hotel Il Pellicano",
+  "8 April",
+  "2 November",
+  "Watch the clip",
+  "34",
+]) {
+  if (!italyGuide.includes(phrase)) fail(`Italy guide is missing "${phrase}"`);
+}
+if (/youtube|youtu\.be/i.test(italyGuide)) fail("Italy guide should not invent a preview video");
+if (italyGuide.includes("Preview the guide")) fail("Italy guide should not show a preview video heading");
+if (!italyGuide.includes(`mailto:${contactEmail}`)) fail("Italy guide should invite questions by email");
 
 const petit = readFileSync(join(dist.pathname, "book/petit-le-mans/index.html"), "utf8");
 if (!petit.includes('href="/guides/petit-le-mans/"')) fail("Petit Le Mans booking page does not link to the guide");

@@ -10,7 +10,7 @@ priceKey: leMans
 sku: p1-americans-to-le-mans
 pages: 49
 format: PDF download
-previewVideoId: jUfEYfj_GTg
+previewVideoId: YmZIcgYvl2o
 cover: ../../assets/covers/le-mans-cover.webp
 coverAlt: Book cover for Americans to Le Mans. Three people in pink caps stand under the Goodyear bridge, the title set in large type across the photo, and a dark green panel below reads a first-timer's guide by Stuart.
 audience:

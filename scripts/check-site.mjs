@@ -369,7 +369,7 @@ const previewVideos = {
   "guides/le-mans-and-riviera/index.html": "h8QQSSwCmng",
   "guides/provence-and-the-riviera/index.html": "HdfuH-s11Xc",
   "guides/petit-le-mans/index.html": "4ICK-Ij1S7M",
-  "guides/rolex-24-at-daytona/index.html": "CaPHYEK-0YM",
+  "guides/rolex-24-at-daytona/index.html": "Fy22CZC_jm8",
 };
 for (const [rel, videoId] of Object.entries(previewVideos)) {
   const html = readFileSync(join(dist.pathname, rel), "utf8");

@@ -23,7 +23,7 @@ Change public values in `site.config.mjs` only.
 | --- | --- |
 | `domain` | `p1travelguides.com` until you buy a different name. The build writes this into `public/CNAME` and into `dist/CNAME`. |
 | `contactEmail` | `hello@p1travelguides.com`. This is the only contact address. The site does not collect email. |
-| `prices` | Le Mans $24, Riviera add-on $12, bundle $29, Provence & the Riviera $19, Daytona $19, Petit Le Mans $19. |
+| `prices` | Le Mans $24, Riviera add-on $12, bundle $29, Provence & the Riviera $19, Daytona $19, Petit Le Mans $19, Italy $19. |
 | `gumroad.*` | Live product URLs on traveler81.gumroad.com. A blank URL, or one containing `TODO`, keeps that buy button disabled. |
 | `base` | Leave it as `/` for this custom domain. |
 

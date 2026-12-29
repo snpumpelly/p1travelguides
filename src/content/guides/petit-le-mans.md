@@ -17,7 +17,6 @@ coverAlt: Book cover for Petit Le Mans at Road Atlanta. Race cars climb the hill
 audience:
   - You're going to Petit Le Mans and you want the weekend sorted before you book.
   - You want notes from four first-hand trips to Michelin Raceway Road Atlanta.
-  - You want the PDF. This page is the shelf copy, not a substitute for the file.
 includes:
   - Flying into ATL and renting a van.
   - RV infield versus nearby Braselton hotels, including our 2026 pick, Country Inn & Suites by Radisson Braselton.

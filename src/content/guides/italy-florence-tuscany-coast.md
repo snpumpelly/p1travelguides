@@ -17,7 +17,6 @@ coverAlt: Book cover for Italy, Florence, Tuscany and the Coast. The Duomo dome 
 audience:
   - You're planning Florence, Tuscany, and the coast and you want the pacing before you book.
   - You want one October road trip, including the parts I would change next time.
-  - You want the PDF. This page is the shelf copy, not a substitute for the file.
 includes:
   - Florence hotels, Hotel Bernini Palace and Grand Hotel Cavour, plus Mercato Centrale lunch logistics.
   - The full guided Duomo rooftop and dome climb, including Giotto's Bell Tower, and Divina Terrazza for a drink at night.

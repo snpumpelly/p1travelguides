@@ -37,9 +37,11 @@ let imageUrl = new URL("/og-default.jpg", Astro.site).href;
 let imageWidth = 1200;
 let imageHeight = 630;
 if (ogImage) {
+  const portraitArticle = ogType === "article" && ogImage.height > ogImage.width;
   const generated = await getImage({
     src: ogImage,
     width: Math.min(ogImage.width, 1200),
+    ...(portraitArticle ? { height: 630, fit: "cover" as const, position: "center" } : {}),
     format: "jpeg",
     quality: 72,
   });

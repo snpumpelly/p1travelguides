@@ -485,6 +485,16 @@ h3 { font-size: 1.35rem; color: var(--navy); margin: 1.4rem 0 0.4rem; }
 .note.tip .note-title { color: var(--green); }
 
 .figure { margin: 0 0 1rem; }
+.article-hero { max-width: 45rem; }
+.article-hero-portrait {
+  max-width: min(100%, 26.25rem);
+}
+.article-hero-portrait img {
+  width: 100%;
+  height: auto;
+  max-height: min(78vh, 44rem);
+  object-fit: contain;
+}
 figcaption {
   color: var(--muted);
   font-size: 0.95rem;
@@ -589,6 +599,30 @@ figcaption {
 .article-list a { text-decoration: none; }
 .article-list a:hover { text-decoration: underline; }
 .article-list time { color: var(--muted); font-size: 0.95rem; }
+.article-list-media {
+  display: block;
+  margin: 0 0 0.75rem;
+  overflow: hidden;
+  background: var(--navy);
+}
+.article-list-media .figure { margin: 0; }
+.article-list-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 38%;
+}
+@media (min-width: 800px) {
+  .article-list li:has(.article-list-media) {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 1.1rem 1.25rem;
+    align-items: start;
+  }
+  .article-list-media { margin: 0; }
+}
 
 .two {
   display: grid;

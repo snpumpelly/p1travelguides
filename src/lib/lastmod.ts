@@ -25,6 +25,9 @@ export const pageLastmod: Record<string, string> = {
   "/articles/paris-to-le-mans-tgv-or-car/": "2026-12-29",
   "/articles/provence-and-riviera-one-to-two-weeks/": "2026-12-29",
   "/articles/where-to-stay-for-the-24-hours-of-le-mans/": "2026-12-29",
+  "/articles/how-do-i-get-to-the-rolex-24-at-daytona/": "2026-12-29",
+  "/articles/should-i-stay-inside-the-track-at-the-rolex-24/": "2026-12-29",
+  "/articles/what-do-grandstand-only-tickets-leave-out-at-the-rolex-24/": "2026-12-29",
 };
 
 export function lastmodFor(url: string) {

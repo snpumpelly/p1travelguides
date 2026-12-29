@@ -51,4 +51,6 @@ I've been going to the Rolex 24 for 15+ years. I have always stayed inside the t
 
 The file covers tickets and passes, staying inside the track, getting there, a day-by-day plan, packing, costs, the infield map, and a one-page checklist.
 
+Shorter notes from the same weekend: [how to get to the Rolex 24](/articles/how-do-i-get-to-the-rolex-24-at-daytona/), [whether to stay inside the track](/articles/should-i-stay-inside-the-track-at-the-rolex-24/), and [what Grandstand Only tickets leave out](/articles/what-do-grandstand-only-tickets-leave-out-at-the-rolex-24/).
+
 Questions about the guide can go to [hello@p1travelguides.com](mailto:hello@p1travelguides.com).

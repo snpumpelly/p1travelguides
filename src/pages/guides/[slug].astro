@@ -4,7 +4,10 @@ import { getImage } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import BuyButton from "../../components/BuyButton.astro";
+import BuyTapTracker from "../../components/BuyTapTracker.astro";
+import LookInside from "../../components/LookInside.astro";
 import Photo from "../../components/Photo.astro";
+import StickyBuyBar from "../../components/StickyBuyBar.astro";
 import VideoPreview from "../../components/VideoPreview.astro";
 import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
 import PlanAndBook from "../../components/PlanAndBook.astro";
@@ -12,6 +15,9 @@ import { contactEmail } from "../../../site.config.mjs";
 import { bundleSavings, needsGumroad, offerFor, relatedGuides } from "../../lib/catalog";
 import { guideBookingLinks } from "../../lib/booking";
 import { absolute, breadcrumbNode, faqNode, graph, productNode } from "../../lib/seo";
+import contentsPreview from "../../assets/previews/rolex-24-contents.png";
+import checklistPreview from "../../assets/previews/rolex-24-checklist.png";
+import mapPreview from "../../assets/previews/rolex-24-infield-map.png";
 
 export async function getStaticPaths() {
   const guides = await getCollection("guides");
@@ -32,6 +38,7 @@ const articles = (await getCollection("articles"))
 const offer = offerFor(guide);
 const bookingTrips = guideBookingLinks[guide.id] ?? [];
 const savings = guide.data.priceKey === "bundle" ? bundleSavings() : null;
+const isDaytona = guide.id === "rolex-24-at-daytona";
 const crumbs = [
   { name: "Home", href: "/" },
   { name: "Guides", href: "/guides/" },
@@ -75,6 +82,26 @@ if (offer && guide.data.sku) {
   );
 }
 if (guide.data.faq.length) nodes.push(faqNode(guide.data.faq));
+
+const lookInsidePages = isDaytona
+  ? [
+      {
+        src: contentsPreview,
+        alt: "Contents page of the Rolex 24 at Daytona guide, listing the chapters, the one-page checklist, and the infield map.",
+        caption: "Contents",
+      },
+      {
+        src: checklistPreview,
+        alt: "One-page Rolex 24 checklist covering admission, infield passes, travel, the race weekend, and packing.",
+        caption: "One-page checklist",
+      },
+      {
+        src: mapPreview,
+        alt: "Schematic infield map of Daytona International Speedway for the Rolex 24, with camping areas, tunnels, and viewing spots.",
+        caption: "Infield map",
+      },
+    ]
+  : [];
 ---
 
 <BaseLayout
@@ -87,11 +114,30 @@ if (guide.data.faq.length) nodes.push(faqNode(guide.data.faq));
 >
   <div class="wrap">
     <Breadcrumbs items={crumbs} />
-    <article class="product">
+    <article class:list={["product", isDaytona && "product-convert"]}>
       <header class="product-intro">
+        {isDaytona && (
+          <>
+            <p class="urgency">Rolex 24 is coming up fast: January 28–31, 2027.</p>
+            <p class="urgency-detail">The race starts at 1:40 p.m. ET on Saturday, January 30.</p>
+          </>
+        )}
         <p class="kicker">{guide.data.kicker}</p>
         <h1>{guide.data.title}</h1>
         <p class="lede">{guide.data.summary}</p>
+        {isDaytona && offer && (
+          <div class="buy-hero">
+            <p class="price">{offer.formatted}</p>
+            <p class="pages-line">
+              {guide.data.pages ? `${guide.data.pages} pages` : "Digital guide"}
+              {guide.data.format ? ` · ${guide.data.format}` : ""}
+            </p>
+            <BuyButton guide={guide} tap="top" />
+            <p class="meta">
+              <a href="/terms/#refunds">48-hour satisfaction guarantee</a>
+            </p>
+          </div>
+        )}
       </header>
 
       <aside class="buybox">
@@ -111,7 +157,7 @@ if (guide.data.faq.length) nodes.push(faqNode(guide.data.faq));
           />
         )}
         {offer && (
-          <>
+          <div class="buybox-offer">
             <p class="price">{offer.formatted}</p>
             <p class="pages-line">
               {guide.data.pages ? `${guide.data.pages} pages` : "Digital guide"}
@@ -122,14 +168,14 @@ if (guide.data.faq.length) nodes.push(faqNode(guide.data.faq));
                 The two guides are {savings.separateFormatted} bought separately. The bundle saves {savings.savingsFormatted}.
               </p>
             )}
-            <BuyButton guide={guide} />
+            <BuyButton guide={guide} tap={isDaytona ? "top" : undefined} />
             {guide.data.priceKey === "petitLeMans" && (
               <p class="meta">Gumroad code LAUNCH5 takes $5 off.</p>
             )}
             <p class="meta">
               <a href="/terms/#refunds">48-hour satisfaction guarantee</a>: if the guide isn't right for you, <a href={`mailto:${contactEmail}`}>email us</a> and we'll make it right or refund you.
             </p>
-          </>
+          </div>
         )}
         {guide.data.status === "coming-soon" && (
           <p>
@@ -140,7 +186,7 @@ if (guide.data.faq.length) nodes.push(faqNode(guide.data.faq));
       </aside>
 
       <div class="product-story">
-        {guide.data.previewVideoId && (
+        {guide.data.previewVideoId && !isDaytona && (
           <VideoPreview
             videoId={guide.data.previewVideoId}
             title={`Preview of ${guide.data.title}`}
@@ -162,7 +208,22 @@ if (guide.data.faq.length) nodes.push(faqNode(guide.data.faq));
             <ul class="checklist">
               {guide.data.includes.map((item) => <li>{item}</li>)}
             </ul>
+            {isDaytona && offer && (
+              <p class="inside-buy">
+                <BuyButton guide={guide} tap="inside" />
+              </p>
+            )}
           </section>
+        )}
+
+        {isDaytona && lookInsidePages.length > 0 && <LookInside pages={lookInsidePages} />}
+
+        {guide.data.previewVideoId && isDaytona && (
+          <VideoPreview
+            videoId={guide.data.previewVideoId}
+            title={`Preview of ${guide.data.title}`}
+            heading="Watch the video"
+          />
         )}
 
         <div class="prose">
@@ -228,4 +289,6 @@ if (guide.data.faq.length) nodes.push(faqNode(guide.data.faq));
       </div>
     </article>
   </div>
+  {isDaytona && offer && <StickyBuyBar guide={guide} />}
+  {isDaytona && <BuyTapTracker />}
 </BaseLayout>

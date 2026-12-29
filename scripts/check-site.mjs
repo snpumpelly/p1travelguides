@@ -318,6 +318,9 @@ for (const file of htmlFiles) {
   const html = readFileSync(file, "utf8");
   if (banned.test(html)) fail(`${rel} contains a banned phrase`);
   if (staleAffiliate.test(html)) fail(`${rel} still says the site has no affiliate links`);
+  if (/use rel="sponsored nofollow"|<code>rel="sponsored nofollow"<\/code>/.test(html)) {
+    fail(`${rel} still shows the literal rel="sponsored nofollow" disclosure text`);
+  }
   // Meta-refresh aliases such as /daytona-rolex-24/ and /guides/le-mans/ are not full site pages.
   if (!redirects.has(rel) && !html.includes('href="/book/"')) {
     fail(`${rel} is missing a Plan & Book link`);
@@ -390,12 +393,31 @@ for (const [rel, videoId] of Object.entries(previewVideos)) {
   if (!html.includes(embed)) fail(`${rel} is missing the preview embed ${embed}`);
   if (!iframe.includes(embed)) fail(`${rel} preview iframe src is not ${embed}`);
   if (!/loading="lazy"/.test(iframe)) fail(`${rel} preview embed is missing loading="lazy"`);
-  if (!html.includes("Preview the guide")) fail(`${rel} is missing the preview heading`);
+  const previewHeading = rel === "guides/rolex-24-at-daytona/index.html" ? "Watch the video" : "Preview the guide";
+  if (!html.includes(previewHeading)) fail(`${rel} is missing the preview heading`);
   if (/Pumpelly/i.test(html)) fail(`${rel} includes a last name in public copy`);
 }
 const daytonaGuide = readFileSync(join(dist.pathname, "guides/rolex-24-at-daytona/index.html"), "utf8");
 if (/HTzcBr3-LCY/.test(daytonaGuide)) {
   fail("Daytona guide still references the withdrawn preview video HTzcBr3-LCY");
+}
+if (!daytonaGuide.includes("Rolex 24 is coming up fast: January 28–31, 2027.")) {
+  fail("Daytona guide is missing the 2027 race-week urgency line");
+}
+if (!daytonaGuide.includes("Look inside")) fail("Daytona guide is missing the Look inside preview");
+if (!daytonaGuide.includes("When is the 2027 Rolex 24?")) {
+  fail("Daytona guide should answer when the 2027 race is");
+}
+if (daytonaGuide.includes("Can I buy it?")) fail("Daytona guide still uses the Can I buy it FAQ");
+if (daytonaGuide.includes("This page is the shelf copy, not a substitute for the file.")) {
+  fail("Daytona guide still uses the shelf-copy line");
+}
+if (!daytonaGuide.includes("https://p1-buy-taps.helmly.workers.dev/tap?g=rolex-24&amp;b=") &&
+    !daytonaGuide.includes("https://p1-buy-taps.helmly.workers.dev/tap?g=rolex-24&b=")) {
+  fail("Daytona guide is missing buy-button tap tracking");
+}
+if (!daytonaGuide.includes('data-buy-tap="top"') || !daytonaGuide.includes('data-buy-tap="sticky"') || !daytonaGuide.includes('data-buy-tap="inside"')) {
+  fail("Daytona guide is missing top, sticky, or inside buy-button tracking ids");
 }
 
 try {
@@ -462,6 +484,9 @@ if (!hub.includes("Some hotel, car rental, and activity links on these pages are
 const privacy = readFileSync(join(dist.pathname, "privacy/index.html"), "utf8");
 if (!/affiliate/i.test(privacy) || !/click/i.test(privacy)) {
   fail("Privacy page should describe affiliate click tracking");
+}
+if (!/anonymous buy-button tap counts are recorded with no personal data/i.test(privacy)) {
+  fail("Privacy page should describe anonymous buy-button tap counts");
 }
 
 if (failures.length) {

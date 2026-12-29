@@ -1,0 +1,86 @@
+---
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface PreviewPage {
+  src: ImageMetadata;
+  alt: string;
+  caption: string;
+}
+
+interface Props {
+  pages: PreviewPage[];
+}
+
+const { pages } = Astro.props;
+---
+
+<section class="look-inside">
+  <h2>Look inside</h2>
+  <p class="meta">Three pages from the PDF. Tap a page to view it larger.</p>
+  <ul class="look-inside-grid">
+    {pages.map((page, index) => (
+      <li>
+        <button
+          class="look-inside-open"
+          type="button"
+          data-look-inside={index}
+          aria-haspopup="dialog"
+        >
+          <Picture
+            src={page.src}
+            alt={page.alt}
+            width={Math.min(page.src.width, 640)}
+            height={Math.round((page.src.height * Math.min(page.src.width, 640)) / page.src.width)}
+            formats={["avif", "webp"]}
+            layout="constrained"
+            quality={68}
+            loading="lazy"
+            sizes="(min-width: 720px) 220px, 88vw"
+          />
+          <span>{page.caption}</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+  <dialog class="look-inside-dialog" aria-labelledby="look-inside-title">
+    <div class="look-inside-dialog-bar">
+      <p id="look-inside-title">Guide page preview</p>
+      <button class="btn btn-ghost look-inside-close" type="button">Close</button>
+    </div>
+    <img class="look-inside-full" alt="" />
+  </dialog>
+</section>
+
+<script>
+  const section = document.querySelector(".look-inside");
+  if (section) {
+    const dialog = section.querySelector(".look-inside-dialog");
+    const full = section.querySelector(".look-inside-full");
+    const title = section.querySelector("#look-inside-title");
+    const closeBtn = section.querySelector(".look-inside-close");
+    const openers = [...section.querySelectorAll("[data-look-inside]")];
+
+    function closeDialog() {
+      if (dialog instanceof HTMLDialogElement && dialog.open) dialog.close();
+    }
+
+    for (const opener of openers) {
+      opener.addEventListener("click", () => {
+        if (!(dialog instanceof HTMLDialogElement) || !(full instanceof HTMLImageElement)) return;
+        const img = opener.querySelector("img");
+        if (!img) return;
+        full.src = img.currentSrc || img.src;
+        full.alt = img.alt;
+        if (title) title.textContent = opener.querySelector("span")?.textContent || "Guide page preview";
+        dialog.showModal();
+        closeBtn instanceof HTMLElement && closeBtn.focus();
+      });
+    }
+
+    closeBtn?.addEventListener("click", closeDialog);
+    dialog?.addEventListener("click", (event) => {
+      if (event.target === dialog) closeDialog();
+    });
+  }
+</script>

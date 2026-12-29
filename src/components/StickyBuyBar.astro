@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from "astro:content";
+import BuyButton from "./BuyButton.astro";
+import { offerFor } from "../lib/catalog";
+
+interface Props {
+  guide: CollectionEntry<"guides">;
+}
+const offer = offerFor(Astro.props.guide);
+---
+
+{offer && offer.ready && (
+  <div class="sticky-buy" hidden>
+    <BuyButton guide={Astro.props.guide} tap="sticky" />
+  </div>
+)}

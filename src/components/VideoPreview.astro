@@ -2,14 +2,15 @@
 interface Props {
   videoId: string;
   title: string;
+  heading?: string;
 }
 
-const { videoId, title } = Astro.props;
+const { videoId, title, heading = "Preview the guide" } = Astro.props;
 const src = `https://www.youtube-nocookie.com/embed/${videoId}`;
 ---
 
 <section class="video-preview">
-  <h2>Preview the guide</h2>
+  <h2>{heading}</h2>
   <div class="video-frame">
     <iframe
       src={src}

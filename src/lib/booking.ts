@@ -118,7 +118,7 @@ export const trips: TripBooking[] = [
       "Hotel, rental car, and activity booking links for the Rolex 24 at Daytona, including ONE DAYTONA, Speedway hotels, and Orlando Airport for Sunday night.",
     lede: "A hotel bed if you are not camping inside, a car from Orlando, and a Sunday night at MCO if the race day flight is a bad idea.",
     intro: [
-      "I have been to the Rolex 24 at least fifteen times, and I have always stayed inside the track. These links are for a hotel, a rental, or a night by the airport. They are not a review of rooms I used on those race weekends.",
+      "I've been going to the Rolex 24 for 15+ years, and I have always stayed inside the track. These links are for a hotel, a rental, or a night by the airport. They are not a review of rooms I used on those race weekends.",
       "If you want the infield version, that is the Daytona guide. If you want a bed outside the fence, start here.",
     ],
     groups: [

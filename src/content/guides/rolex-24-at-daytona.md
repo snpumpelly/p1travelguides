@@ -1,8 +1,8 @@
 ---
 title: Rolex 24 at Daytona
 seoTitle: "Rolex 24 at Daytona: A First-Timer's Guide to the Rolex 24 (2027 Edition)"
-description: Everything you need to know before you go to the Rolex 24 at Daytona, from someone who has been at least 15 times and always stayed inside the track. Tickets and passes, staying inside the track, getting there, a day-by-day plan, packing, costs, and a one-page checklist.
-summary: From someone who has been at least 15 times and always stayed inside the track. Tickets, infield camping, and a day-by-day plan for January 28–31, 2027.
+description: Everything you need to know before you go to the Rolex 24 at Daytona, from someone who has been going for 15+ years and always stayed inside the track. Tickets and passes, staying inside the track, getting there, a day-by-day plan, packing, costs, and a one-page checklist.
+summary: From someone who has been going for 15+ years and always stayed inside the track. Tickets, infield camping, and a day-by-day plan for January 28–31, 2027.
 kicker: 2027 Edition
 updated: 2026-12-29
 status: available
@@ -16,7 +16,7 @@ cover: ../../assets/covers/daytona-rolex-24-cover.webp
 coverAlt: Book cover for Rolex 24 at Daytona. Two people stand in front of a crowd on the infield, the title set in large type across the photo, and a dark green panel below reads a first-timer's guide by Stuart.
 audience:
   - You're going to the Rolex 24 and you want the weekend sorted before you book.
-  - You want notes from someone who has been at least fifteen times and always stayed inside the track.
+  - You want notes from someone who has been going for 15+ years and always stayed inside the track.
   - You want a plan for staying inside the track, or a real plan if you have to stay outside.
 includes:
   - What Grandstand Only tickets leave out. They do not include the infield, the garages, or the Fanzone. Regular 2-Day and 4-Day admission already includes the grandstands.
@@ -37,7 +37,7 @@ faq:
   - question: How do I get to the Rolex 24?
     answer: Most people fly into Orlando (MCO), rent a vehicle, and drive. Allow about 1.5 hours. Daytona Beach's airport is closer, but unless you have a nonstop, Orlando is often faster overall.
   - question: Is this the Le Mans advice with the name changed?
-    answer: No. Daytona is a different weekend. I have been at least fifteen times, and I have always stayed inside the track. Food, camping, and how you get back to a bed are not the Le Mans version.
+    answer: No. Daytona is a different weekend. I've been going to the Rolex 24 for 15+ years, and I have always stayed inside the track. Food, camping, and how you get back to a bed are not the Le Mans version.
 related:
   - petit-le-mans
   - americans-to-le-mans
@@ -47,7 +47,7 @@ Rolex 24 at Daytona: A First-Timer's Guide to the Rolex 24 (2027 Edition) is a 4
 
 The 2027 race week is Thursday, January 28 through Sunday, January 31. The Rolex 24 starts at 1:40 p.m. ET on Saturday, January 30.
 
-I've been to the Rolex 24 at least fifteen times. Every one of those trips, I stayed inside the track, infield camping or an RV, not in a hotel across town. That is the spine of the guide. A day trip in from outside is still a real weekend. It is not the same one.
+I've been going to the Rolex 24 for 15+ years. I have always stayed inside the track, infield camping or an RV, not in a hotel across town. That is the spine of the guide. A day trip in from outside is still a real weekend. It is not the same one.
 
 The file covers tickets and passes, staying inside the track, getting there, a day-by-day plan, packing, costs, the infield map, and a one-page checklist.
 

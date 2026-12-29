@@ -14,7 +14,7 @@ export const channelVideos: SiteVideo[] = [
     uploadDate: "2026-12-21",
     durationSeconds: 243,
     summary:
-      "Stuart walks through a first Rolex 24 weekend: fly into Orlando, stay inside the track if you can, buy regular admission rather than Grandstand Only, and watch for resale-pass scams. The video also covers the Saturday fan walk, the start from the top of the grandstands, night running, packing for a cold night, and bringing your own food.",
+      "Stuart, who has been going to the Rolex 24 for 15+ years, walks through a first Rolex 24 weekend: fly into Orlando, stay inside the track if you can, buy regular admission rather than Grandstand Only, and watch for resale-pass scams. The video also covers the Saturday fan walk, the start from the top of the grandstands, night running, packing for a cold night, and bringing your own food.",
   },
   {
     id: "YmZIcgYvl2o",
@@ -114,7 +114,7 @@ export const channelVideos: SiteVideo[] = [
     title: "Why We Always Stay Inside the Track at the Rolex 24",
     uploadDate: "2026-12-20",
     durationSeconds: 25,
-    summary: "A car, camping spot, or RV inside the track gives you shelter. Without a home base inside, the long race gets tiring after about 8 hours.",
+    summary: "Stuart has been going to the Rolex 24 for 15+ years and has always stayed inside the track. A car, camping spot, or RV inside gives you shelter. Without a home base inside, the long race gets tiring after about 8 hours.",
   },
   {
     id: "cvgEWZogSNQ",

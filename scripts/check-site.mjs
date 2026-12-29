@@ -418,6 +418,10 @@ if (daytonaGuide.includes("Can I buy it?")) fail("Daytona guide still uses the C
 if (daytonaGuide.includes("This page is the shelf copy, not a substitute for the file.")) {
   fail("Daytona guide still uses the shelf-copy line");
 }
+if (/at least 15 times|at least fifteen times/i.test(daytonaGuide)) {
+  fail("Daytona guide still uses visit-count wording");
+}
+if (!daytonaGuide.includes("15+ years")) fail("Daytona guide should use 15+ years wording");
 if (!daytonaGuide.includes("https://p1-buy-taps.helmly.workers.dev/tap?g=rolex-24&amp;b=") &&
     !daytonaGuide.includes("https://p1-buy-taps.helmly.workers.dev/tap?g=rolex-24&b=")) {
   fail("Daytona guide is missing buy-button tap tracking");

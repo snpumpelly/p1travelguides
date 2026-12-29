@@ -16,6 +16,8 @@ export default defineConfig({
         !page.includes("/404") &&
         !page.includes("/daytona-rolex-24") &&
         !page.includes("/guides/le-mans/") &&
+        !page.includes("/guides/le-man/") &&
+        !page.includes("/guide/") &&
         !page.includes("/guides/provence-riviera/") &&
         !page.includes("/guides/rolex-24-daytona/"),
       serialize(item) {

@@ -68,12 +68,16 @@ const purchasable = new Set([
 const redirects = new Map([
   ["daytona-rolex-24/index.html", `https://${domain}/guides/rolex-24-at-daytona/`],
   ["guides/le-mans/index.html", `https://${domain}/guides/americans-to-le-mans/`],
+  ["guides/le-man/index.html", `https://${domain}/guides/americans-to-le-mans/`],
+  ["guide/index.html", `https://${domain}/guides/`],
   ["guides/provence-riviera/index.html", `https://${domain}/guides/provence-and-the-riviera/`],
   ["guides/rolex-24-daytona/index.html", `https://${domain}/guides/rolex-24-at-daytona/`],
 ]);
 const aliasSitemapPaths = [
   "/daytona-rolex-24",
   "/guides/le-mans/",
+  "/guides/le-man/",
+  "/guide/",
   "/guides/provence-riviera/",
   "/guides/rolex-24-daytona/",
 ];
@@ -325,6 +329,9 @@ for (const file of htmlFiles) {
   if (!redirects.has(rel) && !html.includes('href="/book/"')) {
     fail(`${rel} is missing a Plan & Book link`);
   }
+  if (!redirects.has(rel) && !html.includes('href="/contact/"')) {
+    fail(`${rel} is missing a Contact link`);
+  }
 
   const anchors = [...html.matchAll(/<a\b([^>]*)>/g)].map((match) => match[1]);
   for (const attrs of anchors) {
@@ -531,6 +538,9 @@ for (const id of ["Fy22CZC_jm8", "p5QelY5hjv4", "4ICK-Ij1S7M", "YmZIcgYvl2o", "h
 const sitemapFiles = walk(dist.pathname).filter((item) => item.endsWith(".xml"));
 if (!sitemapFiles.some((file) => readFileSync(file, "utf8").includes("<lastmod>"))) {
   fail("Sitemap is missing lastmod entries");
+}
+if (!sitemapFiles.some((file) => readFileSync(file, "utf8").includes(`https://${domain}/contact/`))) {
+  fail("Sitemap is missing /contact/");
 }
 
 const privacy = readFileSync(join(dist.pathname, "privacy/index.html"), "utf8");

@@ -13,6 +13,9 @@ const crumbs = [
   { name: "Home", href: "/" },
   { name: "Articles", href: "/articles/" },
 ];
+const thumbPosition: Record<string, string> = {
+  "le-mans-grandstands-and-tertre-rouge": "south",
+};
 ---
 
 <BaseLayout
@@ -37,7 +40,7 @@ const crumbs = [
               src={article.data.hero}
               alt={article.data.heroAlt}
               fit="cover"
-              position="centre"
+              position={thumbPosition[article.id] ?? "centre"}
               width={960}
               height={540}
               sizes="(min-width: 800px) 280px, 92vw"

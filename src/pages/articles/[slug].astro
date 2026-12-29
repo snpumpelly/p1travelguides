@@ -30,6 +30,7 @@ const crumbs = [
 ];
 const pageUrl = absolute(`/articles/${article.id}/`);
 const portraitHero = article.data.hero.height > article.data.hero.width;
+const ogPosition = article.id === "le-mans-grandstands-and-tertre-rouge" ? "south" : "center";
 const heroImage = await getImage({
   src: article.data.hero,
   width: Math.min(article.data.hero.width, 1200),
@@ -56,6 +57,7 @@ const jsonLd = graph([
   ogAlt={article.data.heroAlt}
   jsonLd={jsonLd}
   ogType="article"
+  ogPosition={ogPosition}
 >
   <div class="wrap">
     <Breadcrumbs items={crumbs} />

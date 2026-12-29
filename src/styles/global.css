@@ -488,6 +488,7 @@ h3 { font-size: 1.35rem; color: var(--navy); margin: 1.4rem 0 0.4rem; }
 .article-hero { max-width: 45rem; }
 .article-hero-portrait {
   max-width: min(100%, 26.25rem);
+  margin-inline: auto;
 }
 .article-hero-portrait img {
   width: 100%;
@@ -612,7 +613,7 @@ figcaption {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  object-position: center 38%;
+  object-position: center;
 }
 @media (min-width: 800px) {
   .article-list li:has(.article-list-media) {

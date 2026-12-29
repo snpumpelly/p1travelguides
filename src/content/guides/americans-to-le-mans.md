@@ -4,6 +4,7 @@ seoTitle: Americans to Le Mans — Digital Guide
 description: A 49-page PDF from Stuart's 2026 trip to the 24 Hours of Le Mans. Tickets, the drive from Paris, where to sit, parking, and the night at Indianapolis.
 summary: The 24 Hours, written from the week my family actually spent there in June 2026, with the 2027 dates labeled where the ACO had not published them yet.
 kicker: 24 Hours of Le Mans
+updated: 2026-12-21
 status: available
 order: 1
 priceKey: leMans

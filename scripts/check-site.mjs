@@ -385,6 +385,7 @@ const previewVideos = {
   "guides/provence-and-the-riviera/index.html": "HdfuH-s11Xc",
   "guides/petit-le-mans/index.html": "4ICK-Ij1S7M",
   "guides/rolex-24-at-daytona/index.html": "Fy22CZC_jm8",
+  "guides/italy-florence-tuscany-coast/index.html": "p5QelY5hjv4",
 };
 for (const [rel, videoId] of Object.entries(previewVideos)) {
   const html = readFileSync(join(dist.pathname, rel), "utf8");
@@ -393,8 +394,13 @@ for (const [rel, videoId] of Object.entries(previewVideos)) {
   if (!html.includes(embed)) fail(`${rel} is missing the preview embed ${embed}`);
   if (!iframe.includes(embed)) fail(`${rel} preview iframe src is not ${embed}`);
   if (!/loading="lazy"/.test(iframe)) fail(`${rel} preview embed is missing loading="lazy"`);
-  const previewHeading = rel === "guides/rolex-24-at-daytona/index.html" ? "Watch the video" : "Preview the guide";
+  const previewHeading =
+    rel === "guides/rolex-24-at-daytona/index.html" || rel === "guides/italy-florence-tuscany-coast/index.html"
+      ? "Watch the video"
+      : "Preview the guide";
   if (!html.includes(previewHeading)) fail(`${rel} is missing the preview heading`);
+  if (!html.includes('"@type":"VideoObject"')) fail(`${rel} is missing VideoObject schema`);
+  if (!html.includes("video-summary")) fail(`${rel} is missing the video summary`);
   if (/Pumpelly/i.test(html)) fail(`${rel} includes a last name in public copy`);
 }
 const daytonaGuide = readFileSync(join(dist.pathname, "guides/rolex-24-at-daytona/index.html"), "utf8");
@@ -463,8 +469,13 @@ for (const phrase of [
 ]) {
   if (!italyGuide.includes(phrase)) fail(`Italy guide is missing "${phrase}"`);
 }
-if (/youtube|youtu\.be/i.test(italyGuide)) fail("Italy guide should not invent a preview video");
-if (italyGuide.includes("Preview the guide")) fail("Italy guide should not show a preview video heading");
+if (!italyGuide.includes("https://www.youtube-nocookie.com/embed/p5QelY5hjv4")) {
+  fail("Italy guide should embed the public ZTL Short p5QelY5hjv4");
+}
+for (const otherItalyVideo of ["BlwcGkJ8bMg", "EcS7XRk2ne4", "f_BxrmKbSV8"]) {
+  if (italyGuide.includes(otherItalyVideo)) fail(`Italy guide should not embed ${otherItalyVideo}`);
+}
+if (italyGuide.includes("Can I buy it?")) fail("Italy guide still uses the Can I buy it FAQ");
 if (!italyGuide.includes(`mailto:${contactEmail}`)) fail("Italy guide should invite questions by email");
 
 const petit = readFileSync(join(dist.pathname, "book/petit-le-mans/index.html"), "utf8");
@@ -479,6 +490,43 @@ if (/<a[^>]+cgcbraselton\.net[^>]*sponsored/i.test(petit)) {
 const hub = readFileSync(join(dist.pathname, "book/index.html"), "utf8");
 if (!hub.includes("Some hotel, car rental, and activity links on these pages are Expedia affiliate links")) {
   fail("Booking hub is missing the FTC affiliate disclosure");
+}
+
+const bundleGuide = readFileSync(join(dist.pathname, "guides/le-mans-and-riviera/index.html"), "utf8");
+if (bundleGuide.includes("priced separately in the site config")) {
+  fail("Bundle FAQ still says prices are in the site config");
+}
+if (!bundleGuide.includes("saves $7") && !bundleGuide.includes("saves $7.")) {
+  fail("Bundle FAQ should state the computed savings");
+}
+const petitGuide = readFileSync(join(dist.pathname, "guides/petit-le-mans/index.html"), "utf8");
+if (petitGuide.includes("Can I buy it?")) fail("Petit Le Mans guide still uses the Can I buy it FAQ");
+for (const rel of [
+  "guides/rolex-24-at-daytona/index.html",
+  "guides/italy-florence-tuscany-coast/index.html",
+  "guides/petit-le-mans/index.html",
+  "guides/le-mans-and-riviera/index.html",
+  "guides/americans-to-le-mans/index.html",
+]) {
+  const html = readFileSync(join(dist.pathname, rel), "utf8");
+  if (!html.includes("Updated ")) fail(`${rel} is missing a visible updated date`);
+}
+const homeHtml = readFileSync(join(dist.pathname, "index.html"), "utf8");
+for (const href of [
+  "https://www.youtube.com/@P1TravelGuides",
+  "https://www.instagram.com/p1travelguides/",
+  "https://www.tiktok.com/@p1travelguides",
+]) {
+  if (!homeHtml.includes(href)) fail(`Home is missing social link ${href}`);
+  if (!homeHtml.includes(`"sameAs"`) || !homeHtml.includes(href)) fail(`Organization sameAs is missing ${href}`);
+}
+const llms = readFileSync(join(dist.pathname, "llms.txt"), "utf8");
+for (const id of ["Fy22CZC_jm8", "p5QelY5hjv4", "4ICK-Ij1S7M", "YmZIcgYvl2o", "h8QQSSwCmng"]) {
+  if (!llms.includes(id)) fail(`llms.txt is missing video ${id}`);
+}
+const sitemapFiles = walk(dist.pathname).filter((item) => item.endsWith(".xml"));
+if (!sitemapFiles.some((file) => readFileSync(file, "utf8").includes("<lastmod>"))) {
+  fail("Sitemap is missing lastmod entries");
 }
 
 const privacy = readFileSync(join(dist.pathname, "privacy/index.html"), "utf8");

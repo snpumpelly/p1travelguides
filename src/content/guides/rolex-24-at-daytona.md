@@ -4,6 +4,7 @@ seoTitle: "Rolex 24 at Daytona: A First-Timer's Guide to the Rolex 24 (2027 Edit
 description: Everything you need to know before you go to the Rolex 24 at Daytona, from someone who has been at least 15 times and always stayed inside the track. Tickets and passes, staying inside the track, getting there, a day-by-day plan, packing, costs, and a one-page checklist.
 summary: From someone who has been at least 15 times and always stayed inside the track. Tickets, infield camping, and a day-by-day plan for January 28–31, 2027.
 kicker: 2027 Edition
+updated: 2026-12-29
 status: available
 order: 5
 priceKey: daytona
@@ -27,6 +28,14 @@ includes:
 faq:
   - question: When is the 2027 Rolex 24?
     answer: The 65th Rolex 24 at Daytona runs Thursday, January 28 through Sunday, January 31, 2027. The race starts at 1:40 p.m. ET on Saturday, January 30, and finishes at 1:40 p.m. ET on Sunday, January 31.
+  - question: Should I stay inside the track?
+    answer: Yes, if you can. A camping spot, RV, or infield car pass gives you shelter and a home base. Without one, the long race gets tiring after about 8 hours. Staying outside and coming in for the day is still a real weekend, but it is not the same one.
+  - question: What do Grandstand Only tickets leave out?
+    answer: Grandstand Only tickets are new for 2027. They cover frontstretch grandstand seating, frontstretch concessions, and the Pit Shop. They do not include the infield, the garages, or the Fanzone. Regular 2-Day and 4-Day admission already includes the grandstands.
+  - question: How do I avoid resale pass scams?
+    answer: Buy admission on the official Daytona International Speedway site. Look-alike sites can charge double. Infield camping and parking passes sell out, and resale passes show up on Facebook and eBay. All tickets should be transferred through the NASCAR Tracks app. If the seller is not aware of that, it is probably a scam.
+  - question: How do I get to the Rolex 24?
+    answer: Most people fly into Orlando (MCO), rent a vehicle, and drive. Allow about 1.5 hours. Daytona Beach's airport is closer, but unless you have a nonstop, Orlando is often faster overall.
   - question: Is this the Le Mans advice with the name changed?
     answer: No. Daytona is a different weekend. I have been at least fifteen times, and I have always stayed inside the track. Food, camping, and how you get back to a bed are not the Le Mans version.
 related:

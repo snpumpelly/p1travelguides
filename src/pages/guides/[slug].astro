@@ -11,10 +11,11 @@ import StickyBuyBar from "../../components/StickyBuyBar.astro";
 import VideoPreview from "../../components/VideoPreview.astro";
 import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
 import PlanAndBook from "../../components/PlanAndBook.astro";
-import { contactEmail } from "../../../site.config.mjs";
+import { contactEmail, formatPrice, prices } from "../../../site.config.mjs";
 import { bundleSavings, needsGumroad, offerFor, relatedGuides } from "../../lib/catalog";
 import { guideBookingLinks } from "../../lib/booking";
-import { absolute, breadcrumbNode, faqNode, graph, productNode } from "../../lib/seo";
+import { absolute, breadcrumbNode, faqNode, graph, productNode, videoNode } from "../../lib/seo";
+import { isoDuration, videoById } from "../../lib/videos";
 import contentsPreview from "../../assets/previews/rolex-24-contents.png";
 import checklistPreview from "../../assets/previews/rolex-24-checklist.png";
 import mapPreview from "../../assets/previews/rolex-24-infield-map.png";
@@ -39,6 +40,21 @@ const offer = offerFor(guide);
 const bookingTrips = guideBookingLinks[guide.id] ?? [];
 const savings = guide.data.priceKey === "bundle" ? bundleSavings() : null;
 const isDaytona = guide.id === "rolex-24-at-daytona";
+const previewVideo = guide.data.previewVideoId ? videoById(guide.data.previewVideoId) : undefined;
+const faqs = guide.data.faq.map((item) => {
+  if (guide.data.priceKey === "bundle" && item.question === "What is the savings?" && savings) {
+    return {
+      question: item.question,
+      answer: `Americans to Le Mans is ${formatPrice(prices.leMans.amount)} and the Riviera add-on is ${formatPrice(prices.rivieraAddon.amount)}, so ${savings.separateFormatted} if you buy them separately. The bundle is ${formatPrice(prices.bundle.amount)}, which saves ${savings.savingsFormatted}.`,
+    };
+  }
+  return item;
+});
+const updatedLabel = guide.data.updated.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
 const crumbs = [
   { name: "Home", href: "/" },
   { name: "Guides", href: "/guides/" },
@@ -81,7 +97,19 @@ if (offer && guide.data.sku) {
     }),
   );
 }
-if (guide.data.faq.length) nodes.push(faqNode(guide.data.faq));
+if (faqs.length) nodes.push(faqNode(faqs));
+if (previewVideo) {
+  nodes.push(
+    videoNode({
+      name: previewVideo.title,
+      description: previewVideo.summary,
+      videoId: previewVideo.id,
+      uploadDate: previewVideo.uploadDate,
+      duration: isoDuration(previewVideo.durationSeconds),
+      url: pageUrl,
+    }),
+  );
+}
 
 const lookInsidePages = isDaytona
   ? [
@@ -125,6 +153,9 @@ const lookInsidePages = isDaytona
         <p class="kicker">{guide.data.kicker}</p>
         <h1>{guide.data.title}</h1>
         <p class="lede">{guide.data.summary}</p>
+        <p class="updated-line">
+          Updated <time datetime={guide.data.updated.toISOString().slice(0, 10)}>{updatedLabel}</time>
+        </p>
         {isDaytona && offer && (
           <div class="buy-hero">
             <p class="price">{offer.formatted}</p>
@@ -186,10 +217,13 @@ const lookInsidePages = isDaytona
       </aside>
 
       <div class="product-story">
-        {guide.data.previewVideoId && !isDaytona && (
+        {previewVideo && !isDaytona && (
           <VideoPreview
-            videoId={guide.data.previewVideoId}
-            title={`Preview of ${guide.data.title}`}
+            videoId={previewVideo.id}
+            title={previewVideo.title}
+            heading={guide.id === "italy-florence-tuscany-coast" ? "Watch the video" : "Preview the guide"}
+            summary={previewVideo.summary}
+            vertical={previewVideo.vertical}
           />
         )}
 
@@ -218,11 +252,12 @@ const lookInsidePages = isDaytona
 
         {isDaytona && lookInsidePages.length > 0 && <LookInside pages={lookInsidePages} />}
 
-        {guide.data.previewVideoId && isDaytona && (
+        {previewVideo && isDaytona && (
           <VideoPreview
-            videoId={guide.data.previewVideoId}
-            title={`Preview of ${guide.data.title}`}
+            videoId={previewVideo.id}
+            title={previewVideo.title}
             heading="Watch the video"
+            summary={previewVideo.summary}
           />
         )}
 
@@ -243,10 +278,10 @@ const lookInsidePages = isDaytona
           </section>
         )}
 
-        {guide.data.faq.length > 0 && (
+        {faqs.length > 0 && (
           <section class="faq">
             <h2>Questions</h2>
-            {guide.data.faq.map((item) => (
+            {faqs.map((item) => (
               <details>
                 <summary>{item.question}</summary>
                 <p>{item.answer}</p>

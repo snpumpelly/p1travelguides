@@ -4,6 +4,7 @@ seoTitle: Provence & the Riviera — Digital Guide
 description: A 53-page standalone guide to Stuart's 2026 trip through Aix-en-Provence, Cassis, Èze, Villefranche-sur-Mer, and a day in Monaco.
 summary: The same ten days in the south, written for a trip that does not start at Le Mans. Aix, the coast, and what I would skip.
 kicker: Standalone south of France
+updated: 2026-12-20
 status: available
 order: 4
 priceKey: provence

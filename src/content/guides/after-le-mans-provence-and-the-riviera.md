@@ -4,6 +4,7 @@ seoTitle: "After Le Mans: Provence and the Riviera"
 description: The 53-page add-on for Le Mans travelers. Stuart's ten days in Aix, Cassis, Èze, and Villefranche after the 2026 race, including the kayak and the boat.
 summary: What we did with the ten days after the race. Four nights in Aix, two in Èze, three in Villefranche, and the mistakes I would not repeat.
 kicker: Add-on for Le Mans travelers
+updated: 2026-12-16
 status: available
 order: 2
 priceKey: rivieraAddon

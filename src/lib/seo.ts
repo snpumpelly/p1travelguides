@@ -26,6 +26,11 @@ export function organizationNode() {
       name: author,
       url: absolute("/about/"),
     },
+    sameAs: [
+      "https://www.youtube.com/@P1TravelGuides",
+      "https://www.instagram.com/p1travelguides/",
+      "https://www.tiktok.com/@p1travelguides",
+    ],
   };
 }
 
@@ -135,6 +140,28 @@ export function faqNode(items: { question: string; answer: string }[]) {
         text: item.answer,
       },
     })),
+  };
+}
+
+export function videoNode(input: {
+  name: string;
+  description: string;
+  videoId: string;
+  uploadDate: string;
+  duration: string;
+  url: string;
+}) {
+  return {
+    "@type": "VideoObject",
+    name: input.name,
+    description: input.description,
+    thumbnailUrl: [`https://i.ytimg.com/vi/${input.videoId}/hqdefault.jpg`],
+    uploadDate: input.uploadDate,
+    duration: input.duration,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${input.videoId}`,
+    contentUrl: `https://www.youtube.com/watch?v=${input.videoId}`,
+    publisher: { "@id": organizationId },
+    mainEntityOfPage: input.url,
   };
 }
 

@@ -21,6 +21,7 @@ const guides = defineCollection({
       description: z.string(),
       summary: z.string(),
       kicker: z.string(),
+      updated: z.coerce.date(),
       status: z.enum(["available", "coming-soon"]),
       order: z.number(),
       priceKey: priceKey.optional(),

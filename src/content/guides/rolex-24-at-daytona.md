@@ -2,7 +2,7 @@
 title: Rolex 24 at Daytona
 seoTitle: "Rolex 24 at Daytona: A First-Timer's Guide to the Rolex 24 (2027 Edition)"
 description: Everything you need to know before you go to the Rolex 24 at Daytona, from someone who has been going for 15+ years and always stayed inside the track. Tickets and passes, staying inside the track, getting there, a day-by-day plan, packing, costs, and a one-page checklist.
-summary: From someone who has been going for 15+ years and always stayed inside the track. Tickets, infield camping, and a day-by-day plan for January 28–31, 2027.
+summary: A first-timer's guide from someone who has been going for 15+ years and always stayed inside the track. Tickets, infield camping, and a day-by-day plan.
 kicker: 2027 Edition
 updated: 2026-12-29
 status: available

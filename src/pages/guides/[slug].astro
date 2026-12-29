@@ -153,7 +153,7 @@ const lookInsidePages = isDaytona
         <p class="kicker">{guide.data.kicker}</p>
         <h1>{guide.data.title}</h1>
         <p class="lede">{guide.data.summary}</p>
-        <p class="updated-line">
+        <p class:list={["updated-line", isDaytona && "updated-line-intro"]}>
           Updated <time datetime={guide.data.updated.toISOString().slice(0, 10)}>{updatedLabel}</time>
         </p>
         {isDaytona && offer && (
@@ -166,6 +166,9 @@ const lookInsidePages = isDaytona
             <BuyButton guide={guide} tap="top" />
             <p class="meta">
               <a href="/terms/#refunds">48-hour satisfaction guarantee</a>
+            </p>
+            <p class="updated-line updated-line-after-buy">
+              Updated <time datetime={guide.data.updated.toISOString().slice(0, 10)}>{updatedLabel}</time>
             </p>
           </div>
         )}

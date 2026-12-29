@@ -416,6 +416,7 @@ h3 { font-size: 1.35rem; color: var(--navy); margin: 1.4rem 0 0.4rem; }
   color: var(--muted);
   font-size: 0.95rem;
 }
+.updated-line-after-buy { display: none; }
 
 .crumbs ol {
   display: flex;
@@ -666,6 +667,8 @@ body.has-sticky-buy { padding-bottom: 5.5rem; }
   .product-convert .product-intro h1 { font-size: 1.85rem; margin-bottom: 0.4rem; }
   .product-convert .lede { font-size: 1.12rem; }
   .product-convert .buy-hero { display: block; margin-top: 0.7rem; }
+  .product-convert .updated-line-intro { display: none; }
+  .product-convert .updated-line-after-buy { display: block; }
   .product-convert .buybox { padding: 0.7rem; }
   .product-convert .buybox-offer { display: none; }
   .product-convert .buybox .figure { margin: 0; }

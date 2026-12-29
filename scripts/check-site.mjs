@@ -433,6 +433,10 @@ if (!daytonaGuide.includes("https://p1-buy-taps.helmly.workers.dev/tap?g=rolex-2
     !daytonaGuide.includes("https://p1-buy-taps.helmly.workers.dev/tap?g=rolex-24&b=")) {
   fail("Daytona guide is missing buy-button tap tracking");
 }
+if (!daytonaGuide.includes('mode: "no-cors"') && !daytonaGuide.includes("mode:\"no-cors\"")) {
+  fail("Daytona tap tracking should use fetch with mode no-cors");
+}
+if (daytonaGuide.includes("sendBeacon")) fail("Daytona tap tracking should prefer fetch over sendBeacon");
 if (!daytonaGuide.includes('data-buy-tap="top"') || !daytonaGuide.includes('data-buy-tap="sticky"') || !daytonaGuide.includes('data-buy-tap="inside"')) {
   fail("Daytona guide is missing top, sticky, or inside buy-button tracking ids");
 }

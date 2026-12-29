@@ -7,10 +7,7 @@
     function sendTap(button) {
       var url = endpoint + encodeURIComponent(button);
       try {
-        if (navigator.sendBeacon && navigator.sendBeacon(url)) return;
-      } catch (error) {}
-      try {
-        fetch(url, { method: "POST", keepalive: true, mode: "cors" }).catch(function () {});
+        fetch(url, { method: "POST", keepalive: true, mode: "no-cors" }).catch(function () {});
       } catch (error) {}
     }
     document.addEventListener(
@@ -43,8 +40,18 @@
       var rect = footer.getBoundingClientRect();
       return rect.top < window.innerHeight - 8;
     }
+    function topBuyVisible() {
+      var buttons = document.querySelectorAll("[data-buy-tap='top']");
+      for (var i = 0; i < buttons.length; i++) {
+        var rect = buttons[i].getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight) {
+          return true;
+        }
+      }
+      return false;
+    }
     function syncSticky() {
-      var show = mobile.matches && !overlayOpen() && !footerCovered();
+      var show = mobile.matches && !overlayOpen() && !footerCovered() && !topBuyVisible();
       sticky.hidden = !show;
       document.body.classList.toggle("has-sticky-buy", show);
     }

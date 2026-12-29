@@ -2,6 +2,7 @@ import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import { base, siteUrl } from "./site.config.mjs";
+import { lastmodFor } from "./src/lib/lastmod.ts";
 
 // Static site. GitHub Pages is the primary host. netlify.toml is optional.
 export default defineConfig({
@@ -15,8 +16,14 @@ export default defineConfig({
         !page.includes("/404") &&
         !page.includes("/daytona-rolex-24") &&
         !page.includes("/guides/le-mans/") &&
+        !page.includes("/guides/le-man/") &&
+        !page.includes("/guide/") &&
         !page.includes("/guides/provence-riviera/") &&
         !page.includes("/guides/rolex-24-daytona/"),
+      serialize(item) {
+        const lastmod = lastmodFor(item.url);
+        return lastmod ? { ...item, lastmod } : item;
+      },
     }),
   ],
   build: {

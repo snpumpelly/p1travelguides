@@ -4,6 +4,7 @@ seoTitle: "Petit Le Mans at Road Atlanta: Everything You Need to Know Before You
 description: A 25-page illustrated PDF for Petit Le Mans at Road Atlanta, from four first-hand trips. ATL and a van, Braselton hotels, the topographic viewing map, golf carts, and packing for October.
 summary: Everything you need to know before you go to Petit Le Mans at Road Atlanta, from four first-hand trips. Flying into ATL, the van, Braselton hotels or the RV infield, the viewing map, and the hills.
 kicker: Road Atlanta
+updated: 2026-12-29
 status: available
 order: 6
 priceKey: petitLeMans
@@ -25,8 +26,14 @@ includes:
   - Fan walk timing, start viewing spots, and Turn 10A/10B for the night stint, the finish, and the fireworks.
   - The family race-day betting pot, and packing for 40°–80°F October weather.
 faq:
-  - question: Can I buy it?
-    answer: Yes. It is a 25-page illustrated PDF for $19. The button on this page opens checkout. The Gumroad code LAUNCH5 takes $5 off. Nothing else on this site takes payment.
+  - question: When is the 2027 Petit Le Mans?
+    answer: The 30th Motul Petit Le Mans runs Wednesday, October 6 through Saturday, October 9, 2027. The 10-hour race is on Saturday, October 9. As of December 2026 the track had not published the detailed 2027 hour-by-hour timetable.
+  - question: Which airport should I use, and do I need a van?
+    answer: Fly into Atlanta (ATL). Rent a van if you can. It hauls coolers, lawn chairs, and pop-up tents, and you can use the tailgate during the race.
+  - question: Do I need a golf cart at Road Atlanta?
+    answer: It is the top recommendation for getting around the hills. It is not cheap, but it makes the steep walking much easier. Custom Golf Carts is the track's exclusive golf cart rental partner. If you skip the cart, the track runs free shuttle loops during Petit Le Mans.
+  - question: Where should I watch the start and the finish?
+    answer: For the start, the grassy hillside facing the downhill Esses is a favorite, or the stepped tiers at the end of the back straight if you want an easier walk. For the night stint, the finish, and the fireworks, head to Turn 10A/10B.
   - question: Is this the Daytona or Le Mans advice with the name changed?
     answer: No. Road Atlanta is a different weekend. The hills, the Braselton hotels, the fan walk, and October weather are not the Daytona infield version, and they are not Le Mans.
   - question: Is the golf cart link an affiliate link?

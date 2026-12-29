@@ -4,12 +4,14 @@ seoTitle: "Italy: Florence, Tuscany and the Coast — Digital Guide"
 description: Everything you need to know before you go to Florence, Tuscany, and the Argentario coast. A 54-page US Letter PDF by Stuart P. from an October road trip through Ferrari Country, San Gimignano, Certaldo Alto, and Hotel Il Pellicano.
 summary: Everything you need to know before you go. Florence, Maranello and Modena, San Gimignano, pasta in Certaldo Alto, and Hotel Il Pellicano in Porto Ercole, from an October road trip.
 kicker: Florence to the coast
+updated: 2026-12-29
 status: available
 order: 7
 priceKey: italy
 sku: p1-italy-florence-tuscany-coast
 pages: 54
 format: US Letter PDF download
+previewVideoId: p5QelY5hjv4
 cover: ../../assets/covers/italy-florence-tuscany-coast-cover.webp
 coverAlt: Book cover for Italy, Florence, Tuscany and the Coast. The Duomo dome and a bell tower stand in sunset light over Florence rooftops, the title set in white on a dark green panel, and the byline reads by Stuart P.
 audience:
@@ -32,10 +34,16 @@ samples:
   - heading: What we'd do differently
     text: Three nights in Florence at the start, and one final night there on the way out. More nights at Hotel Il Pellicano. One or two nights right inside San Gimignano, not only an agriturismo outside town. Bologna can be a lunch stop on the drive. It does not need to be an overnight.
 faq:
-  - question: Can I buy it?
-    answer: Yes. It is a 54-page US Letter PDF for $19, by Stuart P. The button on this page opens checkout, and the file downloads right away. Nothing else on this site takes payment.
-  - question: Is this a race guide with the name changed?
-    answer: No. It is a standalone Italy trip. Florence, Maranello and Modena, San Gimignano, Certaldo Alto, and Hotel Il Pellicano on the Argentario coast. It does not overlap the Le Mans files or the Provence and Riviera guide.
+  - question: Do I need a car in Florence?
+    answer: No. Skip the rental for your days in downtown Florence. Pick the car up when you are ready to leave, at Firenze Est or Florence Airport, so you never drive into the historic-center ZTL.
+  - question: Is driving a manual in Italy difficult?
+    answer: Most rental cars there are manual. If you already drive stick, a compact manual is the easier car on narrow lanes. If you have never driven manual, or have not in years, book an automatic well ahead. On the open road, the drive felt relaxed.
+  - question: What should I know about ZTLs?
+    answer: ZTLs are camera-monitored limited-traffic zones. A rental plate that crosses an active gate can bring a fine months later. Never drive into central Florence. Starting 1 January 2027, Florence is ending daily ZTL permits. Park outside hill towns such as San Gimignano and Certaldo Alto and walk in.
+  - question: When is Hotel Il Pellicano open in 2027?
+    answer: The guide records Hotel Il Pellicano's 2027 season as 8 April through 2 November. October is a strong month, with harvest season in Tuscany and end-of-season coastal rates before winter closing.
+  - question: Where should I stay in Florence?
+    answer: Stay in the historic center near the Duomo, so you can walk. The guide uses Hotel Bernini Palace and Grand Hotel Cavour. Two nights is short. On a ten-night loop, Florence deserves three to four nights total.
   - question: Do the 2027 details still need a check?
     answer: Yes. The guide records Hotel Il Pellicano's 2027 season as 8 April through 2 November, and it decodes Florence's 2027 ZTL changes along with the painted parking lines. Hours, museum tickets, and access rules still move. Recheck them before you go.
 related:

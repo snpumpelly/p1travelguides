@@ -68,12 +68,16 @@ const purchasable = new Set([
 const redirects = new Map([
   ["daytona-rolex-24/index.html", `https://${domain}/guides/rolex-24-at-daytona/`],
   ["guides/le-mans/index.html", `https://${domain}/guides/americans-to-le-mans/`],
+  ["guides/le-man/index.html", `https://${domain}/guides/americans-to-le-mans/`],
+  ["guide/index.html", `https://${domain}/guides/`],
   ["guides/provence-riviera/index.html", `https://${domain}/guides/provence-and-the-riviera/`],
   ["guides/rolex-24-daytona/index.html", `https://${domain}/guides/rolex-24-at-daytona/`],
 ]);
 const aliasSitemapPaths = [
   "/daytona-rolex-24",
   "/guides/le-mans/",
+  "/guides/le-man/",
+  "/guide/",
   "/guides/provence-riviera/",
   "/guides/rolex-24-daytona/",
 ];
@@ -318,9 +322,15 @@ for (const file of htmlFiles) {
   const html = readFileSync(file, "utf8");
   if (banned.test(html)) fail(`${rel} contains a banned phrase`);
   if (staleAffiliate.test(html)) fail(`${rel} still says the site has no affiliate links`);
+  if (/use rel="sponsored nofollow"|<code>rel="sponsored nofollow"<\/code>/.test(html)) {
+    fail(`${rel} still shows the literal rel="sponsored nofollow" disclosure text`);
+  }
   // Meta-refresh aliases such as /daytona-rolex-24/ and /guides/le-mans/ are not full site pages.
   if (!redirects.has(rel) && !html.includes('href="/book/"')) {
     fail(`${rel} is missing a Plan & Book link`);
+  }
+  if (!redirects.has(rel) && !html.includes('href="/contact/"')) {
+    fail(`${rel} is missing a Contact link`);
   }
 
   const anchors = [...html.matchAll(/<a\b([^>]*)>/g)].map((match) => match[1]);
@@ -382,6 +392,7 @@ const previewVideos = {
   "guides/provence-and-the-riviera/index.html": "HdfuH-s11Xc",
   "guides/petit-le-mans/index.html": "4ICK-Ij1S7M",
   "guides/rolex-24-at-daytona/index.html": "Fy22CZC_jm8",
+  "guides/italy-florence-tuscany-coast/index.html": "p5QelY5hjv4",
 };
 for (const [rel, videoId] of Object.entries(previewVideos)) {
   const html = readFileSync(join(dist.pathname, rel), "utf8");
@@ -390,12 +401,44 @@ for (const [rel, videoId] of Object.entries(previewVideos)) {
   if (!html.includes(embed)) fail(`${rel} is missing the preview embed ${embed}`);
   if (!iframe.includes(embed)) fail(`${rel} preview iframe src is not ${embed}`);
   if (!/loading="lazy"/.test(iframe)) fail(`${rel} preview embed is missing loading="lazy"`);
-  if (!html.includes("Preview the guide")) fail(`${rel} is missing the preview heading`);
+  const previewHeading =
+    rel === "guides/rolex-24-at-daytona/index.html" || rel === "guides/italy-florence-tuscany-coast/index.html"
+      ? "Watch the video"
+      : "Preview the guide";
+  if (!html.includes(previewHeading)) fail(`${rel} is missing the preview heading`);
+  if (!html.includes('"@type":"VideoObject"')) fail(`${rel} is missing VideoObject schema`);
+  if (!html.includes("video-summary")) fail(`${rel} is missing the video summary`);
   if (/Pumpelly/i.test(html)) fail(`${rel} includes a last name in public copy`);
 }
 const daytonaGuide = readFileSync(join(dist.pathname, "guides/rolex-24-at-daytona/index.html"), "utf8");
 if (/HTzcBr3-LCY/.test(daytonaGuide)) {
   fail("Daytona guide still references the withdrawn preview video HTzcBr3-LCY");
+}
+if (!daytonaGuide.includes("Rolex 24 is coming up fast: January 28–31, 2027.")) {
+  fail("Daytona guide is missing the 2027 race-week urgency line");
+}
+if (!daytonaGuide.includes("Look inside")) fail("Daytona guide is missing the Look inside preview");
+if (!daytonaGuide.includes("When is the 2027 Rolex 24?")) {
+  fail("Daytona guide should answer when the 2027 race is");
+}
+if (daytonaGuide.includes("Can I buy it?")) fail("Daytona guide still uses the Can I buy it FAQ");
+if (daytonaGuide.includes("This page is the shelf copy, not a substitute for the file.")) {
+  fail("Daytona guide still uses the shelf-copy line");
+}
+if (/at least 15 times|at least fifteen times/i.test(daytonaGuide)) {
+  fail("Daytona guide still uses visit-count wording");
+}
+if (!daytonaGuide.includes("15+ years")) fail("Daytona guide should use 15+ years wording");
+if (!daytonaGuide.includes("https://p1-buy-taps.helmly.workers.dev/tap?g=rolex-24&amp;b=") &&
+    !daytonaGuide.includes("https://p1-buy-taps.helmly.workers.dev/tap?g=rolex-24&b=")) {
+  fail("Daytona guide is missing buy-button tap tracking");
+}
+if (!daytonaGuide.includes('mode: "no-cors"') && !daytonaGuide.includes("mode:\"no-cors\"")) {
+  fail("Daytona tap tracking should use fetch with mode no-cors");
+}
+if (daytonaGuide.includes("sendBeacon")) fail("Daytona tap tracking should prefer fetch over sendBeacon");
+if (!daytonaGuide.includes('data-buy-tap="top"') || !daytonaGuide.includes('data-buy-tap="sticky"') || !daytonaGuide.includes('data-buy-tap="inside"')) {
+  fail("Daytona guide is missing top, sticky, or inside buy-button tracking ids");
 }
 
 try {
@@ -441,8 +484,13 @@ for (const phrase of [
 ]) {
   if (!italyGuide.includes(phrase)) fail(`Italy guide is missing "${phrase}"`);
 }
-if (/youtube|youtu\.be/i.test(italyGuide)) fail("Italy guide should not invent a preview video");
-if (italyGuide.includes("Preview the guide")) fail("Italy guide should not show a preview video heading");
+if (!italyGuide.includes("https://www.youtube-nocookie.com/embed/p5QelY5hjv4")) {
+  fail("Italy guide should embed the public ZTL Short p5QelY5hjv4");
+}
+for (const otherItalyVideo of ["BlwcGkJ8bMg", "EcS7XRk2ne4", "f_BxrmKbSV8"]) {
+  if (italyGuide.includes(otherItalyVideo)) fail(`Italy guide should not embed ${otherItalyVideo}`);
+}
+if (italyGuide.includes("Can I buy it?")) fail("Italy guide still uses the Can I buy it FAQ");
 if (!italyGuide.includes(`mailto:${contactEmail}`)) fail("Italy guide should invite questions by email");
 
 const petit = readFileSync(join(dist.pathname, "book/petit-le-mans/index.html"), "utf8");
@@ -459,9 +507,52 @@ if (!hub.includes("Some hotel, car rental, and activity links on these pages are
   fail("Booking hub is missing the FTC affiliate disclosure");
 }
 
+const bundleGuide = readFileSync(join(dist.pathname, "guides/le-mans-and-riviera/index.html"), "utf8");
+if (bundleGuide.includes("priced separately in the site config")) {
+  fail("Bundle FAQ still says prices are in the site config");
+}
+if (!bundleGuide.includes("saves $7") && !bundleGuide.includes("saves $7.")) {
+  fail("Bundle FAQ should state the computed savings");
+}
+const petitGuide = readFileSync(join(dist.pathname, "guides/petit-le-mans/index.html"), "utf8");
+if (petitGuide.includes("Can I buy it?")) fail("Petit Le Mans guide still uses the Can I buy it FAQ");
+for (const rel of [
+  "guides/rolex-24-at-daytona/index.html",
+  "guides/italy-florence-tuscany-coast/index.html",
+  "guides/petit-le-mans/index.html",
+  "guides/le-mans-and-riviera/index.html",
+  "guides/americans-to-le-mans/index.html",
+]) {
+  const html = readFileSync(join(dist.pathname, rel), "utf8");
+  if (!html.includes("Updated ")) fail(`${rel} is missing a visible updated date`);
+}
+const homeHtml = readFileSync(join(dist.pathname, "index.html"), "utf8");
+for (const href of [
+  "https://www.youtube.com/@P1TravelGuides",
+  "https://www.instagram.com/p1travelguides/",
+  "https://www.tiktok.com/@p1travelguides",
+]) {
+  if (!homeHtml.includes(href)) fail(`Home is missing social link ${href}`);
+  if (!homeHtml.includes(`"sameAs"`) || !homeHtml.includes(href)) fail(`Organization sameAs is missing ${href}`);
+}
+const llms = readFileSync(join(dist.pathname, "llms.txt"), "utf8");
+for (const id of ["Fy22CZC_jm8", "p5QelY5hjv4", "4ICK-Ij1S7M", "YmZIcgYvl2o", "h8QQSSwCmng"]) {
+  if (!llms.includes(id)) fail(`llms.txt is missing video ${id}`);
+}
+const sitemapFiles = walk(dist.pathname).filter((item) => item.endsWith(".xml"));
+if (!sitemapFiles.some((file) => readFileSync(file, "utf8").includes("<lastmod>"))) {
+  fail("Sitemap is missing lastmod entries");
+}
+if (!sitemapFiles.some((file) => readFileSync(file, "utf8").includes(`https://${domain}/contact/`))) {
+  fail("Sitemap is missing /contact/");
+}
+
 const privacy = readFileSync(join(dist.pathname, "privacy/index.html"), "utf8");
 if (!/affiliate/i.test(privacy) || !/click/i.test(privacy)) {
   fail("Privacy page should describe affiliate click tracking");
+}
+if (!/anonymous buy-button tap counts are recorded with no personal data/i.test(privacy)) {
+  fail("Privacy page should describe anonymous buy-button tap counts");
 }
 
 if (failures.length) {

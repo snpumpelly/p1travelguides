@@ -4,6 +4,7 @@ seoTitle: Le Mans and the Riviera Bundle
 description: Both PDFs in one purchase. Americans to Le Mans and the Provence and Riviera add-on, for the race and the ten days after it.
 summary: The 49-page race guide and the 53-page add-on together. For a trip that does the 24 Hours and then keeps going south.
 kicker: Bundle
+updated: 2026-12-29
 status: available
 order: 3
 priceKey: bundle
@@ -31,7 +32,7 @@ samples:
     text: Stay Sunday night in Le Mans. You'll be wrecked. On Monday we dropped the car in Paris and trained south. The add-on has that travel day, the Aix driving trap, the kayak I would not repeat, Èze, the Welcome Hotel, and the boat.
 faq:
   - question: What is the savings?
-    answer: The race guide and the add-on are priced separately in the site config. The bundle is priced there too. The product page shows the difference from those three numbers, so it stays right if a price changes.
+    answer: Americans to Le Mans is $24 and the Riviera add-on is $12, so $36 if you buy them separately. The bundle is $29, which saves $7.
   - question: Do I get two files or one combined PDF?
     answer: Two PDFs, the race guide and the add-on, delivered together as instant downloads after Gumroad checkout. There isn't a third, different book inside the bundle.
   - question: I already bought one of them.

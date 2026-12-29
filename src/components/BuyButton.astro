@@ -4,12 +4,21 @@ import { offerFor } from "../lib/catalog";
 
 interface Props {
   guide: CollectionEntry<"guides">;
+  tap?: "top" | "sticky" | "inside" | "preview";
+  class?: string;
 }
 const offer = offerFor(Astro.props.guide);
+const tap = Astro.props.tap;
+const className = Astro.props.class;
 ---
 
 {offer && offer.ready && (
-  <a class="btn gumroad-button" href={offer.gumroadUrl} data-gumroad-overlay-checkout="true">
+  <a
+    class:list={["btn", "gumroad-button", className]}
+    href={offer.gumroadUrl}
+    data-gumroad-overlay-checkout="true"
+    data-buy-tap={tap}
+  >
     Buy the guide — {offer.formatted}
   </a>
 )}

@@ -2,24 +2,28 @@
 interface Props {
   videoId: string;
   title: string;
+  heading?: string;
+  summary?: string;
+  vertical?: boolean;
 }
 
-const { videoId, title } = Astro.props;
+const { videoId, title, heading = "Preview the guide", summary, vertical = false } = Astro.props;
 const src = `https://www.youtube-nocookie.com/embed/${videoId}`;
 ---
 
-<section class="video-preview">
-  <h2>Preview the guide</h2>
-  <div class="video-frame">
+<section class:list={["video-preview", vertical && "video-preview-vertical"]}>
+  <h2>{heading}</h2>
+  <div class:list={["video-frame", vertical && "video-frame-vertical"]}>
     <iframe
       src={src}
       title={title}
-      width="560"
-      height="315"
+      width={vertical ? "315" : "560"}
+      height={vertical ? "560" : "315"}
       loading="lazy"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
       referrerpolicy="strict-origin-when-cross-origin"
       allowfullscreen
     ></iframe>
   </div>
+  {summary && <p class="video-summary">{summary}</p>}
 </section>

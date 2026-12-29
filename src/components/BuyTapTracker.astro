@@ -1,0 +1,64 @@
+---
+---
+
+<script is:inline>
+  (function () {
+    var endpoint = "https://p1-buy-taps.helmly.workers.dev/tap?g=rolex-24&b=";
+    function sendTap(button) {
+      var url = endpoint + encodeURIComponent(button);
+      try {
+        fetch(url, { method: "POST", keepalive: true, mode: "no-cors" }).catch(function () {});
+      } catch (error) {}
+    }
+    document.addEventListener(
+      "click",
+      function (event) {
+        var target = event.target;
+        if (!(target instanceof Element)) return;
+        var link = target.closest("[data-buy-tap]");
+        if (!link) return;
+        var button = link.getAttribute("data-buy-tap");
+        if (button === "top" || button === "sticky" || button === "inside" || button === "preview") {
+          sendTap(button);
+        }
+      },
+      true,
+    );
+
+    var sticky = document.querySelector(".sticky-buy");
+    if (!(sticky instanceof HTMLElement)) return;
+
+    var mobile = window.matchMedia("(max-width: 959px)");
+    function overlayOpen() {
+      return Boolean(
+        document.querySelector(".gumroad-overlay, .gumroad-overlay-iframe, iframe[src*='gumroad'], dialog[open]"),
+      );
+    }
+    function footerCovered() {
+      var footer = document.querySelector(".site-footer");
+      if (!(footer instanceof HTMLElement)) return false;
+      var rect = footer.getBoundingClientRect();
+      return rect.top < window.innerHeight - 8;
+    }
+    function topBuyVisible() {
+      var buttons = document.querySelectorAll("[data-buy-tap='top']");
+      for (var i = 0; i < buttons.length; i++) {
+        var rect = buttons[i].getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight) {
+          return true;
+        }
+      }
+      return false;
+    }
+    function syncSticky() {
+      var show = mobile.matches && !overlayOpen() && !footerCovered() && !topBuyVisible();
+      sticky.hidden = !show;
+      document.body.classList.toggle("has-sticky-buy", show);
+    }
+    syncSticky();
+    window.addEventListener("scroll", syncSticky, { passive: true });
+    window.addEventListener("resize", syncSticky);
+    mobile.addEventListener("change", syncSticky);
+    new MutationObserver(syncSticky).observe(document.body, { childList: true, subtree: true });
+  })();
+</script>

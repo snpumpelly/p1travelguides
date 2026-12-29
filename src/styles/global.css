@@ -155,6 +155,20 @@ a:hover { color: var(--navy); }
 }
 .site-header :focus-visible { outline-color: var(--cream); }
 
+@media (max-width: 799px) {
+  .header-bar { padding: 0.4rem 0 0.15rem; }
+  .brand { min-height: 40px; gap: 0.5rem; }
+  .brand svg { width: 36px; height: 36px; }
+  .brand-name { font-size: 1.15rem; }
+  .brand-pub { margin-top: 0.05rem; font-size: 0.64rem; letter-spacing: 0.1em; }
+  .nav ul { margin: 0.05rem 0 0; gap: 0; }
+  .nav a {
+    min-height: 44px;
+    padding: 0 0.42rem;
+    font-size: 0.92rem;
+  }
+}
+
 @media (min-width: 800px) {
   .header-bar {
     display: flex;
@@ -387,6 +401,22 @@ h3 { font-size: 1.35rem; color: var(--navy); margin: 1.4rem 0 0.4rem; }
   height: 100%;
   border: 0;
 }
+.video-frame-vertical {
+  aspect-ratio: 9 / 16;
+  max-width: 22rem;
+  margin-inline: auto;
+}
+.video-summary {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.updated-line {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.updated-line-after-buy { display: none; }
 
 .crumbs ol {
   display: flex;
@@ -397,6 +427,9 @@ h3 { font-size: 1.35rem; color: var(--navy); margin: 1.4rem 0 0.4rem; }
   margin: 0;
   font-size: 0.95rem;
   color: var(--muted);
+}
+@media (max-width: 799px) {
+  .crumbs ol { padding-top: 0.55rem; font-size: 0.9rem; }
 }
 .crumbs li:not(:last-child)::after { content: "/"; margin-left: 0.4rem; color: var(--muted); }
 
@@ -569,3 +602,96 @@ figcaption {
 .checklist li { margin: 0.35rem 0; }
 
 hr.rule { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+
+.urgency {
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+  color: var(--green);
+}
+.urgency-detail {
+  margin: 0 0 0.7rem;
+  color: var(--navy);
+  font-size: 1rem;
+}
+.buy-hero { display: none; }
+.inside-buy { margin: 1rem 0 0; }
+
+.look-inside { margin: 0.4rem 0 1.2rem; }
+.look-inside-grid {
+  display: grid;
+  gap: 0.9rem;
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+}
+.look-inside-open {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.55rem;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--gold);
+  background: white;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.look-inside-open img { width: 100%; height: auto; object-fit: contain; background: white; }
+.look-inside-open span { font-weight: 700; color: var(--green); }
+.look-inside-dialog {
+  width: min(96vw, 52rem);
+  max-height: 92vh;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  background: var(--cream);
+}
+.look-inside-dialog::backdrop { background: rgb(30 43 68 / 0.72); }
+.look-inside-dialog-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.7rem;
+}
+.look-inside-dialog-bar p { margin: 0; font-weight: 700; }
+.look-inside-full { width: 100%; height: auto; max-height: 78vh; object-fit: contain; background: white; }
+
+.sticky-buy {
+  display: none;
+}
+body.has-sticky-buy { padding-bottom: 5.5rem; }
+
+@media (max-width: 959px) {
+  .product-convert { padding-top: 0.7rem; gap: 1rem; }
+  .product-convert .product-intro h1 { font-size: 1.85rem; margin-bottom: 0.4rem; }
+  .product-convert .lede { font-size: 1.12rem; }
+  .product-convert .buy-hero { display: block; margin-top: 0.7rem; }
+  .product-convert .updated-line-intro { display: none; }
+  .product-convert .updated-line-after-buy { display: block; }
+  .product-convert .buybox { padding: 0.7rem; }
+  .product-convert .buybox-offer { display: none; }
+  .product-convert .buybox .figure { margin: 0; }
+  .look-inside-grid { grid-template-columns: 1fr; }
+  .sticky-buy:not([hidden]) {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom));
+    background: var(--cream);
+    border-top: 3px solid var(--gold);
+    box-shadow: 0 -8px 24px rgb(30 43 68 / 0.12);
+  }
+  .sticky-buy .btn { width: 100%; }
+}
+
+@media (min-width: 720px) {
+  .look-inside-grid { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+@media (min-width: 960px) {
+  .product-convert .buy-hero { display: none; }
+}

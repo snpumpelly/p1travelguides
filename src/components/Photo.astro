@@ -9,6 +9,10 @@ interface Props {
   priority?: boolean;
   sizes?: string;
   class?: string;
+  fit?: "contain" | "cover";
+  position?: string;
+  width?: number;
+  height?: number;
 }
 
 const {
@@ -18,10 +22,14 @@ const {
   priority = false,
   sizes = "(min-width: 900px) 720px, 92vw",
   class: className,
+  fit,
+  position,
+  width: widthProp,
+  height: heightProp,
 } = Astro.props;
 
-const width = Math.min(src.width, 1200);
-const height = Math.round((src.height * width) / src.width);
+const width = widthProp ?? Math.min(src.width, 1200);
+const height = heightProp ?? Math.round((src.height * width) / src.width);
 ---
 
 <figure class:list={["figure", className]}>
@@ -30,6 +38,8 @@ const height = Math.round((src.height * width) / src.width);
     alt={alt}
     width={width}
     height={height}
+    fit={fit}
+    position={position}
     formats={["avif", "webp"]}
     layout="constrained"
     quality={68}

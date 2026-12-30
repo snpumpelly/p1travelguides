@@ -1,9 +1,13 @@
 ---
+interface Props {
+  guide: string;
+}
+const { guide } = Astro.props;
+const endpoint = `https://p1-buy-taps.helmly.workers.dev/tap?g=${encodeURIComponent(guide)}&b=`;
 ---
 
-<script is:inline>
+<script is:inline define:vars={{ endpoint }}>
   (function () {
-    var endpoint = "https://p1-buy-taps.helmly.workers.dev/tap?g=rolex-24&b=";
     function sendTap(button) {
       var url = endpoint + encodeURIComponent(button);
       try {

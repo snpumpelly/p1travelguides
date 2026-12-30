@@ -16,9 +16,6 @@ import { bundleSavings, needsGumroad, offerFor, relatedGuides } from "../../lib/
 import { guideBookingLinks } from "../../lib/booking";
 import { absolute, breadcrumbNode, faqNode, graph, productNode, videoNode } from "../../lib/seo";
 import { isoDuration, videoById } from "../../lib/videos";
-import contentsPreview from "../../assets/previews/rolex-24-contents.png";
-import checklistPreview from "../../assets/previews/rolex-24-checklist.png";
-import mapPreview from "../../assets/previews/rolex-24-infield-map.png";
 
 export async function getStaticPaths() {
   const guides = await getCollection("guides");
@@ -40,6 +37,8 @@ const offer = offerFor(guide);
 const bookingTrips = guideBookingLinks[guide.id] ?? [];
 const savings = guide.data.priceKey === "bundle" ? bundleSavings() : null;
 const isDaytona = guide.id === "rolex-24-at-daytona";
+const buyTapGuide =
+  guide.id === "rolex-24-at-daytona" ? "rolex-24" : guide.id === "maui-travel-guide" ? "maui" : undefined;
 const previewVideo = guide.data.previewVideoId ? videoById(guide.data.previewVideoId) : undefined;
 const faqs = guide.data.faq.map((item) => {
   if (guide.data.priceKey === "bundle" && item.question === "What is the savings?" && savings) {
@@ -111,25 +110,7 @@ if (previewVideo) {
   );
 }
 
-const lookInsidePages = isDaytona
-  ? [
-      {
-        src: contentsPreview,
-        alt: "Contents page of the Rolex 24 at Daytona guide, listing the chapters, the one-page checklist, and the infield map.",
-        caption: "Contents",
-      },
-      {
-        src: checklistPreview,
-        alt: "One-page Rolex 24 checklist covering admission, infield passes, travel, the race weekend, and packing.",
-        caption: "One-page checklist",
-      },
-      {
-        src: mapPreview,
-        alt: "Schematic infield map of Daytona International Speedway for the Rolex 24, with camping areas, tunnels, and viewing spots.",
-        caption: "Infield map",
-      },
-    ]
-  : [];
+const lookInsidePages = guide.data.lookInside;
 ---
 
 <BaseLayout
@@ -202,7 +183,7 @@ const lookInsidePages = isDaytona
                 The two guides are {savings.separateFormatted} bought separately. The bundle saves {savings.savingsFormatted}.
               </p>
             )}
-            <BuyButton guide={guide} tap={isDaytona ? "top" : undefined} />
+            <BuyButton guide={guide} tap={buyTapGuide ? "top" : undefined} />
             {guide.data.priceKey === "petitLeMans" && (
               <p class="meta">Gumroad code LAUNCH5 takes $5 off.</p>
             )}
@@ -253,7 +234,7 @@ const lookInsidePages = isDaytona
           </section>
         )}
 
-        {isDaytona && lookInsidePages.length > 0 && <LookInside pages={lookInsidePages} />}
+        {lookInsidePages.length > 0 && <LookInside pages={lookInsidePages} />}
 
         {previewVideo && isDaytona && (
           <VideoPreview
@@ -328,5 +309,5 @@ const lookInsidePages = isDaytona
     </article>
   </div>
   {isDaytona && offer && <StickyBuyBar guide={guide} />}
-  {isDaytona && <BuyTapTracker />}
+  {buyTapGuide && <BuyTapTracker guide={buyTapGuide} />}
 </BaseLayout>

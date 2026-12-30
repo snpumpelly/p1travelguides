@@ -14,7 +14,8 @@ export type PriceKey =
   | "provence"
   | "daytona"
   | "petitLeMans"
-  | "italy";
+  | "italy"
+  | "maui";
 
 export const prices: Record<PriceKey, { amount: number; currency: "USD" }>;
 export const gumroad: Record<PriceKey, string>;

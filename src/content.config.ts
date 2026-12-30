@@ -10,6 +10,7 @@ const priceKey = z.enum([
   "daytona",
   "petitLeMans",
   "italy",
+  "maui",
 ]);
 
 const guides = defineCollection({
@@ -34,6 +35,15 @@ const guides = defineCollection({
         .string()
         .regex(/^[A-Za-z0-9_-]{11}$/)
         .optional(),
+      lookInside: z
+        .array(
+          z.object({
+            src: image(),
+            alt: z.string(),
+            caption: z.string(),
+          }),
+        )
+        .default([]),
       secondaryCover: image().optional(),
       secondaryCoverAlt: z.string().optional(),
       audience: z.array(z.string()).default([]),

@@ -37,6 +37,14 @@ const offer = offerFor(guide);
 const bookingTrips = guideBookingLinks[guide.id] ?? [];
 const savings = guide.data.priceKey === "bundle" ? bundleSavings() : null;
 const isDaytona = guide.id === "rolex-24-at-daytona";
+const raceGuideIds = new Set([
+  "americans-to-le-mans",
+  "after-le-mans-provence-and-the-riviera",
+  "le-mans-and-riviera",
+  "rolex-24-at-daytona",
+  "petit-le-mans",
+]);
+const isRaceGuide = raceGuideIds.has(guide.id);
 const buyTapGuide =
   guide.id === "rolex-24-at-daytona" ? "rolex-24" : guide.id === "maui-travel-guide" ? "maui" : undefined;
 const previewVideo = guide.data.previewVideoId ? videoById(guide.data.previewVideoId) : undefined;
@@ -120,6 +128,7 @@ const lookInsidePages = guide.data.lookInside;
   ogAlt={guide.data.coverAlt}
   jsonLd={graph(nodes)}
   needsGumroad={needsGumroad([guide])}
+  showRaceTicketNote={isRaceGuide}
 >
   <div class="wrap">
     <Breadcrumbs items={crumbs} />
@@ -304,7 +313,7 @@ const lookInsidePages = guide.data.lookInside;
 
         <PlanAndBook trips={bookingTrips} />
 
-        <AffiliateDisclosure />
+        {isRaceGuide && <AffiliateDisclosure />}
       </div>
     </article>
   </div>

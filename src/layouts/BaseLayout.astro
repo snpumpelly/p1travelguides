@@ -17,6 +17,7 @@ interface Props {
   needsGumroad?: boolean;
   ogType?: string;
   ogPosition?: string;
+  showRaceTicketNote?: boolean;
 }
 
 const {
@@ -29,6 +30,7 @@ const {
   needsGumroad = false,
   ogType = "website",
   ogPosition = "center",
+  showRaceTicketNote = true,
 } = Astro.props;
 
 const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
@@ -97,6 +99,6 @@ const fontBase = import.meta.env.BASE_URL;
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer showRaceTicketNote={showRaceTicketNote} />
   </body>
 </html>

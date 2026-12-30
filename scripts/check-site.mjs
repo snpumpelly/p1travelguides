@@ -526,6 +526,22 @@ if (!mauiGuide.includes('"@type":"FAQPage"') && !mauiGuide.includes('"@type": "F
   fail("Maui guide is missing FAQPage schema");
 }
 if (!mauiGuide.includes('"price":"19.00"')) fail("Maui guide JSON-LD price is not 19.00");
+if (/Checkout isn't connected yet|TODO/i.test(mauiGuide)) {
+  fail("Maui guide still shows checkout TODO copy");
+}
+if (!mauiGuide.includes('href="https://traveler81.gumroad.com/l/maui-travel-guide"')) {
+  fail("Maui guide buy button is missing the live Gumroad link");
+}
+if (/Official race tickets/i.test(mauiGuide)) {
+  fail("Maui guide should not show a race-ticket disclaimer");
+}
+if (!/everything you need to know before you go/i.test(mauiGuide)) {
+  fail("Maui guide should lead with everything you need to know before you go");
+}
+const daytonaRaceNote = readFileSync(join(dist.pathname, "guides/rolex-24-at-daytona/index.html"), "utf8");
+if (!daytonaRaceNote.includes("Official race tickets named on this page")) {
+  fail("Daytona guide should keep the race-ticket disclaimer");
+}
 
 const petit = readFileSync(join(dist.pathname, "book/petit-le-mans/index.html"), "utf8");
 if (!petit.includes('href="/guides/petit-le-mans/"')) fail("Petit Le Mans booking page does not link to the guide");

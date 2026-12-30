@@ -14,6 +14,16 @@ format: PDF download
 previewVideoId: Fy22CZC_jm8
 cover: ../../assets/covers/daytona-rolex-24-cover.webp
 coverAlt: Book cover for Rolex 24 at Daytona. Two people stand in front of a crowd on the infield, the title set in large type across the photo, and a dark green panel below reads a first-timer's guide by Stuart.
+lookInside:
+  - src: ../../assets/previews/rolex-24-contents.png
+    alt: Contents page of the Rolex 24 at Daytona guide, listing the chapters, the one-page checklist, and the infield map.
+    caption: Contents
+  - src: ../../assets/previews/rolex-24-checklist.png
+    alt: One-page Rolex 24 checklist covering admission, infield passes, travel, the race weekend, and packing.
+    caption: One-page checklist
+  - src: ../../assets/previews/rolex-24-infield-map.png
+    alt: Schematic infield map of Daytona International Speedway for the Rolex 24, with camping areas, tunnels, and viewing spots.
+    caption: Infield map
 audience:
   - You're going to the Rolex 24 and you want the weekend sorted before you book.
   - You want notes from someone who has been going for 15+ years and always stayed inside the track.

@@ -62,6 +62,7 @@ const purchasable = new Set([
   "guides/provence-and-the-riviera/index.html",
   "guides/petit-le-mans/index.html",
   "guides/italy-florence-tuscany-coast/index.html",
+  "guides/maui-travel-guide/index.html",
 ]);
 
 // Static alias pages copied from public/. They are not full site pages.
@@ -135,6 +136,7 @@ for (const file of htmlFiles) {
     "guides/petit-le-mans/index.html": "https://traveler81.gumroad.com/l/petit-le-mans-road-atlanta",
     "guides/italy-florence-tuscany-coast/index.html":
       "https://traveler81.gumroad.com/l/italy-florence-tuscany-coast",
+    "guides/maui-travel-guide/index.html": "https://traveler81.gumroad.com/l/maui-travel-guide",
   };
   const expectedCheckout = checkoutFor[rel];
   let checkoutRest = html.split("https://gumroad.com/js/gumroad.js").join("");
@@ -248,6 +250,7 @@ const expectedPrices = [
   ["guides/rolex-24-at-daytona/index.html", prices.daytona.amount],
   ["guides/petit-le-mans/index.html", prices.petitLeMans.amount],
   ["guides/italy-florence-tuscany-coast/index.html", prices.italy.amount],
+  ["guides/maui-travel-guide/index.html", prices.maui.amount],
 ];
 for (const [rel, amount] of expectedPrices) {
   const html = readFileSync(join(dist.pathname, rel), "utf8");
@@ -275,6 +278,12 @@ const italyLoc = `https://${domain}${italyPath}`;
 const sitemapXml = walk(dist.pathname).filter((item) => item.endsWith(".xml"));
 if (!sitemapXml.some((file) => readFileSync(file, "utf8").includes(italyLoc))) {
   fail(`Sitemap is missing ${italyLoc}`);
+}
+
+const mauiPath = "/guides/maui-travel-guide/";
+const mauiLoc = `https://${domain}${mauiPath}`;
+if (!sitemapXml.some((file) => readFileSync(file, "utf8").includes(mauiLoc))) {
+  fail(`Sitemap is missing ${mauiLoc}`);
 }
 
 const banned = /four brothers|tamra|lana|todd|nicole|in circles|pumpelly/i;
@@ -360,6 +369,7 @@ const americanBan = [
   "book/provence-riviera/index.html",
   "guides/petit-le-mans/index.html",
   "guides/italy-florence-tuscany-coast/index.html",
+  "guides/maui-travel-guide/index.html",
 ];
 for (const rel of americanBan) {
   const html = readFileSync(join(dist.pathname, rel), "utf8");
@@ -456,6 +466,12 @@ if (!home.includes('href="/guides/italy-florence-tuscany-coast/"')) {
 if (!guidesIndex.includes('href="/guides/italy-florence-tuscany-coast/"')) {
   fail("Guides catalog does not feature the Italy guide");
 }
+if (!home.includes('href="/guides/maui-travel-guide/"')) {
+  fail("Home page does not feature the Maui guide");
+}
+if (!guidesIndex.includes('href="/guides/maui-travel-guide/"')) {
+  fail("Guides catalog does not feature the Maui guide");
+}
 const italyGuide = readFileSync(join(dist.pathname, "guides/italy-florence-tuscany-coast/index.html"), "utf8");
 if (!/everything you need to know before you go/i.test(italyGuide)) {
   fail("Italy guide should lead with everything you need to know before you go");
@@ -493,6 +509,24 @@ for (const otherItalyVideo of ["BlwcGkJ8bMg", "EcS7XRk2ne4", "f_BxrmKbSV8"]) {
 if (italyGuide.includes("Can I buy it?")) fail("Italy guide still uses the Can I buy it FAQ");
 if (!italyGuide.includes(`mailto:${contactEmail}`)) fail("Italy guide should invite questions by email");
 
+const mauiGuide = readFileSync(join(dist.pathname, "guides/maui-travel-guide/index.html"), "utf8");
+if (!/everything you need to know before you go/i.test(mauiGuide)) {
+  fail("Maui guide should lead with everything you need to know before you go");
+}
+if (!mauiGuide.includes("Stuart P.")) fail("Maui guide should use the Stuart P. byline");
+if (mauiGuide.includes("Can I buy it?")) fail("Maui guide still uses the Can I buy it FAQ");
+if (!mauiGuide.includes(`mailto:${contactEmail}`)) fail("Maui guide should invite questions by email");
+if (!mauiGuide.includes("Look inside")) fail("Maui guide is missing the Look inside preview");
+if (!mauiGuide.includes("https://p1-buy-taps.helmly.workers.dev/tap?g=maui&amp;b=") &&
+    !mauiGuide.includes("https://p1-buy-taps.helmly.workers.dev/tap?g=maui&b=")) {
+  fail("Maui guide is missing buy-button tap tracking");
+}
+if (!mauiGuide.includes('data-buy-tap="top"')) fail("Maui guide is missing the top buy-button tracking id");
+if (!mauiGuide.includes('"@type":"FAQPage"') && !mauiGuide.includes('"@type": "FAQPage"')) {
+  fail("Maui guide is missing FAQPage schema");
+}
+if (!mauiGuide.includes('"price":"19.00"')) fail("Maui guide JSON-LD price is not 19.00");
+
 const petit = readFileSync(join(dist.pathname, "book/petit-le-mans/index.html"), "utf8");
 if (!petit.includes('href="/guides/petit-le-mans/"')) fail("Petit Le Mans booking page does not link to the guide");
 if (!petit.includes("https://cgcbraselton.net/rentals")) fail("Petit Le Mans is missing the golf cart rental link");
@@ -522,6 +556,7 @@ for (const rel of [
   "guides/petit-le-mans/index.html",
   "guides/le-mans-and-riviera/index.html",
   "guides/americans-to-le-mans/index.html",
+  "guides/maui-travel-guide/index.html",
 ]) {
   const html = readFileSync(join(dist.pathname, rel), "utf8");
   if (!html.includes("Updated ")) fail(`${rel} is missing a visible updated date`);
@@ -538,6 +573,9 @@ for (const href of [
 const llms = readFileSync(join(dist.pathname, "llms.txt"), "utf8");
 for (const id of ["Fy22CZC_jm8", "p5QelY5hjv4", "4ICK-Ij1S7M", "YmZIcgYvl2o", "h8QQSSwCmng"]) {
   if (!llms.includes(id)) fail(`llms.txt is missing video ${id}`);
+}
+if (!llms.includes("https://p1travelguides.com/guides/maui-travel-guide/")) {
+  fail("llms.txt is missing the Maui guide");
 }
 const sitemapFiles = walk(dist.pathname).filter((item) => item.endsWith(".xml"));
 if (!sitemapFiles.some((file) => readFileSync(file, "utf8").includes("<lastmod>"))) {

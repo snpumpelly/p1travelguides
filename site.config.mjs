@@ -36,6 +36,7 @@ export const prices = {
   daytona: { amount: 19, currency: "USD" },
   petitLeMans: { amount: 19, currency: "USD" },
   italy: { amount: 19, currency: "USD" },
+  maui: { amount: 19, currency: "USD" },
 };
 
 /**
@@ -52,6 +53,7 @@ export const gumroad = {
   daytona: "https://traveler81.gumroad.com/l/daytona-rolex-24-guide",
   petitLeMans: "https://traveler81.gumroad.com/l/petit-le-mans-road-atlanta",
   italy: "https://traveler81.gumroad.com/l/italy-florence-tuscany-coast",
+  maui: "https://traveler81.gumroad.com/l/maui-travel-guide",
 };
 
 const GUMROAD_URL = /^https:\/\/([a-z0-9-]+\.)?gumroad\.com\/l\/[a-z0-9][a-z0-9_-]*$/i;

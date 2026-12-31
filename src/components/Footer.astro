@@ -2,9 +2,13 @@
 import { publisher, siteName } from "../../site.config.mjs";
 interface Props {
   showRaceTicketNote?: boolean;
+  mentionRaces?: boolean;
 }
-const { showRaceTicketNote = true } = Astro.props;
+const { showRaceTicketNote = true, mentionRaces = false } = Astro.props;
 const year = 2026;
+const independenceNote = mentionRaces
+  ? "Independent of the races, organizers, hotels, and businesses named. Not endorsed or sponsored."
+  : "Independent of the hotels, tour operators, and businesses mentioned. Not endorsed or sponsored.";
 ---
 
 <footer class="site-footer">
@@ -12,7 +16,7 @@ const year = 2026;
     <div>
       <p class="footer-brand">{siteName}</p>
       <p class="footer-note">
-        First-hand travel guides from people who've actually been. Published by {publisher}. Independent of the races, hotels, and businesses the guides describe. Some hotel, car rental, and activity booking links are Expedia affiliate links. P1 Travel Guides may earn a commission if you book through them, at no extra cost to you. {showRaceTicketNote && <>Official race tickets are never affiliate links. </>}Partner links are labeled.
+        First-hand travel guides from people who've actually been. Published by {publisher}. {independenceNote} Some hotel, car rental, and activity booking links are Expedia affiliate links. P1 Travel Guides may earn a commission if you book through them, at no extra cost to you. {showRaceTicketNote && <>Official race tickets are never affiliate links. </>}Partner links are labeled.
       </p>
     </div>
     <ul class="footer-links">

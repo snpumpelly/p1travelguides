@@ -87,7 +87,7 @@ a:hover { color: var(--navy); }
 .skip:focus { top: 0.75rem; }
 
 .wrap {
-  width: min(100% - 2rem, var(--max));
+  width: min(100% - 2.5rem, var(--max));
   margin-inline: auto;
 }
 
@@ -98,7 +98,7 @@ a:hover { color: var(--navy); }
 }
 
 .header-bar {
-  width: min(100% - 2rem, var(--max));
+  width: min(100% - 2.5rem, var(--max));
   margin-inline: auto;
   padding: 0.85rem 0 0.4rem;
 }
@@ -256,8 +256,6 @@ h3 { font-size: 1.35rem; color: var(--navy); margin: 1.4rem 0 0.4rem; }
   padding: 2.2rem 0 1rem;
 }
 .hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); margin-top: 0.15rem; }
-.hero .kicker { color: var(--green-2); }
-.hero .kicker::after { border-color: var(--gold); }
 .hero-sub {
   font-family: var(--serif);
   font-style: italic;
@@ -268,7 +266,7 @@ h3 { font-size: 1.35rem; color: var(--navy); margin: 1.4rem 0 0.4rem; }
   max-width: 40rem;
 }
 .hero-promise {
-  margin: 0.85rem 0 0.15rem;
+  margin: 0 0 0.15rem;
   font-weight: 700;
   color: var(--green);
 }

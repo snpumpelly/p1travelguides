@@ -1,0 +1,13 @@
+---
+interface Props {
+  tip?: string;
+}
+const { tip } = Astro.props;
+---
+
+{tip && (
+  <aside class="do-differently">
+    <p class="do-differently-title">What we'd do differently</p>
+    <p>{tip}</p>
+  </aside>
+)}

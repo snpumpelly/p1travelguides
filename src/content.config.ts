@@ -66,6 +66,7 @@ const guides = defineCollection({
         )
         .default([]),
       related: z.array(z.string()).default([]),
+      doDifferently: z.string().optional(),
     }),
 });
 

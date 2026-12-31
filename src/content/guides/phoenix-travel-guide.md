@@ -13,6 +13,7 @@ pages: 20
 format: US Letter PDF download
 cover: ../../assets/covers/phoenix-travel-guide-cover.webp
 coverAlt: Book cover for the Phoenix Resort Getaway Guide, 2027 Edition. The sun sets behind desert ridges over saguaro-dotted scrubland in Tonto National Forest, and the byline reads by Stuart P.
+doDifferently: "The Budget rental line was at least 50 people deep. Fastbreak is free — everyone should get it."
 lookInside:
   - src: ../../assets/previews/phoenix-contents.png
     alt: Contents page of the Phoenix Resort Getaway Guide, listing How We Did Phoenix, the Arizona Biltmore, the desert drive, the sunset UTV tour, golf and spa, dining, and the itinerary.

@@ -4,6 +4,7 @@ import { getImage } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import BuyButton from "../../components/BuyButton.astro";
+import DoDifferently from "../../components/DoDifferently.astro";
 import BuyTapTracker from "../../components/BuyTapTracker.astro";
 import LookInside from "../../components/LookInside.astro";
 import Photo from "../../components/Photo.astro";
@@ -159,6 +160,7 @@ const lookInsidePages = guide.data.lookInside;
               {guide.data.pages ? `${guide.data.pages} pages` : "Digital guide"}
               {guide.data.format ? ` · ${guide.data.format}` : ""}
             </p>
+            <DoDifferently tip={guide.data.doDifferently} />
             <BuyButton guide={guide} tap="top" />
             <p class="meta">
               <a href="/terms/#refunds">48-hour satisfaction guarantee</a>
@@ -198,6 +200,7 @@ const lookInsidePages = guide.data.lookInside;
                 The two guides are {savings.separateFormatted} bought separately. The bundle saves {savings.savingsFormatted}.
               </p>
             )}
+            <DoDifferently tip={guide.data.doDifferently} />
             <BuyButton guide={guide} tap={buyTapGuide ? "top" : undefined} />
             {guide.data.priceKey === "petitLeMans" && (
               <p class="meta">Gumroad code LAUNCH5 takes $5 off.</p>
@@ -208,10 +211,13 @@ const lookInsidePages = guide.data.lookInside;
           </div>
         )}
         {guide.data.status === "coming-soon" && (
-          <p>
-            This guide is not for sale yet. Questions:
-            <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
-          </p>
+          <>
+            <DoDifferently tip={guide.data.doDifferently} />
+            <p>
+              This guide is not for sale yet. Questions:
+              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+            </p>
+          </>
         )}
       </aside>
 

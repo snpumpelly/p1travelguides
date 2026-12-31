@@ -6,6 +6,33 @@ import GuideCard from "../components/GuideCard.astro";
 import { absolute, graph } from "../lib/seo";
 import { siteName, tagline } from "../../site.config.mjs";
 import hero from "../assets/photos/lm-2018-night-racing.jpg";
+import leMansProof from "../assets/photos/lm-2018-pit-straight.jpg";
+import rolexProof from "../assets/articles/should-i-stay-inside-the-track-at-the-rolex-24.webp";
+import mauiProof from "../assets/proof/maui-sunset.webp";
+import phoenixProof from "../assets/proof/phoenix-desert-sunset.webp";
+
+const proof = [
+  {
+    src: leMansProof,
+    alt: "Pit straight and grandstands at the 24 Hours of Le Mans, photographed on a 2018 visit.",
+    caption: "Le Mans 2019, 2022 & 2026",
+  },
+  {
+    src: rolexProof,
+    alt: "Fireworks over the infield at night during the Rolex 24 at Daytona.",
+    caption: "Rolex 24, 15+ years",
+  },
+  {
+    src: mauiProof,
+    alt: "Palm trees against an orange sunset over the water at Kaʻanapali, Maui.",
+    caption: "Maui",
+  },
+  {
+    src: phoenixProof,
+    alt: "Sunset over desert ridges and scrubland in Tonto National Forest near Phoenix.",
+    caption: "Phoenix, December 2026",
+  },
+];
 
 const guides = (await getCollection("guides")).sort((a, b) => a.data.order - b.data.order);
 const available = guides.filter((guide) => guide.data.status === "available");
@@ -42,7 +69,11 @@ const jsonLd = graph(
     <section class="hero">
       <div class="hero-copy">
         <p class="kicker">Pole position, and the rest of the map</p>
-        <h1>First-hand travel guides from people who've actually been. Everything you need to know before you go.</h1>
+        <h1>Built from trips we actually took.</h1>
+        <p class="hero-sub">
+          An AI can list places. It can't tell you what went wrong on our trip, what we'd book again, or what we'd skip.
+        </p>
+        <p class="hero-promise">Everything you need to know before you go.</p>
         <p>
           I'm Stuart. These are the trips I've taken, written down with the traps included. The name is P1, as in pole position, and it works the same when the trip is a race week or a week with no race at all.
         </p>
@@ -50,13 +81,22 @@ const jsonLd = graph(
           <a class="btn" href="/guides/">See the guides</a>
         </p>
       </div>
-      <Photo
-        src={hero}
-        alt="Cars racing at dusk at the 24 Hours of Le Mans, photographed on Stuart's 2018 visit."
-        caption="Dusk at Le Mans, 2018. The guides are from the trips, not from a desk."
-        priority
-        sizes="(min-width: 900px) 540px, 92vw"
-      />
+      <ul class="proof-strip">
+        {proof.map((item, index) => (
+          <li>
+            <Photo
+              src={item.src}
+              alt={item.alt}
+              caption={item.caption}
+              priority={index === 0}
+              fit="cover"
+              width={640}
+              height={420}
+              sizes="(min-width: 900px) 260px, (min-width: 560px) 46vw, 92vw"
+            />
+          </li>
+        ))}
+      </ul>
     </section>
 
     <section class="section" aria-labelledby="guides-heading">

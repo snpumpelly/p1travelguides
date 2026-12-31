@@ -46,7 +46,13 @@ const raceGuideIds = new Set([
 ]);
 const isRaceGuide = raceGuideIds.has(guide.id);
 const buyTapGuide =
-  guide.id === "rolex-24-at-daytona" ? "rolex-24" : guide.id === "maui-travel-guide" ? "maui" : undefined;
+  guide.id === "rolex-24-at-daytona"
+    ? "rolex-24"
+    : guide.id === "maui-travel-guide"
+      ? "maui"
+      : guide.id === "phoenix-travel-guide"
+        ? "phoenix"
+        : undefined;
 const previewVideo = guide.data.previewVideoId ? videoById(guide.data.previewVideoId) : undefined;
 const faqs = guide.data.faq.map((item) => {
   if (guide.data.priceKey === "bundle" && item.question === "What is the savings?" && savings) {

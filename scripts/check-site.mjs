@@ -63,6 +63,7 @@ const purchasable = new Set([
   "guides/petit-le-mans/index.html",
   "guides/italy-florence-tuscany-coast/index.html",
   "guides/maui-travel-guide/index.html",
+  "guides/phoenix-travel-guide/index.html",
 ]);
 
 // Static alias pages copied from public/. They are not full site pages.
@@ -137,6 +138,7 @@ for (const file of htmlFiles) {
     "guides/italy-florence-tuscany-coast/index.html":
       "https://traveler81.gumroad.com/l/italy-florence-tuscany-coast",
     "guides/maui-travel-guide/index.html": "https://traveler81.gumroad.com/l/maui-travel-guide",
+    "guides/phoenix-travel-guide/index.html": "https://traveler81.gumroad.com/l/phoenix-travel-guide",
   };
   const expectedCheckout = checkoutFor[rel];
   let checkoutRest = html.split("https://gumroad.com/js/gumroad.js").join("");
@@ -251,6 +253,7 @@ const expectedPrices = [
   ["guides/petit-le-mans/index.html", prices.petitLeMans.amount],
   ["guides/italy-florence-tuscany-coast/index.html", prices.italy.amount],
   ["guides/maui-travel-guide/index.html", prices.maui.amount],
+  ["guides/phoenix-travel-guide/index.html", prices.phoenix.amount],
 ];
 for (const [rel, amount] of expectedPrices) {
   const html = readFileSync(join(dist.pathname, rel), "utf8");
@@ -284,6 +287,12 @@ const mauiPath = "/guides/maui-travel-guide/";
 const mauiLoc = `https://${domain}${mauiPath}`;
 if (!sitemapXml.some((file) => readFileSync(file, "utf8").includes(mauiLoc))) {
   fail(`Sitemap is missing ${mauiLoc}`);
+}
+
+const phoenixPath = "/guides/phoenix-travel-guide/";
+const phoenixLoc = `https://${domain}${phoenixPath}`;
+if (!sitemapXml.some((file) => readFileSync(file, "utf8").includes(phoenixLoc))) {
+  fail(`Sitemap is missing ${phoenixLoc}`);
 }
 
 const banned = /four brothers|tamra|lana|todd|nicole|in circles|pumpelly/i;
@@ -370,6 +379,7 @@ const americanBan = [
   "guides/petit-le-mans/index.html",
   "guides/italy-florence-tuscany-coast/index.html",
   "guides/maui-travel-guide/index.html",
+  "guides/phoenix-travel-guide/index.html",
 ];
 for (const rel of americanBan) {
   const html = readFileSync(join(dist.pathname, rel), "utf8");
@@ -472,6 +482,12 @@ if (!home.includes('href="/guides/maui-travel-guide/"')) {
 if (!guidesIndex.includes('href="/guides/maui-travel-guide/"')) {
   fail("Guides catalog does not feature the Maui guide");
 }
+if (!home.includes('href="/guides/phoenix-travel-guide/"')) {
+  fail("Home page does not feature the Phoenix guide");
+}
+if (!guidesIndex.includes('href="/guides/phoenix-travel-guide/"')) {
+  fail("Guides catalog does not feature the Phoenix guide");
+}
 const italyGuide = readFileSync(join(dist.pathname, "guides/italy-florence-tuscany-coast/index.html"), "utf8");
 if (!/everything you need to know before you go/i.test(italyGuide)) {
   fail("Italy guide should lead with everything you need to know before you go");
@@ -538,6 +554,32 @@ if (/Official race tickets/i.test(mauiGuide)) {
 if (!/everything you need to know before you go/i.test(mauiGuide)) {
   fail("Maui guide should lead with everything you need to know before you go");
 }
+const phoenixGuide = readFileSync(join(dist.pathname, "guides/phoenix-travel-guide/index.html"), "utf8");
+if (!/everything you need to know before you go/i.test(phoenixGuide)) {
+  fail("Phoenix guide should lead with everything you need to know before you go");
+}
+if (!phoenixGuide.includes("Stuart P.")) fail("Phoenix guide should use the Stuart P. byline");
+if (phoenixGuide.includes("Can I buy it?")) fail("Phoenix guide still uses the Can I buy it FAQ");
+if (!phoenixGuide.includes(`mailto:${contactEmail}`)) fail("Phoenix guide should invite questions by email");
+if (!phoenixGuide.includes("Look inside")) fail("Phoenix guide is missing the Look inside preview");
+if (!phoenixGuide.includes("https://p1-buy-taps.helmly.workers.dev/tap?g=phoenix&amp;b=") &&
+    !phoenixGuide.includes("https://p1-buy-taps.helmly.workers.dev/tap?g=phoenix&b=")) {
+  fail("Phoenix guide is missing buy-button tap tracking");
+}
+if (!phoenixGuide.includes('data-buy-tap="top"')) fail("Phoenix guide is missing the top buy-button tracking id");
+if (!phoenixGuide.includes('"@type":"FAQPage"') && !phoenixGuide.includes('"@type": "FAQPage"')) {
+  fail("Phoenix guide is missing FAQPage schema");
+}
+if (!phoenixGuide.includes('"price":"19.00"')) fail("Phoenix guide JSON-LD price is not 19.00");
+if (/Checkout isn't connected yet|TODO/i.test(phoenixGuide)) {
+  fail("Phoenix guide still shows checkout TODO copy");
+}
+if (!phoenixGuide.includes('href="https://traveler81.gumroad.com/l/phoenix-travel-guide"')) {
+  fail("Phoenix guide buy button is missing the live Gumroad link");
+}
+if (/Official race tickets/i.test(phoenixGuide)) {
+  fail("Phoenix guide should not show a race-ticket disclaimer");
+}
 const daytonaRaceNote = readFileSync(join(dist.pathname, "guides/rolex-24-at-daytona/index.html"), "utf8");
 if (!daytonaRaceNote.includes("Official race tickets named on this page")) {
   fail("Daytona guide should keep the race-ticket disclaimer");
@@ -573,6 +615,7 @@ for (const rel of [
   "guides/le-mans-and-riviera/index.html",
   "guides/americans-to-le-mans/index.html",
   "guides/maui-travel-guide/index.html",
+  "guides/phoenix-travel-guide/index.html",
 ]) {
   const html = readFileSync(join(dist.pathname, rel), "utf8");
   if (!html.includes("Updated ")) fail(`${rel} is missing a visible updated date`);
@@ -592,6 +635,9 @@ for (const id of ["Fy22CZC_jm8", "p5QelY5hjv4", "4ICK-Ij1S7M", "YmZIcgYvl2o", "h
 }
 if (!llms.includes("https://p1travelguides.com/guides/maui-travel-guide/")) {
   fail("llms.txt is missing the Maui guide");
+}
+if (!llms.includes("https://p1travelguides.com/guides/phoenix-travel-guide/")) {
+  fail("llms.txt is missing the Phoenix guide");
 }
 const sitemapFiles = walk(dist.pathname).filter((item) => item.endsWith(".xml"));
 if (!sitemapFiles.some((file) => readFileSync(file, "utf8").includes("<lastmod>"))) {

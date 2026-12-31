@@ -1,11 +1,11 @@
 /** Real last-modified dates for sitemap lastmod. Guide content dates come from the files. */
 export const pageLastmod: Record<string, string> = {
-  "/": "2026-12-30",
+  "/": "2026-12-31",
   "/about/": "2026-12-29",
   "/contact/": "2026-12-29",
   "/privacy/": "2026-12-29",
   "/terms/": "2026-12-29",
-  "/guides/": "2026-12-30",
+  "/guides/": "2026-12-31",
   "/articles/": "2026-12-29",
   "/book/": "2026-12-29",
   "/book/petit-le-mans/": "2026-12-29",
@@ -20,6 +20,7 @@ export const pageLastmod: Record<string, string> = {
   "/guides/petit-le-mans/": "2026-12-29",
   "/guides/italy-florence-tuscany-coast/": "2026-12-29",
   "/guides/maui-travel-guide/": "2026-12-30",
+  "/guides/phoenix-travel-guide/": "2026-12-31",
   "/articles/a-first-timers-le-mans-race-week/": "2026-12-29",
   "/articles/le-mans-grandstands-and-tertre-rouge/": "2026-12-29",
   "/articles/le-mans-parking-lots-name-not-color/": "2026-12-29",

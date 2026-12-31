@@ -11,6 +11,7 @@ const priceKey = z.enum([
   "petitLeMans",
   "italy",
   "maui",
+  "phoenix",
 ]);
 
 const guides = defineCollection({

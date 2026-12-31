@@ -585,6 +585,38 @@ if (!daytonaRaceNote.includes("Official race tickets named on this page")) {
   fail("Daytona guide should keep the race-ticket disclaimer");
 }
 
+const raceIndependence = "Independent of the races, organizers, hotels, and businesses named. Not endorsed or sponsored.";
+const neutralIndependence = "Independent of the hotels, tour operators, and businesses mentioned. Not endorsed or sponsored.";
+const raceFooterPages = new Set([
+  "guides/americans-to-le-mans/index.html",
+  "guides/after-le-mans-provence-and-the-riviera/index.html",
+  "guides/le-mans-and-riviera/index.html",
+  "guides/rolex-24-at-daytona/index.html",
+  "guides/petit-le-mans/index.html",
+  "book/le-mans/index.html",
+  "book/rolex-24-daytona/index.html",
+  "book/petit-le-mans/index.html",
+]);
+for (const file of htmlFiles) {
+  const rel = relative(dist.pathname, file);
+  if (redirects.has(rel)) continue;
+  const html = readFileSync(file, "utf8");
+  if (html.includes("Independent of the races") && !raceFooterPages.has(rel)) {
+    fail(`${rel} still says "Independent of the races"`);
+  }
+  if (raceFooterPages.has(rel)) {
+    if (!html.includes(raceIndependence)) fail(`${rel} is missing the race independence footer`);
+  } else if (!html.includes(neutralIndependence)) {
+    fail(`${rel} is missing the neutral independence footer`);
+  }
+}
+if (/Independent of the races/i.test(mauiGuide)) {
+  fail("Maui guide should not say Independent of the races");
+}
+if (/Independent of the races/i.test(phoenixGuide)) {
+  fail("Phoenix guide should not say Independent of the races");
+}
+
 const petit = readFileSync(join(dist.pathname, "book/petit-le-mans/index.html"), "utf8");
 if (!petit.includes('href="/guides/petit-le-mans/"')) fail("Petit Le Mans booking page does not link to the guide");
 if (!petit.includes("https://cgcbraselton.net/rentals")) fail("Petit Le Mans is missing the golf cart rental link");

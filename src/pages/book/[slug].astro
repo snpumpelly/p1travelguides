@@ -20,12 +20,14 @@ const crumbs = [
   { name: "Plan & Book", href: "/book/" },
   { name: trip.title, href: `/book/${trip.slug}/` },
 ];
+const mentionRaces = slug !== "provence-riviera";
 ---
 
 <BaseLayout
   title={trip.seoTitle}
   description={trip.description}
   jsonLd={graph([breadcrumbNode(crumbs)])}
+  mentionRaces={mentionRaces}
 >
   <div class="wrap">
     <Breadcrumbs items={crumbs} />

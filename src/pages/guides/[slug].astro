@@ -46,14 +46,13 @@ const raceGuideIds = new Set([
   "petit-le-mans",
 ]);
 const isRaceGuide = raceGuideIds.has(guide.id);
-const buyTapGuide =
-  guide.id === "rolex-24-at-daytona"
-    ? "rolex-24"
-    : guide.id === "maui-travel-guide"
-      ? "maui"
-      : guide.id === "phoenix-travel-guide"
-        ? "phoenix"
-        : undefined;
+const buyTapIds: Record<string, string> = {
+  "rolex-24-at-daytona": "rolex-24",
+  "maui-travel-guide": "maui",
+  "phoenix-travel-guide": "phoenix",
+};
+const buyTapGuide = offer?.ready ? (buyTapIds[guide.id] ?? guide.id) : undefined;
+const showConvertBuy = Boolean(offer?.ready);
 const previewVideo = guide.data.previewVideoId ? videoById(guide.data.previewVideoId) : undefined;
 const faqs = guide.data.faq.map((item) => {
   if (guide.data.priceKey === "bundle" && item.question === "What is the savings?" && savings) {
@@ -202,7 +201,7 @@ const lookInsidePages = guide.data.lookInside;
               </p>
             )}
             <DoDifferently tip={guide.data.doDifferently} />
-            <BuyButton guide={guide} tap={buyTapGuide ? "top" : undefined} />
+            <BuyButton guide={guide} tap={showConvertBuy ? "top" : undefined} />
             {guide.data.priceKey === "petitLeMans" && (
               <p class="meta">Gumroad code LAUNCH5 takes $5 off.</p>
             )}
@@ -248,7 +247,7 @@ const lookInsidePages = guide.data.lookInside;
             <ul class="checklist">
               {guide.data.includes.map((item) => <li>{item}</li>)}
             </ul>
-            {isDaytona && offer && (
+            {showConvertBuy && (
               <p class="inside-buy">
                 <BuyButton guide={guide} tap="inside" />
               </p>
@@ -330,6 +329,6 @@ const lookInsidePages = guide.data.lookInside;
       </div>
     </article>
   </div>
-  {isDaytona && offer && <StickyBuyBar guide={guide} />}
+  {showConvertBuy && <StickyBuyBar guide={guide} />}
   {buyTapGuide && <BuyTapTracker guide={buyTapGuide} />}
 </BaseLayout>

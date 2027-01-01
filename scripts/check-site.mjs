@@ -537,7 +537,9 @@ if (!mauiGuide.includes("https://p1-buy-taps.helmly.workers.dev/tap?g=maui&amp;b
     !mauiGuide.includes("https://p1-buy-taps.helmly.workers.dev/tap?g=maui&b=")) {
   fail("Maui guide is missing buy-button tap tracking");
 }
-if (!mauiGuide.includes('data-buy-tap="top"')) fail("Maui guide is missing the top buy-button tracking id");
+if (!mauiGuide.includes('data-buy-tap="top"') || !mauiGuide.includes('data-buy-tap="sticky"') || !mauiGuide.includes('data-buy-tap="inside"')) {
+  fail("Maui guide is missing top, sticky, or inside buy-button tracking ids");
+}
 if (!mauiGuide.includes('"@type":"FAQPage"') && !mauiGuide.includes('"@type": "FAQPage"')) {
   fail("Maui guide is missing FAQPage schema");
 }
@@ -566,7 +568,9 @@ if (!phoenixGuide.includes("https://p1-buy-taps.helmly.workers.dev/tap?g=phoenix
     !phoenixGuide.includes("https://p1-buy-taps.helmly.workers.dev/tap?g=phoenix&b=")) {
   fail("Phoenix guide is missing buy-button tap tracking");
 }
-if (!phoenixGuide.includes('data-buy-tap="top"')) fail("Phoenix guide is missing the top buy-button tracking id");
+if (!phoenixGuide.includes('data-buy-tap="top"') || !phoenixGuide.includes('data-buy-tap="sticky"') || !phoenixGuide.includes('data-buy-tap="inside"')) {
+  fail("Phoenix guide is missing top, sticky, or inside buy-button tracking ids");
+}
 if (!phoenixGuide.includes('"@type":"FAQPage"') && !phoenixGuide.includes('"@type": "FAQPage"')) {
   fail("Phoenix guide is missing FAQPage schema");
 }

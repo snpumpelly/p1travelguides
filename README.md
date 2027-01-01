@@ -107,6 +107,8 @@ A guide that is not for sale yet uses `status: coming-soon` and no `priceKey`. I
 
 The next guide, whenever you write it, is another file in that folder. A guide with `lookInside` preview images shows a Look inside section on its product page.
 
+A for-sale guide page uses three buy buttons, the same pattern as the Rolex 24 at Daytona page: a top button (`data-buy-tap="top"`), a second button right after the What's inside section (`data-buy-tap="inside"`), and a sticky mobile buy bar (`data-buy-tap="sticky"`). Each button opens Gumroad overlay checkout and reports the tap to `https://p1-buy-taps.helmly.workers.dev/tap?g=<guide>`. The shared guide template already adds this pattern.
+
 ## Add an article
 
 Add `src/content/articles/<slug>.mdx`. Set `relatedGuides` to guide ids that exist. The article index, the RSS feed, and the sitemap pick it up on the next build. Keep the piece inside what the guides and the notes actually say. The journal is the public excerpt. The PDF is the product.

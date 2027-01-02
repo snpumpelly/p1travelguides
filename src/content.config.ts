@@ -83,6 +83,14 @@ const articles = defineCollection({
       heroAlt: z.string(),
       heroCaption: z.string().optional(),
       relatedGuides: z.array(z.string()).default([]),
+      faq: z
+        .array(
+          z.object({
+            question: z.string(),
+            answer: z.string(),
+          }),
+        )
+        .default([]),
     }),
 });
 

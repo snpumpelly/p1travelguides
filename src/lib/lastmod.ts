@@ -6,7 +6,7 @@ export const pageLastmod: Record<string, string> = {
   "/privacy/": "2026-12-29",
   "/terms/": "2026-12-29",
   "/guides/": "2026-12-31",
-  "/articles/": "2026-12-29",
+  "/articles/": "2027-01-02",
   "/book/": "2026-12-29",
   "/book/petit-le-mans/": "2026-12-29",
   "/book/rolex-24-daytona/": "2026-12-29",
@@ -30,6 +30,10 @@ export const pageLastmod: Record<string, string> = {
   "/articles/how-do-i-get-to-the-rolex-24-at-daytona/": "2026-12-29",
   "/articles/should-i-stay-inside-the-track-at-the-rolex-24/": "2026-12-29",
   "/articles/what-do-grandstand-only-tickets-leave-out-at-the-rolex-24/": "2026-12-29",
+  "/articles/rolex-24-parking-and-infield-camping/": "2027-01-02",
+  "/articles/le-mans-camping-vs-hotel/": "2027-01-02",
+  "/articles/maui-where-to-stay/": "2027-01-02",
+  "/articles/phoenix-in-spring-what-to-plan/": "2027-01-02",
 };
 
 export function lastmodFor(url: string) {

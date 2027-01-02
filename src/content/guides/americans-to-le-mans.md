@@ -53,4 +53,4 @@ I'm not here to talk you into the race. If you're on this page, you already want
 
 Five of us were at the track. We flew overnight from Dulles into Paris, drove through the city at rush hour, missed the Drivers' Parade, sat at Tertre Rouge, got the parking lot wrong, and still had the kind of night I'll think about for years. On Sunday we walked the track under the Goodyear bridge. We stayed Sunday night. That last choice was one of the best we made.
 
-The PDF is 49 pages. Stories and "do this" notes are from 2026, and from an earlier visit in 2018 where a photo says so. Dates and prices for 2027 come from official ACO and FIA pages, and I say so when a number is only a secondary reading of their table. Subtract six hours from French time in June and you're on U.S. Eastern.
+The PDF is 49 pages. Stories and "do this" notes are from our 2026 trip, and from earlier visits where a photo says so. Dates and prices for 2027 come from official ACO and FIA pages, and I say so when a number is only a secondary reading of their table. Subtract six hours from French time in June and you're on U.S. Eastern.

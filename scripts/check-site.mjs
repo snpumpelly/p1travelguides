@@ -74,6 +74,7 @@ const redirects = new Map([
   ["guide/index.html", `https://${domain}/guides/`],
   ["guides/provence-riviera/index.html", `https://${domain}/guides/provence-and-the-riviera/`],
   ["guides/rolex-24-daytona/index.html", `https://${domain}/guides/rolex-24-at-daytona/`],
+  ["guides/maui-travel-guid/index.html", `https://${domain}/guides/maui-travel-guide/`],
 ]);
 const aliasSitemapPaths = [
   "/daytona-rolex-24",
@@ -82,6 +83,7 @@ const aliasSitemapPaths = [
   "/guide/",
   "/guides/provence-riviera/",
   "/guides/rolex-24-daytona/",
+  "/guides/maui-travel-guid/",
 ];
 
 function checkRedirect(rel, html, target) {
@@ -270,7 +272,10 @@ statSync(new URL("sitemap-index.xml", dist));
 for (const file of walk(dist.pathname).filter((item) => item.endsWith(".xml"))) {
   const xml = readFileSync(file, "utf8");
   for (const alias of aliasSitemapPaths) {
-    if (xml.includes(alias)) fail(`${relative(dist.pathname, file)} lists the alias ${alias}`);
+    const listed = alias === "/guides/maui-travel-guid/"
+      ? /maui-travel-guid(?!e)/.test(xml)
+      : xml.includes(alias);
+    if (listed) fail(`${relative(dist.pathname, file)} lists the alias ${alias}`);
   }
 }
 const rss = readFileSync(new URL("rss.xml", dist), "utf8");

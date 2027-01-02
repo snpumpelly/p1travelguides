@@ -19,7 +19,8 @@ export default defineConfig({
         !page.includes("/guides/le-man/") &&
         !page.includes("/guide/") &&
         !page.includes("/guides/provence-riviera/") &&
-        !page.includes("/guides/rolex-24-daytona/"),
+        !page.includes("/guides/rolex-24-daytona/") &&
+        !page.includes("/guides/maui-travel-guid/"),
       serialize(item) {
         const lastmod = lastmodFor(item.url);
         return lastmod ? { ...item, lastmod } : item;
